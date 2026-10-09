@@ -33,7 +33,7 @@
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Nombre del Producto <span class="text-rose-500">*</span>
                 </label>
-                <input type="text" name="nombre" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm @error('nombre') border-rose-400 bg-rose-50/30 @enderror" placeholder="Ej. Pastillas de freno delanteras" value="{{ old('nombre') }}" required>
+                <input type="text" name="name" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm @error('nombre') border-rose-400 bg-rose-50/30 @enderror" placeholder="Ej. Pastillas de freno delanteras" value="{{ old('nombre') }}" required>
                 @error('nombre')
                     <p class="text-rose-500 text-xs mt-1.5 font-medium flex items-center gap-1">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -46,14 +46,14 @@
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Código / SKU
                 </label>
-                <input type="text" name="codigo" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 font-mono transition outline-none shadow-sm" placeholder="Ej. PROD-0012" value="{{ old('codigo') }}">
+                <input type="text" name="id" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 font-mono transition outline-none shadow-sm" placeholder="Ej. PROD-0012" value="{{ old('codigo') }}">
             </div>
 
             <div class="md:col-span-6">
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Categoría <span class="text-rose-500">*</span>
                 </label>
-                <select name="id_categoria" required class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm cursor-pointer @error('id_categoria') border-rose-400 bg-rose-50/30 @enderror">
+                <select name="categ" required class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm cursor-pointer @error('id_categoria') border-rose-400 bg-rose-50/30 @enderror">
                     <option value="">Seleccione una categoría...</option>
                     @foreach($categorias as $c)
                         <option value="{{ $c->id_categoria }}" {{ old('id_categoria') == $c->id_categoria ? 'selected' : '' }}>{{ $c->nombre }}</option>
@@ -71,7 +71,7 @@
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Proveedor
                 </label>
-                <select name="id_proveedor" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm cursor-pointer">
+                <select name="proveedor" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm cursor-pointer">
                     <option value="">Sin proveedor asignado</option>
                     @foreach($proveedores as $p)
                         <option value="{{ $p->id_proveedor }}" {{ old('id_proveedor') == $p->id_proveedor ? 'selected' : '' }}>{{ $p->nombre }}</option>
@@ -83,14 +83,14 @@
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Marca
                 </label>
-                <input type="text" name="marca" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" placeholder="Ej. Bosch, ACDelco, Brembo" value="{{ old('marca') }}">
+                <input type="text" name="tiqueta" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" placeholder="Ej. Bosch, ACDelco, Brembo" value="{{ old('marca') }}">
             </div>
 
             <div class="md:col-span-6">
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Unidad de Medida
                 </label>
-                <input type="text" name="unidad_medida" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" placeholder="unidad, litro, kit..." value="{{ old('unidad_medida', 'unidad') }}">
+                <input type="text" name="unidad" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" placeholder="unidad, litro, kit..." value="{{ old('unidad_medida', 'unidad') }}">
             </div>
         </div>
     </div>
@@ -120,7 +120,7 @@
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Stock Inicial
                 </label>
-                <input type="number" name="stock_inicial" class="w-full bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 transition outline-none shadow-sm" value="{{ old('stock_inicial', 0) }}" min="0">
+                <input type="number" name="stok" class="w-full bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 transition outline-none shadow-sm" value="{{ old('stock_inicial', 0) }}" min="0">
                 <p class="text-[11px] text-slate-400 mt-1.5">Existencias físicas de arranque</p>
             </div>
 
@@ -130,7 +130,7 @@
                 </label>
                 <div class="relative">
                     <span class="absolute left-3.5 top-2.5 text-slate-400 text-sm font-semibold">$</span>
-                    <input type="number" name="precio_compra" class="w-full bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl pl-8 pr-4 py-2.5 text-sm font-semibold text-slate-800 transition outline-none shadow-sm" placeholder="0.00" value="{{ old('precio_compra') }}" step="0.01" min="0">
+                    <input type="number" name="precio" class="w-full bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl pl-8 pr-4 py-2.5 text-sm font-semibold text-slate-800 transition outline-none shadow-sm" placeholder="0.00" value="{{ old('precio_compra') }}" step="0.01" min="0">
                 </div>
                 <p class="text-[11px] text-slate-400 mt-1.5">Costo adquisición al proveedor</p>
             </div>
@@ -141,7 +141,7 @@
                 </label>
                 <div class="relative">
                     <span class="absolute left-3.5 top-2.5 text-amber-500 text-sm font-bold">$</span>
-                    <input type="number" name="precio_venta" class="w-full bg-white border border-amber-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-8 pr-4 py-2.5 text-sm font-bold text-slate-900 transition outline-none shadow-sm @error('precio_venta') border-rose-400 @enderror" placeholder="0.00" value="{{ old('precio_venta') }}" step="0.01" min="0" required>
+                    <input type="number" name="venta" class="w-full bg-white border border-amber-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-8 pr-4 py-2.5 text-sm font-bold text-slate-900 transition outline-none shadow-sm @error('precio_venta') border-rose-400 @enderror" placeholder="0.00" value="{{ old('precio_venta') }}" step="0.01" min="0" required>
                 </div>
                 @error('precio_venta')
                     <p class="text-rose-500 text-xs mt-1.5 font-medium">{{ $message }}</p>
