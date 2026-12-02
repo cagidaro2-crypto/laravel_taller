@@ -1,0 +1,38 @@
+name: APK de prueba del cliente
+on:
+  push:
+    branches: [compilar/apk-cliente]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Aislar los servicios de metadatos del entorno
+        run: |
+          sudo iptables -I OUTPUT -d 169.254.0.0/16 -j REJECT
+          sudo ip6tables -I OUTPUT -d fd00:ec2::254/128 -j REJECT
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+      - name: Compilar para Android
+        working-directory: movil
+        run: |
+          flutter pub get
+          flutter build apk --debug --dart-define=API_URL=http://127.0.0.1:8000
+          cp build/app/outputs/flutter-apk/app-debug.apk Mi-Taller-Cliente.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mi-Taller-Cliente
+          path: movil/Mi-Taller-Cliente.apk
+          if-no-files-found: error
