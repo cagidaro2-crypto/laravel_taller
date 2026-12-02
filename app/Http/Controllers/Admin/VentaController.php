@@ -53,7 +53,7 @@ class VentaController extends Controller
     {
         $request->validate([
             'id_cliente'  => 'required|exists:clientes,id_cliente',
-            'id_vehiculo' => 'nullable|exists:vehiculos,id_vehiculo',
+            'id_vehiculo' => ['nullable', \Illuminate\Validation\Rule::exists('vehiculos', 'id_vehiculo')->where('id_cliente', $request->input('id_cliente'))],
             'fecha'       => 'required|date',
             'items'       => 'required|array|min:1',
             'items.*.id_producto' => 'required|exists:productos,id_producto',
@@ -63,18 +63,22 @@ class VentaController extends Controller
             'items.required'      => 'Complete todos los campos obligatorios para registrar la venta.',
         ]);
 
-        // RF-76: Verificar stock antes de registrar
-        foreach ($request->items as $item) {
-            $inv = Inventario::where('id_producto', $item['id_producto'])->first();
-            if (!$inv || $inv->cantidad < $item['cantidad']) {
-                $prod = Producto::find($item['id_producto']);
-                return back()->withInput()->with('error',
-                    "Stock insuficiente para completar la venta. Cantidad disponible de \"{$prod->nombre}\": " . ($inv->cantidad ?? 0) . '.'
-                );
-            }
-        }
+        return DB::transaction(function () use ($request) {
+            $cantidades = collect($request->items)->groupBy('id_producto')
+                ->map(fn ($items) => $items->sum('cantidad'));
+            $inventarios = Inventario::whereIn('id_producto', $cantidades->keys())
+                ->orderBy('id_producto')->lockForUpdate()->get()->keyBy('id_producto');
 
-        DB::transaction(function () use ($request) {
+            foreach ($cantidades as $idProducto => $cantidad) {
+                $disponible = $inventarios->get($idProducto)?->cantidad ?? 0;
+                if ($cantidad > $disponible) {
+                    $producto = Producto::findOrFail($idProducto);
+                    return back()->withInput()->with('error',
+                        "Stock insuficiente para completar la venta. Cantidad disponible de \"{$producto->nombre}\": {$disponible}."
+                    );
+                }
+            }
+
             $subtotal = 0;
             $productos = Producto::whereIn('id_producto', collect($request->items)->pluck('id_producto'))->get()->keyBy('id_producto');
 
@@ -107,7 +111,7 @@ class VentaController extends Controller
                 ]);
 
                 // RF-75: Descontar del inventario
-                $inv = Inventario::where('id_producto', $item['id_producto'])->first();
+                $inv = $inventarios[$item['id_producto']];
                 $inv->decrement('cantidad', $item['cantidad']);
                 $inv->update(['ultima_actualizacion' => now()]);
             }
@@ -133,10 +137,9 @@ class VentaController extends Controller
                     ]);
                 }
             }
+            return redirect()->route('admin.ventas.index')
+                ->with('success', 'Venta registrada exitosamente.');
         });
-
-        return redirect()->route('admin.ventas.index')
-            ->with('success', 'Venta registrada exitosamente.');
     }
 
     /**
@@ -171,11 +174,12 @@ class VentaController extends Controller
     // RF-78: Anular venta
     public function anular(Venta $venta)
     {
-        if ($venta->estado === 'Anulada') {
-            return back()->with('error', 'Esta venta ya está anulada.');
-        }
+        return DB::transaction(function () use ($venta) {
+            $venta = Venta::lockForUpdate()->findOrFail($venta->getKey());
+            if ($venta->estado === 'Anulada') {
+                return back()->with('error', 'Esta venta ya está anulada.');
+            }
 
-        DB::transaction(function () use ($venta) {
             // Restaurar stock
             foreach ($venta->detalles as $detalle) {
                 $inv = Inventario::where('id_producto', $detalle->id_producto)->first();
@@ -185,9 +189,8 @@ class VentaController extends Controller
                 }
             }
             $venta->update(['estado' => 'Anulada']);
+            return redirect()->route('admin.ventas.show', $venta)
+                ->with('success', 'Venta anulada. El stock ha sido restaurado.');
         });
-
-        return redirect()->route('admin.ventas.show', $venta)
-            ->with('success', 'Venta anulada. El stock ha sido restaurado.');
     }
 }

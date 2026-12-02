@@ -5,6 +5,7 @@ namespace App\Models\Admin;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 use App\Models\Cliente\Cliente;
 use App\Models\Tecnico\OrdenTrabajo;
 
@@ -32,6 +33,15 @@ class Factura extends Model
         'impuesto' => 'decimal:2',
         'total'    => 'decimal:2',
     ];
+
+    // Se reserva dentro de la misma transacción que inserta la factura.
+    public static function siguienteNumero(): string
+    {
+        $consecutivo = DB::table('consecutivo_facturas')->where('id', 1);
+        $consecutivo->increment('ultimo');
+
+        return 'F-' . str_pad((string) $consecutivo->value('ultimo'), 6, '0', STR_PAD_LEFT);
+    }
 
     public function cliente(): BelongsTo
     {

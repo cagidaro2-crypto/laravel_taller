@@ -46,7 +46,7 @@ class VentaController extends Controller
     {
         $request->validate([
             'id_cliente'          => 'required|exists:clientes,id_cliente',
-            'id_vehiculo'         => 'nullable|exists:vehiculos,id_vehiculo',
+            'id_vehiculo'         => ['nullable', \Illuminate\Validation\Rule::exists('vehiculos', 'id_vehiculo')->where('id_cliente', $request->input('id_cliente'))],
             'fecha'               => 'required|date|date_format:Y-m-d',
             'items'               => 'required|array|min:1',
             'items.*.id_producto' => 'required|integer|exists:productos,id_producto',
@@ -91,24 +91,23 @@ class VentaController extends Controller
                 }
             }
 
-            // BUG #8: Validar stock CON LOCK para evitar race condition
-            $inventarios = Inventario::whereIn('id_producto', $productosIds)
-                ->lockForUpdate()
-                ->get()
-                ->keyBy('id_producto');
+            return DB::transaction(function () use ($request, $productos, $productosIds, $cliente) {
+                // BUG #8: Validar stock CON LOCK para evitar race condition
+                $inventarios = Inventario::whereIn('id_producto', $productosIds)
+                    ->orderBy('id_producto')->lockForUpdate()
+                    ->get()
+                    ->keyBy('id_producto');
 
-            foreach ($request->items as $item) {
-                $inv = $inventarios[$item['id_producto']] ?? null;
-                if (!$inv || $inv->cantidad < $item['cantidad']) {
-                    $prod = $productos[$item['id_producto']];
-                    return back()->withInput()->with('error',
-                        "Stock insuficiente de \"{$prod->nombre}\". Disponible: " . ($inv->cantidad ?? 0) . '.'
-                    );
+                foreach ($request->items as $item) {
+                    $inv = $inventarios[$item['id_producto']] ?? null;
+                    if (!$inv || $inv->cantidad < $item['cantidad']) {
+                        $prod = $productos[$item['id_producto']];
+                        return back()->withInput()->with('error',
+                            "Stock insuficiente de \"{$prod->nombre}\". Disponible: " . ($inv->cantidad ?? 0) . '.'
+                        );
+                    }
                 }
-            }
 
-            // BUG #13: Try-catch en transaction
-            DB::transaction(function () use ($request, $productos, $inventarios, $cliente) {
                 $subtotal = 0;
 
                 // Calcular subtotal
@@ -195,10 +194,9 @@ class VentaController extends Controller
                         ]);
                     }
                 }
+                return redirect()->route('tecnico.ventas.index')
+                    ->with('success', 'Venta registrada exitosamente.');
             });
-
-            return redirect()->route('tecnico.ventas.index')
-                ->with('success', 'Venta registrada exitosamente.');
 
         } catch (\Exception $e) {
             Log::error('Error al registrar venta', [

@@ -9,6 +9,7 @@ use App\Models\Admin\Factura;
 use App\Models\Cliente\Cliente;
 use App\Models\Tecnico\OrdenTrabajo;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class VerifySystemRoles extends Command
@@ -123,17 +124,16 @@ class VerifySystemRoles extends Command
             // Verificar si ya tiene factura o crear una
             $factura = $orden->factura;
             if (!$factura) {
-                $numero = 'F-' . str_pad(Factura::count() + 1, 6, '0', STR_PAD_LEFT);
-                $factura = Factura::create([
+                $factura = DB::transaction(fn () => Factura::create([
                     'id_cliente'     => $clienteId,
                     'id_orden'       => $orden->id_orden,
-                    'numero_factura' => $numero,
+                    'numero_factura' => Factura::siguienteNumero(),
                     'fecha'          => now()->toDateString(),
                     'subtotal'       => 100000,
                     'impuesto'       => 19000,
                     'total'          => 119000,
                     'estado'         => 'Pendiente',
-                ]);
+                ]));
                 $this->line("   [OK] Factura de prueba generada: {$factura->numero_factura} para el cliente ID {$clienteId}");
             } else {
                 $this->line("   [OK] Factura existente encontrada: {$factura->numero_factura} para el cliente ID {$clienteId}");
