@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Tecnico\Cita;
 use App\Models\Tecnico\Vehiculo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Contracts\Cache\LockTimeoutException;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Auth;
 
 class CitaController extends Controller
@@ -49,7 +52,7 @@ class CitaController extends Controller
 
         $ahora = now(config('app.zona_horaria_taller'));
         if ($request->fecha . ' ' . $request->hora <= $ahora->format('Y-m-d H:i')) {
-            return back()->withInput()->withErrors(['hora' => 'Seleccione una fecha y hora futuras.']);
+            throw ValidationException::withMessages(['hora' => 'Seleccione una fecha y hora futuras.']);
         }
 
         // BUG #12 CORRECCIÓN: Validar que el vehículo pertenezca al cliente
@@ -57,27 +60,45 @@ class CitaController extends Controller
             ->where('id_cliente', $this->clienteId())
             ->firstOrFail();
 
-        // TDLP-020 escenario 2: horario ocupado
-        $ocupado = Cita::where('fecha', $request->fecha)
-            ->where('hora', $request->hora)
-            ->whereNotIn('estado', ['Cancelado'])
-            ->exists();
+        $clave = 'agenda:'.$request->fecha.':'.$request->hora;
+        try {
+            $cita = Cache::lock($clave, 30)->block(5, function () use ($request, $vehiculo) {
+                // TDLP-020 escenario 2: horario ocupado
+                $ocupado = Cita::whereDate('fecha', $request->fecha)
+                    ->where('hora', $request->hora)
+                    ->whereNotIn('estado', ['Cancelado'])
+                    ->exists();
 
-        if ($ocupado) {
-            return back()->withInput()->with('error', 'El horario seleccionado no está disponible. Por favor elige otro horario.');
+                if ($ocupado) {
+                    return null;
+                }
+
+                $referencia = 'CIT-' . strtoupper(uniqid());
+
+                return Cita::create([
+                    'id_cliente'   => $vehiculo->id_cliente,
+                    'id_vehiculo'  => $vehiculo->getKey(),
+                    'fecha'        => $request->fecha,
+                    'hora'         => $request->hora,
+                    'motivo'       => $request->motivo,
+                    'estado'       => 'Pendiente',
+                    'observaciones'=> $referencia,
+                ]);
+            });
+        } catch (LockTimeoutException) {
+            $cita = null;
         }
 
-        $referencia = 'CIT-' . strtoupper(uniqid());
+        if (!$cita) {
+            $mensaje = 'El horario seleccionado no está disponible. Por favor elige otro horario.';
+            return $request->is('api/*') ? response()->json(['message' => $mensaje], 409)
+                : back()->withInput()->with('error', $mensaje);
+        }
 
-        $cita = Cita::create([
-            'id_cliente'   => $this->clienteId(),
-            'id_vehiculo'  => $request->id_vehiculo,
-            'fecha'        => $request->fecha,
-            'hora'         => $request->hora,
-            'motivo'       => $request->motivo,
-            'estado'       => 'Pendiente',
-            'observaciones'=> $referencia,
-        ]);
+        $referencia = $cita->observaciones;
+        if ($request->is('api/*')) {
+            return response()->json(['id_cita' => $cita->getKey(), 'referencia' => $referencia], 201);
+        }
 
         return redirect()->route('cliente.citas.index')
             ->with('success', "Cita agendada exitosamente para el {$cita->fecha->format('d/m/Y')} a las {$cita->hora}. Número de referencia: {$referencia}.");

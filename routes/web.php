@@ -35,3 +35,4 @@ Route::get('/', fn() => view('index'))->name('inicio');
 require __DIR__.'/admin.php';
 require __DIR__.'/tecnico.php';
 require __DIR__.'/cliente.php';
+require __DIR__.'/cliente_movil.php';
