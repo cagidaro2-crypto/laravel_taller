@@ -38,14 +38,19 @@ class CitaController extends Controller
     {
         $request->validate([
             'id_vehiculo' => 'required|exists:vehiculos,id_vehiculo',
-            'fecha'       => 'required|date|after_or_equal:today',
-            'hora'        => 'required',
+            'fecha'       => 'required|date_format:Y-m-d',
+            'hora'        => 'required|date_format:H:i',
             'motivo'      => 'nullable|string|max:255',
         ], [
             'id_vehiculo.required' => 'Debe completar todos los campos obligatorios.',
             'fecha.required'       => 'Debe completar todos los campos obligatorios.',
             'hora.required'        => 'Debe completar todos los campos obligatorios.',
         ]);
+
+        $ahora = now(config('app.zona_horaria_taller'));
+        if ($request->fecha . ' ' . $request->hora <= $ahora->format('Y-m-d H:i')) {
+            return back()->withInput()->withErrors(['hora' => 'Seleccione una fecha y hora futuras.']);
+        }
 
         // BUG #12 CORRECCIÓN: Validar que el vehículo pertenezca al cliente
         $vehiculo = Vehiculo::where('id_vehiculo', $request->id_vehiculo)

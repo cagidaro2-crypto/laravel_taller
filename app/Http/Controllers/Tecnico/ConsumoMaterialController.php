@@ -55,17 +55,14 @@ class ConsumoMaterialController extends Controller
                 "El producto '{$producto->nombre}' no está activo y no puede ser consumido.");
         }
 
-        // Verificar stock disponible
-        $inventario = Inventario::where('id_producto', $request->id_producto)->first();
+        return DB::transaction(function () use ($request, $producto, $ordene) {
+            $inventario = Inventario::where('id_producto', $producto->getKey())->lockForUpdate()->first();
+            if (!$inventario || $inventario->cantidad < $request->cantidad_usada) {
+                return back()->with('error',
+                    "Stock insuficiente para '{$producto->nombre}'. Disponible: " . ($inventario->cantidad ?? 0)
+                );
+            }
 
-        if (!$inventario || $inventario->cantidad < $request->cantidad_usada) {
-            return back()->with('error', 
-                "Stock insuficiente para '{$producto->nombre}'. Disponible: " . ($inventario->cantidad ?? 0)
-            );
-        }
-
-        // Usar transacción para consistencia
-        DB::transaction(function () use ($request, $producto, $inventario, $ordene) {
             $subtotal = $producto->precio_venta * $request->cantidad_usada;
 
             // Registrar consumo
@@ -85,9 +82,8 @@ class ConsumoMaterialController extends Controller
 
             // Actualizar totales de la orden
             $this->actualizarTotalesOrden($ordene);
+            return back()->with('success', "Consumo de '{$producto->nombre}' registrado y restado del inventario.");
         });
-
-        return back()->with('success', "Consumo de '{$producto->nombre}' registrado y restado del inventario.");
     }
 
     // Eliminar material consumido
@@ -122,7 +118,7 @@ class ConsumoMaterialController extends Controller
     {
         $ordene->load('consumoMateriales', 'servicios', 'productos');
 
-        $totalServicios = $ordene->servicios->sum('valor_unitario') ?? 0;
+        $totalServicios = $ordene->servicios->sum('subtotal') ?? 0;
         $totalProductos = ($ordene->productos->sum('subtotal') ?? 0);
         $totalMateriales = $ordene->consumoMateriales->sum('subtotal') ?? 0;
 

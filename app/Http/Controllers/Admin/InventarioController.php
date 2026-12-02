@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\Inventario;
 use App\Models\Admin\Producto;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class InventarioController extends Controller
 {
@@ -46,10 +47,21 @@ class InventarioController extends Controller
             'cantidad.min'     => 'Los datos ingresados son inválidos. Verifique los campos señalados.',
         ]);
 
-        $inventario->update([
-            'cantidad'             => $request->cantidad,
-            'ultima_actualizacion' => now(),
-        ]);
+        DB::transaction(function () use ($request, $inventario) {
+            $inventario = Inventario::lockForUpdate()->findOrFail($inventario->getKey());
+            $cantidad = (int) $request->cantidad;
+            DB::table('auditoria_inventario')->insert([
+                'id_producto' => $inventario->id_producto,
+                'cantidad_cambio' => $cantidad - $inventario->cantidad,
+                'tipo_movimiento' => 'ajuste',
+                'id_referencia' => $inventario->getKey(),
+                'id_usuario' => $request->user()->getAuthIdentifier(),
+                'descripcion' => $request->motivo,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            $inventario->update(['cantidad' => $cantidad, 'ultima_actualizacion' => now()]);
+        });
 
         return redirect()->route('admin.inventario.index')
             ->with('success', 'Inventario actualizado correctamente.');

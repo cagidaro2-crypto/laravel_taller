@@ -214,7 +214,7 @@ class OrdenTrabajoController extends Controller
         $total = $subtotal + $impuesto;
 
         $factura = DB::transaction(function () use ($ordene, $cliente, $subtotal, $impuesto, $total) {
-            $numero = 'F-' . str_pad(\App\Models\Admin\Factura::count() + 1, 6, '0', STR_PAD_LEFT);
+            $numero = \App\Models\Admin\Factura::siguienteNumero();
 
             $factura = \App\Models\Admin\Factura::create([
                 'id_cliente'     => $cliente->id_cliente,

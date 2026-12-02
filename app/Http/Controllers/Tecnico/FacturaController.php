@@ -72,7 +72,7 @@ class FacturaController extends Controller
         $total    = $subtotal + $impuesto;
 
         $factura = DB::transaction(function () use ($request, $subtotal, $impuesto, $total) {
-            $numero = 'F-' . str_pad(Factura::count() + 1, 6, '0', STR_PAD_LEFT);
+            $numero = Factura::siguienteNumero();
 
             $factura = Factura::create([
                 'id_cliente'     => $request->id_cliente,

@@ -66,6 +66,7 @@ return [
     */
 
     'timezone' => 'UTC',
+    'zona_horaria_taller' => env('TALLER_TIMEZONE', 'America/Bogota'),
 
     /*
     |--------------------------------------------------------------------------
