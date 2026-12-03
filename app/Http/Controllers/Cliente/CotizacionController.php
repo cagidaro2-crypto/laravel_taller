@@ -16,10 +16,10 @@ class CotizacionController extends Controller
     {
         $cotizaciones = Cotizacion::where('id_cliente', $this->clienteId())
             ->orderByDesc('fecha')
-            ->get();
+            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.cotizaciones'))->get();
 
         // RF-43: Si no tiene cotizaciones pendientes
-        $pendientes = $cotizaciones->where('estado', 'Pendiente')->count();
+        $pendientes = Cotizacion::where('id_cliente', $this->clienteId())->where('estado', 'Pendiente')->count();
 
         return view('cliente.cotizaciones.index', compact('cotizaciones', 'pendientes'));
     }

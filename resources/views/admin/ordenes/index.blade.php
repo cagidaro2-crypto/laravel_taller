@@ -2,6 +2,7 @@
 @section('title','Órdenes de Trabajo')
 
 @section('content')
+<div class="listing-page">
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-bold text-slate-800">Órdenes de trabajo</h2>
     <a href="{{ route('admin.ordenes.create') }}" class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
@@ -10,18 +11,11 @@
     </a>
 </div>
 
+@include('listados.filtros', ['listado' => 'admin.ordenes'])
+
+
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
-    <div class="px-5 py-4 border-b border-slate-100">
-        <form method="GET" class="flex gap-3 flex-wrap">
-            <select name="estado" class="border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-                <option value="">Todos los estados</option>
-                @foreach($estados as $e)
-                    <option value="{{ $e->id_estado }}" {{ request('estado') == $e->id_estado ? 'selected':'' }}>{{ $e->nombre }}</option>
-                @endforeach
-            </select>
-            <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2 rounded-xl">Filtrar</button>
-        </form>
-    </div>
+
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
@@ -68,5 +62,6 @@
     @if($ordenes->hasPages())
     <div class="px-5 py-4 border-t border-slate-100">{{ $ordenes->links() }}</div>
     @endif
+</div>
 </div>
 @endsection

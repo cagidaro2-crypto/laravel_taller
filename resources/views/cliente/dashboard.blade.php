@@ -2,12 +2,12 @@
 @section('title','Mi Portal de Cliente')
 
 @section('content')
-<div class="space-y-8">
+<div class="dashboard-overview space-y-8">
 
     <!-- ══════════════════════════════════════════════════
          BANNER DE BIENVENIDA MODERNO
     ══════════════════════════════════════════════════ -->
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-900/40 p-6 sm:p-8 text-white shadow-xl shadow-slate-950/20">
+    <div class="dashboard-welcome relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-900/40 p-6 sm:p-8 text-white shadow-xl shadow-slate-950/20">
         <!-- Luces ambientales de fondo -->
         <div class="absolute -right-12 -top-12 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-orange-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -16,10 +16,10 @@
             <div class="space-y-2">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Portal Activo · Cliente VIP
+                    El cuidado de tu vehículo
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    ¡Hola de nuevo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-orange-300">{{ auth()->user()->nombre }}</span>! 👋
+                    ¡Hola de nuevo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-orange-300">{{ auth()->user()->nombre }}</span>!
                 </h1>
                 <p class="text-slate-300 text-sm max-w-xl leading-relaxed">
                     Sigue en tiempo real la reparación, pintura y cotizaciones de tus vehículos con total trazabilidad y descarga tus comprobantes en un clic.
@@ -33,7 +33,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
                     <span>Agendar Cita</span>
                 </a>
-                <a href="{{ route('cliente.vehiculos.create') }}" 
+                <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration"
                    class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs uppercase tracking-wider px-4 py-3 rounded-2xl border border-white/15 backdrop-blur-sm transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2 2h1m6-9h5l3 3v4h-1"/></svg>
                     <span>Registrar Vehículo</span>
@@ -152,7 +152,7 @@
                     </div>
                     <p class="text-sm font-bold text-slate-800">Aún no tienes vehículos registrados</p>
                     <p class="text-xs text-slate-500 mt-1 mb-4">Registra tu placa para solicitar cotizaciones y seguimiento fotográfico.</p>
-                    <a href="{{ route('cliente.vehiculos.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
+                    <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
                         <span>Registrar mi primer vehículo</span>
                     </a>
                 </div>

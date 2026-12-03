@@ -1,4 +1,6 @@
-@extends('layouts.admin')
+@extends(request()->boolean('modal') ? 'layouts.modal' : 'layouts.admin')
+
+@section('title', 'Editar inventario')
 
 @section('content')
 <div class="container mx-auto px-4 py-8 max-w-2xl">

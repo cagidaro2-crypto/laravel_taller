@@ -1,16 +1,22 @@
 @extends('layouts.cliente')
 
+@section('title', 'Vehículos')
+
 @section('content')
+<div class="listing-page">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-6 flex justify-between items-center">
         <div>
             <h1 class="text-3xl font-bold text-slate-900">Mis Vehículos</h1>
             <p class="text-slate-600 mt-2">Gestiona tus vehículos registrados</p>
         </div>
-        <a href="{{ route('cliente.vehiculos.create') }}" class="bg-orange-500 text-white px-6 py-2.5 rounded-xl hover:bg-orange-600 font-semibold transition">
+        <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration" class="bg-orange-500 text-white px-6 py-2.5 rounded-xl hover:bg-orange-600 font-semibold transition">
             + Nuevo Vehículo
         </a>
     </div>
+
+@include('listados.filtros', ['listado' => 'cliente.vehiculos'])
+
 
     @if(session('info'))
         <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
@@ -21,7 +27,7 @@
     @if($vehiculos->isEmpty())
         <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-12 text-center">
             <p class="text-slate-600 mb-4">No tienes vehículos registrados</p>
-            <a href="{{ route('cliente.vehiculos.create') }}" class="text-orange-600 hover:text-orange-700 font-semibold">Registra tu primer vehículo</a>
+            <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration" class="text-orange-600 hover:text-orange-700 font-semibold">Registra tu primer vehículo</a>
         </div>
     @else
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -35,8 +41,8 @@
                         </div>
                         <div class="flex flex-col items-end gap-2">
                             @if($vehiculo->fotos->isNotEmpty())
-                                <img src="{{ asset('storage/' . $vehiculo->fotos->first()->ruta_foto) }}" 
-                                     alt="Foto del vehículo" 
+                                <img src="{{ asset('storage/' . $vehiculo->fotos->first()->ruta_foto) }}"
+                                     alt="Foto del vehículo"
                                      class="w-20 h-20 object-cover rounded-lg">
                                 <span class="text-xs text-slate-500">{{ $vehiculo->fotos->count() }} foto(s)</span>
                             @else
@@ -76,5 +82,6 @@
             @endforeach
         </div>
     @endif
+</div>
 </div>
 @endsection

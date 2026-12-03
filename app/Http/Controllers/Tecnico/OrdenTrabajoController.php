@@ -20,7 +20,7 @@ class OrdenTrabajoController extends Controller
         $ordenes = OrdenTrabajo::with(['vehiculo.cliente.usuario', 'estado'])
             ->where('id_usuario', Auth::id())
             ->orderByDesc('fecha_ingreso')
-            ->paginate(15);
+            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'tecnico.ordenes'))->paginate(15)->withQueryString();
 
         return view('tecnico.ordenes.index', compact('ordenes'));
     }

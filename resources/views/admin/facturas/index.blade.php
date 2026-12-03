@@ -2,28 +2,16 @@
 @section('title','Facturas')
 
 @section('content')
+<div class="listing-page">
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-bold text-slate-800">Facturas</h2>
 </div>
 
+@include('listados.filtros', ['listado' => 'admin.facturas'])
+
+
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
-    <div class="px-5 py-4 border-b border-slate-100">
-        <form method="GET" class="flex flex-wrap gap-3">
-            <input type="text" name="cliente" value="{{ request('cliente') }}" placeholder="Buscar cliente..."
-                   class="border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 w-52">
-            <select name="estado" class="border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-                <option value="">Todos los estados</option>
-                @foreach(['Pendiente','Pagada','Anulada'] as $e)
-                    <option value="{{ $e }}" {{ request('estado') == $e ? 'selected':'' }}>{{ $e }}</option>
-                @endforeach
-            </select>
-            <input type="date" name="fecha_desde" value="{{ request('fecha_desde') }}"
-                   class="border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-            <input type="date" name="fecha_hasta" value="{{ request('fecha_hasta') }}"
-                   class="border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-            <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2 rounded-xl">Filtrar</button>
-        </form>
-    </div>
+
 
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
@@ -60,7 +48,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">No hay facturas registradas.</td></tr>
+                <tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">No se encontraron facturas.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -68,5 +56,6 @@
     @if($facturas->hasPages())
     <div class="px-5 py-4 border-t border-slate-100">{{ $facturas->links() }}</div>
     @endif
+</div>
 </div>
 @endsection

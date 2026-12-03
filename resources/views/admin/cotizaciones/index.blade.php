@@ -2,6 +2,7 @@
 @section('title','Cotizaciones')
 
 @section('content')
+<div class="listing-page">
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-bold text-slate-800">Cotizaciones</h2>
     <a href="{{ route('admin.cotizaciones.create') }}" class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
@@ -10,20 +11,11 @@
     </a>
 </div>
 
+@include('listados.filtros', ['listado' => 'admin.cotizaciones'])
+
+
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
-    <div class="px-5 py-4 border-b border-slate-100">
-        <form method="GET" class="flex gap-3 flex-wrap">
-            <select name="estado" class="border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-                <option value="">Todos los estados</option>
-                <option value="Pendiente" {{ request('estado') == 'Pendiente' ? 'selected':'' }}>Pendiente</option>
-                <option value="Aprobada" {{ request('estado') == 'Aprobada' ? 'selected':'' }}>Aprobada</option>
-                <option value="Rechazada" {{ request('estado') == 'Rechazada' ? 'selected':'' }}>Rechazada</option>
-                <option value="Vencida" {{ request('estado') == 'Vencida' ? 'selected':'' }}>Vencida</option>
-            </select>
-            <input type="text" name="cliente" placeholder="Buscar cliente..." class="border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" value="{{ request('cliente') }}">
-            <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2 rounded-xl">Filtrar</button>
-        </form>
-    </div>
+
     <div class="overflow-x-auto">
         <table class="w-full text-sm">
             <thead>
@@ -64,7 +56,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="8" class="px-5 py-10 text-center text-slate-400">No hay cotizaciones registradas.</td></tr>
+                <tr><td colspan="8" class="px-5 py-10 text-center text-slate-400">No se encontraron cotizaciones.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -72,5 +64,6 @@
     @if($cotizaciones->hasPages())
     <div class="px-5 py-4 border-t border-slate-100">{{ $cotizaciones->links() }}</div>
     @endif
+</div>
 </div>
 @endsection

@@ -15,22 +15,7 @@ class FacturaController extends Controller
     {
         $query = Factura::with(['cliente.usuario', 'orden', 'pagos']);
 
-        if ($request->filled('cliente')) {
-            $query->whereHas('cliente.usuario', fn($q) =>
-                $q->where('nombre', 'like', '%'.$request->cliente.'%')
-            );
-        }
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
-        }
-        if ($request->filled('fecha_desde')) {
-            $query->whereDate('fecha', '>=', $request->fecha_desde);
-        }
-        if ($request->filled('fecha_hasta')) {
-            $query->whereDate('fecha', '<=', $request->fecha_hasta);
-        }
-
-        $facturas = $query->orderByDesc('fecha')->paginate(15);
+        $facturas = $query->orderByDesc('fecha')->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.facturas'))->paginate(15)->withQueryString();
 
         return view('admin.facturas.index', compact('facturas'));
     }

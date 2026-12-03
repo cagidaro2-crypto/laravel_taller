@@ -22,14 +22,7 @@ class CitaController extends Controller
             ->orderBy('fecha')
             ->orderBy('hora');
 
-        if ($request->filled('fecha')) {
-            $query->whereDate('fecha', $request->fecha);
-        }
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
-        }
-
-        $citas = $query->paginate(15);
+        $citas = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'tecnico.citas'))->paginate(15)->withQueryString();
 
         return view('tecnico.citas.index', compact('citas'));
     }

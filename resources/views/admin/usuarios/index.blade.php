@@ -3,6 +3,7 @@
 
 @section('content')
 
+<div class="listing-page">
 {{-- Page Header --}}
 <div class="page-header">
     <div class="page-header-inner">
@@ -19,29 +20,14 @@
     </div>
 </div>
 
+@include('listados.filtros', ['listado' => 'admin.usuarios'])
+
+
 {{-- Table --}}
 <div class="table-wrapper">
 
     {{-- Toolbar --}}
-    <div class="table-toolbar">
-        <div class="table-search">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
-            </svg>
-            <form method="GET">
-                <input type="text" name="buscar" value="{{ request('buscar') }}" placeholder="Buscar por nombre o correo...">
-            </form>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-            <form method="GET">
-                <input type="hidden" name="buscar" value="{{ request('buscar') }}">
-                <button type="submit" class="btn btn-outline btn-sm">
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><path d="M21 21l-4.35-4.35"/><circle cx="11" cy="11" r="8"/></svg>
-                    Buscar
-                </button>
-            </form>
-        </div>
-    </div>
+
 
     {{-- Table --}}
     <div style="overflow-x:auto;">
@@ -119,5 +105,6 @@
     @endif
 </div>
 
+</div>
 @endsection
 

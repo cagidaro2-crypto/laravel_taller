@@ -1,11 +1,17 @@
 @extends('layouts.admin')
 
+@section('title', 'Inventario')
+
 @section('content')
+<div class="listing-page">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-6">
         <h1 class="text-3xl font-bold text-slate-900">Inventario</h1>
         <p class="text-slate-600 mt-2">Gestiona el stock de productos</p>
     </div>
+
+@include('listados.filtros', ['listado' => 'admin.inventario'])
+
 
     <!-- ALERTA STOCK MÍNIMO (RF-68) -->
     @if($bajoStock->isNotEmpty())
@@ -24,7 +30,7 @@
                         <ul class="list-disc list-inside space-y-1">
                             @foreach($bajoStock as $item)
                                 <li>
-                                    <strong>{{ $item->producto->nombre }}</strong> 
+                                    <strong>{{ $item->producto->nombre }}</strong>
                                     (Stock: {{ $item->cantidad }}, Mínimo: {{ $item->stock_minimo }})
                                 </li>
                             @endforeach
@@ -36,45 +42,7 @@
     @endif
 
     <!-- Formulario de Filtros -->
-    <div class="bg-white rounded-xl shadow p-6 mb-6">
-        <form method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-                <label class="block text-sm font-semibold text-slate-900 mb-2">Buscar Producto</label>
-                <input 
-                    type="text" 
-                    name="buscar"
-                    value="{{ request('buscar') }}"
-                    placeholder="Nombre del producto"
-                    class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 outline-none"
-                >
-            </div>
 
-            <div>
-                <label class="block text-sm font-semibold text-slate-900 mb-2">Categoría</label>
-                <select name="categoria" class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 outline-none">
-                    <option value="">Todas</option>
-                    <option value="" {{ request('categoria') === '' ? 'selected' : '' }}>Todas</option>
-                </select>
-            </div>
-
-            <div>
-                <label class="block text-sm font-semibold text-slate-900 mb-2">Filtros</label>
-                <label class="flex items-center">
-                    <input type="checkbox" name="bajo_stock" value="1" {{ request('bajo_stock') ? 'checked' : '' }} class="accent-orange-500">
-                    <span class="ml-2 text-sm text-slate-700">Solo stock bajo</span>
-                </label>
-            </div>
-
-            <div class="md:col-span-3 flex gap-2">
-                <button type="submit" class="bg-orange-500 text-white px-6 py-2.5 rounded-lg hover:bg-orange-600 font-semibold">
-                    Filtrar
-                </button>
-                <a href="{{ route('admin.inventario.index') }}" class="bg-slate-300 text-slate-900 px-6 py-2.5 rounded-lg hover:bg-slate-400 font-semibold">
-                    Limpiar
-                </a>
-            </div>
-        </form>
-    </div>
 
     <!-- Tabla de Inventario -->
     @if($inventario->isEmpty())
@@ -133,5 +101,6 @@
             {{ $inventario->links() }}
         </div>
     @endif
+</div>
 </div>
 @endsection

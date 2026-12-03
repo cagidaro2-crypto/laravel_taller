@@ -19,14 +19,7 @@ class CotizacionController extends Controller
     {
         $query = Cotizacion::with(['cliente.usuario', 'vehiculo', 'usuario']);
 
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
-        }
-        if ($request->filled('cliente')) {
-            $query->whereHas('cliente.usuario', fn($q) => $q->where('nombre', 'like', '%' . $request->cliente . '%'));
-        }
-
-        $cotizaciones = $query->orderByDesc('fecha')->paginate(15);
+        $cotizaciones = $query->orderByDesc('fecha')->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.cotizaciones'))->paginate(15)->withQueryString();
 
         return view('admin.cotizaciones.index', compact('cotizaciones'));
     }

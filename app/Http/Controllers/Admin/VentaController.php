@@ -19,22 +19,7 @@ class VentaController extends Controller
     {
         $query = Venta::with(['cliente.usuario', 'usuario', 'detalles.producto']);
 
-        if ($request->filled('cliente')) {
-            $query->whereHas('cliente.usuario', fn($q) =>
-                $q->where('nombre', 'like', '%'.$request->cliente.'%')
-            );
-        }
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
-        }
-        if ($request->filled('fecha_desde')) {
-            $query->whereDate('fecha', '>=', $request->fecha_desde);
-        }
-        if ($request->filled('fecha_hasta')) {
-            $query->whereDate('fecha', '<=', $request->fecha_hasta);
-        }
-
-        $ventas    = $query->orderByDesc('fecha')->paginate(15);
+        $ventas    = $query->orderByDesc('fecha')->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.ventas'))->paginate(15)->withQueryString();
         $clientes  = Cliente::with('usuario')->get();
         $productos = Producto::where('activo', true)->with('inventario')->get();
 

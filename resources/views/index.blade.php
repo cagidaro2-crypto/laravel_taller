@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Taller Latonería y Pintura — Inicio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}">
+    @fonts
     @vite(['resources/css/app.css'])
 </head>
-<body class="font-sans antialiased text-slate-800 bg-white">
+<body class="public-site font-sans antialiased text-slate-800 bg-white">
 
 {{-- ══════════════════════════════════════
      NAVBAR
@@ -23,7 +24,7 @@
 
 
         {{-- Nav links --}}
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
             <a href="#servicios" class="hover:text-orange-500 transition-colors">Servicios</a>
             <a href="#como-funciona" class="hover:text-orange-500 transition-colors">¿Cómo funciona?</a>
             <a href="#nosotros" class="hover:text-orange-500 transition-colors">Nosotros</a>
@@ -32,6 +33,18 @@
 
         {{-- CTA --}}
         <div class="flex items-center gap-3">
+            <details class="public-mobile-menu lg:hidden">
+                <summary aria-label="Abrir menú de navegación">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </summary>
+                <nav aria-label="Navegación móvil">
+                    <a href="#servicios">Servicios</a>
+                    <a href="#como-funciona">¿Cómo funciona?</a>
+                    <a href="#nosotros">Nosotros</a>
+                    <a href="#contacto">Contacto</a>
+                    @guest <a href="{{ route('login') }}">Iniciar sesión</a> @endguest
+                </nav>
+            </details>
             @auth
                 <a href="{{ match(Auth::user()->rol?->nombre_rol) { 'Administrador' => route('admin.dashboard'), 'Técnico', 'Empleado' => route('tecnico.dashboard'), default => route('cliente.dashboard') } }}" 
                    class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
@@ -56,53 +69,53 @@
 {{-- ══════════════════════════════════════
      HERO
 ════════════════════════════════════════ --}}
-<section class="relative min-h-screen flex items-center overflow-hidden pt-16">
+<section class="home-hero relative flex items-center overflow-hidden" aria-labelledby="home-title">
     {{-- Fondo con imagen --}}
     <div class="absolute inset-0 z-0">
         <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1600&q=80"
-             alt="Taller" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-900/80 to-transparent"></div>
+             alt="Taller" class="home-hero-image w-full h-full object-cover">
+        <div class="home-hero-overlay absolute inset-0"></div>
     </div>
 
-    <div class="relative z-10 max-w-6xl mx-auto px-6 py-24">
-        <div class="max-w-xl">
+    <div class="home-hero-container relative z-10 w-full max-w-6xl mx-auto px-6">
+        <div class="home-hero-content">
             {{-- Badge --}}
-            <div class="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/30 rounded-full px-4 py-1.5 mb-6">
-                <div class="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></div>
-                <span class="text-orange-300 text-xs font-semibold uppercase tracking-wider">Taller profesional</span>
+            <div class="home-hero-badge inline-flex items-center gap-2">
+                <div class="home-hero-dot" aria-hidden="true"></div>
+                <span>Taller profesional</span>
             </div>
 
-            <h1 class="text-white text-5xl sm:text-6xl font-black leading-[1.1] mb-6">
+            <h1 id="home-title" class="home-hero-title">
                 Tu vehículo en<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">
+                <span>
                     las mejores manos
                 </span>
             </h1>
 
-            <p class="text-slate-300 text-lg leading-relaxed mb-10 max-w-md">
+            <p class="home-hero-description">
                 Latonería, pintura y reparación con tecnología de punta. Agenda tu cita, sigue el proceso en tiempo real y recibe tu vehículo como nuevo.
             </p>
 
-            <div class="flex flex-wrap gap-4">
+            <div class="home-hero-actions flex flex-wrap gap-4">
                 <a href="{{ route('register') }}"
-                   class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-2xl text-sm transition-all hover:scale-105 shadow-lg shadow-orange-500/30">
+                   class="home-hero-button home-hero-primary inline-flex items-center gap-2">
                     Agenda tu cita
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                     </svg>
                 </a>
                 <a href="#servicios"
-                   class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-2xl text-sm border border-white/20 transition-colors backdrop-blur-sm">
+                   class="home-hero-button home-hero-secondary inline-flex items-center gap-2">
                     Ver servicios
                 </a>
             </div>
 
             {{-- Stats --}}
-            <div class="flex gap-8 mt-14 pt-10 border-t border-white/10">
+            <div class="home-hero-stats">
                 @foreach([['500+','Vehículos atendidos'],['98%','Clientes satisfechos'],['10+','Años de experiencia']] as [$num,$lab])
                 <div>
-                    <p class="text-2xl font-black text-white">{{ $num }}</p>
-                    <p class="text-slate-400 text-xs mt-0.5">{{ $lab }}</p>
+                    <p class="home-hero-stat-value">{{ $num }}</p>
+                    <p class="home-hero-stat-label">{{ $lab }}</p>
                 </div>
                 @endforeach
             </div>
@@ -418,5 +431,13 @@
     </div>
 </section>
 
+<script>
+document.querySelectorAll('.public-mobile-menu nav a').forEach(link => {
+    link.addEventListener('click', () => link.closest('details').removeAttribute('open'));
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') document.querySelector('.public-mobile-menu')?.removeAttribute('open');
+});
+</script>
 </body>
 </html>

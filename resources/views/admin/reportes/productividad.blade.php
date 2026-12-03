@@ -2,6 +2,7 @@
 @section('title','Reporte de Productividad')
 
 @section('content')
+<div class="listing-page">
 <div class="mb-6 flex justify-between items-center">
     <a href="{{ route('admin.reportes.index') }}" class="text-slate-600 hover:text-slate-800 text-sm font-medium">← Volver</a>
     
@@ -18,6 +19,8 @@
         <p>Período: <span class="font-semibold">{{ \Carbon\Carbon::parse($request->fecha_desde)->format('d/m/Y') }}</span> - <span class="font-semibold">{{ \Carbon\Carbon::parse($request->fecha_hasta)->format('d/m/Y') }}</span></p>
     </div>
 </div>
+
+@include('listados.filtros', ['listado' => 'admin.reporte-productividad'])
 
 @if(!$sinDatos)
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -70,4 +73,5 @@
         <p class="text-slate-600">No hay datos para el período seleccionado</p>
     </div>
 @endif
+</div>
 @endsection

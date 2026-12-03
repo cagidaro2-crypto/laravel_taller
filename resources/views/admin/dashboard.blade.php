@@ -2,12 +2,12 @@
 @section('title','Panel Administrativo')
 
 @section('content')
-<div class="space-y-8">
+<div class="dashboard-overview space-y-8">
 
     <!-- ══════════════════════════════════════════════════
          BANNER DE BIENVENIDA ADMINISTRATIVO
     ══════════════════════════════════════════════════ -->
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 p-6 sm:p-8 text-white shadow-xl shadow-slate-950/20">
+    <div class="dashboard-welcome relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 p-6 sm:p-8 text-white shadow-xl shadow-slate-950/20">
         <!-- Luces ambientales de fondo -->
         <div class="absolute -right-12 -top-12 w-64 h-64 bg-orange-600/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -16,10 +16,10 @@
             <div class="space-y-2">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs font-semibold uppercase tracking-wider">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Sistema en Línea · Administrador General
+                    Vista general de tu taller
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    Bienvenido, <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-400">{{ auth()->user()->nombre }}</span> 👑
+                    Bienvenido, <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-400">{{ auth()->user()->nombre }}</span>
                 </h1>
                 <p class="text-slate-300 text-sm max-w-xl leading-relaxed">
                     Control central de operaciones de latonería, asignación a técnicos, facturación y stock de repuestos.

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(request()->boolean('modal') ? 'layouts.modal' : 'layouts.admin')
 @section('title', 'Editar Producto')
 
 @section('content')
@@ -90,7 +90,7 @@
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Marca
                 </label>
-                <input type="text" name="marca" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" value="{{ old('marca', $producto->marca) }}">
+                <input type="text" name="marca" data-catalog="product-brand" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" value="{{ old('marca', $producto->marca) }}">
             </div>
         </div>
     </div>

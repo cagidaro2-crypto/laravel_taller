@@ -1,5 +1,7 @@
 @extends('layouts.tecnico')
 
+@section('title', 'Registrar venta')
+
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8 flex items-center gap-4">

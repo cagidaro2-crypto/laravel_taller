@@ -2,6 +2,7 @@
 @section('title', 'Mis Facturas')
 
 @section('content')
+<div class="listing-page">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
@@ -9,6 +10,9 @@
             <p class="text-slate-600 mt-1 text-sm">Consulta y descarga los comprobantes y facturas emitidos por el taller</p>
         </div>
     </div>
+
+@include('listados.filtros', ['listado' => 'cliente.facturas'])
+
 
     @if(session('success'))
         <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl flex items-center gap-3">
@@ -50,21 +54,7 @@
         </div>
     </div>
 
-    <!-- Filtros de Estado -->
-    <div class="flex items-center gap-2 mb-6">
-        <a href="{{ route('cliente.facturas.index') }}" 
-           class="px-4 py-2 rounded-xl text-xs font-semibold transition {{ !request('estado') ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
-            Todas
-        </a>
-        <a href="{{ route('cliente.facturas.index', ['estado' => 'Pendiente']) }}" 
-           class="px-4 py-2 rounded-xl text-xs font-semibold transition {{ request('estado') === 'Pendiente' ? 'bg-amber-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
-            Pendientes
-        </a>
-        <a href="{{ route('cliente.facturas.index', ['estado' => 'Pagada']) }}" 
-           class="px-4 py-2 rounded-xl text-xs font-semibold transition {{ request('estado') === 'Pagada' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200' }}">
-            Pagadas
-        </a>
-    </div>
+
 
     @if($facturas->isEmpty())
         <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-12 text-center">
@@ -142,12 +132,12 @@
 
                         <!-- Columna 4: Botones -->
                         <div class="flex flex-col sm:flex-row md:flex-col gap-2 justify-end">
-                            <a href="{{ route('cliente.facturas.show', $factura) }}" 
+                            <a href="{{ route('cliente.facturas.show', $factura) }}"
                                class="inline-flex items-center justify-center gap-2 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-semibold px-4 py-2.5 rounded-xl transition text-xs">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                 Ver Detalle
                             </a>
-                            <a href="{{ route('cliente.facturas.pdf', $factura) }}" 
+                            <a href="{{ route('cliente.facturas.pdf', $factura) }}"
                                class="inline-flex items-center justify-center gap-2 bg-orange-600 text-white hover:bg-orange-700 font-semibold px-4 py-2.5 rounded-xl transition text-xs shadow-sm shadow-orange-200">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                 Descargar PDF
@@ -162,5 +152,6 @@
             </div>
         </div>
     @endif
+</div>
 </div>
 @endsection

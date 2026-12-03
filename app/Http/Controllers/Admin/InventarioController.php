@@ -14,17 +14,7 @@ class InventarioController extends Controller
         $query = Inventario::with(['producto.categoria'])
             ->join('productos', 'inventario.id_producto', '=', 'productos.id_producto');
 
-        if ($request->filled('categoria')) {
-            $query->whereHas('producto', fn($q) => $q->where('id_categoria', $request->categoria));
-        }
-        if ($request->filled('bajo_stock')) {
-            $query->whereRaw('inventario.cantidad <= inventario.stock_minimo');
-        }
-        if ($request->filled('buscar')) {
-            $query->whereHas('producto', fn($q) => $q->where('nombre', 'like', '%' . $request->buscar . '%'));
-        }
-
-        $inventario    = $query->select('inventario.*')->paginate(15);
+        $inventario    = $query->select('inventario.*')->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.inventario'))->paginate(15)->withQueryString();
         $bajoStock     = Inventario::with('producto')->whereRaw('cantidad <= stock_minimo')->get();
 
         return view('admin.inventario.index', compact('inventario', 'bajoStock'));

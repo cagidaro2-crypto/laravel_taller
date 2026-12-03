@@ -24,7 +24,7 @@ class HistorialVehiculoController extends Controller
         ->with(['vehiculo.fotos', 'vehiculo.estado', 'usuario'])
         ->orderByDesc('fecha')
         ->orderByDesc('id_historial')
-        ->get();
+        ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.historial'))->get();
 
         return view('cliente.historial.index', compact('historial'));
     }

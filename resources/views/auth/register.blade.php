@@ -1,46 +1,20 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Cliente — Taller Latonería</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Crear cuenta | Taller Latonería</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}">
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
 </head>
-<body class="min-h-full bg-slate-950 text-slate-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 selection:bg-orange-500 selection:text-white">
-
-    <!-- Luces de fondo ambientales -->
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-orange-600/15 rounded-full blur-[140px]"></div>
-        <div class="absolute bottom-0 right-10 w-[500px] h-[400px] bg-amber-500/10 rounded-full blur-[120px]"></div>
-    </div>
-
-    <div class="relative z-10 sm:mx-auto sm:w-full sm:max-w-2xl">
-        <!-- Logo Header -->
-        <div class="text-center mb-8">
-            <a href="{{ route('inicio') }}" class="inline-flex items-center gap-3 group">
-                <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center p-1 shadow-md group-hover:scale-105 transition-transform duration-300">
-                    <img src="{{ asset('img/logo.png') }}" alt="Logo" class="h-full w-auto object-contain">
-                </div>
-                <div class="text-left">
-                    <span class="text-xl font-extrabold tracking-tight text-white block">Taller Latonería</span>
-                    <span class="text-xs font-semibold tracking-wider uppercase text-orange-400">Portal del Cliente</span>
-                </div>
-            </a>
-            <h2 class="mt-6 text-3xl font-extrabold text-white tracking-tight">Crea tu cuenta de cliente</h2>
-            <p class="mt-2 text-sm text-slate-400 max-w-md mx-auto">
-                Registra tus datos para dar de alta tus vehículos, agendar citas de taller y descargar tus facturas digitales.
-            </p>
-        </div>
-
-        <!-- Tarjeta del Formulario -->
-        <div class="bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl shadow-black/60">
-
+<body class="auth-page">
+    <main class="auth-shell auth-registration">
+        @include('auth.partials.brand')
+        <section class="auth-form-panel" aria-labelledby="registration-heading">
+            @include('auth.partials.mobile-logo')
+            <h1 id="registration-heading">Crea tu cuenta</h1>
+            <p class="auth-intro">Completa tus datos para consultar tus vehículos y servicios. Los campos con * son obligatorios.</p>
             @auth
                 <div class="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-sm space-y-2">
                     <div class="flex items-center gap-2 font-semibold text-amber-300">
@@ -76,19 +50,19 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('register.post') }}" class="space-y-6">
+            <form method="POST" action="{{ route('register.post') }}" class="registration-form">
                 @csrf
 
-                <!-- Fila 1: Nombre Completo -->
+                <h3>Datos personales</h3>
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                    <label for="registro-nombre" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                         Nombre completo <span class="text-orange-400">*</span>
                     </label>
-                    <input 
-                        type="text" 
-                        name="nombre" 
-                        value="{{ old('nombre') }}" 
-                        required 
+                    <input
+                        id="registro-nombre" type="text"
+                        name="nombre"
+                        value="{{ old('nombre') }}"
+                        required
                         placeholder="Ej. Juan Carlos Pérez"
                         class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('nombre') border-rose-500 @enderror"
                     >
@@ -97,27 +71,27 @@
                 <!-- Fila 2: Documento y Teléfono -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                        <label for="registro-documento" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                             Identificación / Cédula <span class="text-orange-400">*</span>
                         </label>
-                        <input 
-                            type="text" 
-                            name="documento" 
-                            value="{{ old('documento') }}" 
-                            required 
+                        <input
+                            id="registro-documento" type="text"
+                            name="documento"
+                            value="{{ old('documento') }}"
+                            required
                             placeholder="Número de documento"
                             class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('documento') border-rose-500 @enderror"
                         >
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                        <label for="registro-telefono" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                             Teléfono / Móvil
                         </label>
-                        <input 
-                            type="text" 
-                            name="telefono" 
-                            value="{{ old('telefono') }}" 
+                        <input
+                            id="registro-telefono" type="text"
+                            name="telefono"
+                            value="{{ old('telefono') }}"
                             placeholder="Ej. +57 300 123 4567"
                             class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm"
                         >
@@ -127,43 +101,43 @@
                 <!-- Fila 3: Correo y Dirección -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                        <label for="registro-correo" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                             Correo electrónico <span class="text-orange-400">*</span>
                         </label>
-                        <input 
-                            type="email" 
-                            name="correo" 
-                            value="{{ old('correo') }}" 
-                            required 
+                        <input
+                            id="registro-correo" type="email"
+                            name="correo"
+                            value="{{ old('correo') }}"
+                            required
                             placeholder="tu@correo.com"
                             class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('correo') border-rose-500 @enderror"
                         >
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                        <label for="registro-direccion" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                             Dirección de residencia
                         </label>
-                        <input 
-                            type="text" 
-                            name="direccion" 
-                            value="{{ old('direccion') }}" 
+                        <input
+                            id="registro-direccion" type="text"
+                            name="direccion"
+                            value="{{ old('direccion') }}"
                             placeholder="Ciudad, Calle o Carrera"
                             class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm"
                         >
                     </div>
                 </div>
 
-                <!-- Fila 4: Contraseña y Confirmación -->
+                <h3>Seguridad de tu cuenta</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                        <label for="registro-password" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                             Contraseña <span class="text-orange-400">*</span>
                         </label>
-                        <input 
-                            type="password" 
-                            name="password" 
-                            required 
+                        <input
+                            id="registro-password" type="password"
+                            name="password" autocomplete="new-password"
+                            required
                             placeholder="••••••••"
                             class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('password') border-rose-500 @enderror"
                         >
@@ -171,13 +145,13 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
+                        <label for="registro-password_confirmation" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
                             Confirmar contraseña <span class="text-orange-400">*</span>
                         </label>
-                        <input 
-                            type="password" 
-                            name="password_confirmation" 
-                            required 
+                        <input
+                            id="registro-password_confirmation" type="password"
+                            name="password_confirmation" autocomplete="new-password"
+                            required
                             placeholder="••••••••"
                             class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm"
                         >
@@ -185,8 +159,8 @@
                 </div>
 
                 <!-- Botón de Registro -->
-                <button 
-                    type="submit" 
+                <button
+                    type="submit"
                     class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 transition-all duration-200 transform active:scale-98 flex items-center justify-center gap-2"
                 >
                     <span>Completar Registro</span>
@@ -196,16 +170,15 @@
                 </button>
             </form>
 
-            <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+            <div class="auth-footer">
                 <p class="text-sm text-slate-400">
-                    ¿Ya tienes una cuenta registrada? 
+                    ¿Ya tienes una cuenta registrada?
                     <a href="{{ route('login') }}" class="font-bold text-orange-400 hover:text-orange-300 transition-colors ml-1">
                         Inicia sesión aquí
                     </a>
                 </p>
             </div>
-        </div>
-    </div>
-
+        </section>
+    </main>
 </body>
 </html>

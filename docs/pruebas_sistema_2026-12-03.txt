@@ -1,0 +1,161 @@
+INFORME DE PRUEBAS DEL SISTEMA
+Fecha: 3 de diciembre de 2026 (America/Bogota)
+
+RESULTADO
+145 comprobaciones de auditoría: 125 correctas y 20 fallidas.
+Las 20 comprobaciones fallidas corresponden a los 17 hallazgos descritos abajo;
+un mismo error de proveedores afecta cuatro operaciones.
+Además, las 16 pruebas de regresión existentes ejecutadas pasaron, con 149 aserciones.
+La compilación de Vite pasó. No se encontraron errores de sintaxis en los 98
+archivos PHP de app/, routes/ y config/, ni en los módulos JavaScript revisados.
+
+ALCANCE Y PROTECCIÓN DE DATOS
+Se probaron los paneles de administrador, técnico y cliente con registros
+relacionados: usuarios, clientes, vehículos, citas, órdenes, servicios, productos,
+inventario, ventas, cotizaciones, facturas, pagos, historial y notificaciones.
+Se revisaron pantallas, creación, edición, desactivación, eliminación, permisos,
+validaciones, cálculos, tres descargas PDF y reportes/CSV.
+Todos los registros creados, modificados o eliminados fueron datos sintéticos
+en SQLite en memoria. Se simularon archivos y correo. De la base MySQL instalada
+solamente se consultaron metadatos de columnas, sin modificar sus registros.
+
+HALLAZGOS CONFIRMADOS
+
+01. CRÍTICO: recuperación de contraseña muestra el enlace privado en pantalla.
+    Al solicitar la recuperación con un correo registrado, la respuesta contiene
+    el enlace de cambio de contraseña. No es necesario demostrar acceso al correo.
+    Esto permite obtener enlaces para cuentas ajenas conociendo su dirección.
+    Fuente: app/Http/Controllers/Auth/PasswordController.php:98.
+
+02. ALTO: ruta de diagnóstico pública expone usuarios.
+    GET /debug/login-test devuelve HTTP 200 sin autenticación e incluye nombres,
+    correos y roles. La comprobación se realizó con cuentas ficticias.
+    Fuente: routes/web.php:36.
+
+03. ALTO: un técnico puede ver órdenes de otro técnico.
+    Un técnico distinto del asignado obtiene HTTP 200 al solicitar
+    /tecnico/ordenes/1; se esperaba HTTP 403. Las rutas de modificación y materiales
+    sí bloquearon este acceso, pero el detalle general no lo hace.
+    Fuente: app/Http/Controllers/Tecnico/OrdenTrabajoController.php:28.
+
+04. ALTO: una venta de administrador puede dejar el inventario negativo.
+    Con 5 unidades disponibles se enviaron dos renglones del mismo producto,
+    cada uno de 4 unidades. Se aceptó la venta de 8 unidades. La validación
+    comprueba cada renglón por separado, sin sumar las cantidades repetidas.
+    Fuente: app/Http/Controllers/Admin/VentaController.php:51.
+
+05. ALTO: registrar materiales elimina el valor de los servicios del subtotal.
+    Orden de prueba: servicios 30000 + productos 2000. Al agregar material de 1000,
+    el subtotal correcto era 33000, pero se guardó 3000. El cálculo suma un atributo
+    valor_unitario que no existe en los registros de servicios de la orden.
+    Fuente: app/Http/Controllers/Tecnico/ConsumoMaterialController.php:125.
+
+06. ALTO: pago del cliente duplica importes previamente abonados.
+    Factura de 38080 con abono previo de 10000. Al marcarla pagada desde el portal,
+    se agregó otro pago por el total completo y quedó registrado un total de 48080.
+    Debía registrarse solamente el saldo de 28080.
+    Fuente: app/Http/Controllers/Cliente/FacturaController.php:104.
+
+07. ALTO: convertir la misma cotización puede generar facturas duplicadas.
+    Se aprobó una cotización y se ejecutó dos veces su conversión. Se generaron
+    dos facturas para la misma cotización, sin una comprobación de factura previa.
+    Fuente: app/Http/Controllers/Admin/CotizacionController.php:101.
+
+08. ALTO: el formulario de alta de productos envía nombres de campos incorrectos.
+    El formulario envía name, categ y venta, mientras el controlador requiere
+    nombre, id_categoria y precio_venta. Usando exactamente los campos renderizados,
+    el servidor devuelve HTTP 422 aunque el usuario complete los datos visibles.
+    Otros nombres desalineados incluyen id/codigo, unidad/unidad_medida,
+    stok/stock_inicial y precio/precio_compra.
+    Fuentes: resources/views/admin/productos/create.blade.php:36 y
+    app/Http/Controllers/Admin/ProductoController.php:32.
+
+09. ALTO: el módulo de proveedores tiene un parámetro de ruta incompatible.
+    Las rutas resource utilizan {proveedore}, pero el controlador recibe
+    Proveedor $proveedor. No se enlaza el registro solicitado correctamente.
+    Resultados: Ver y Editar devuelven HTTP 500; actualizar rechaza como duplicados
+    el documento/correo del propio proveedor; eliminar muestra éxito pero deja
+    intacto el registro. Cuatro comprobaciones fallidas por la misma causa.
+    Fuentes: routes/admin.php (resource proveedores) y
+    app/Http/Controllers/Admin/ProveedorController.php:42, 53 y 67.
+
+10. ALTO: se puede asociar una venta al vehículo de otro cliente.
+    Se registró una venta para el cliente 1 utilizando el vehículo del cliente 2.
+    El servidor aceptó ambos identificadores porque solo valida que existan,
+    sin comprobar que el vehículo pertenezca al cliente de la venta.
+    Fuente: app/Http/Controllers/Tecnico/VentaController.php:49.
+
+11. ALTO: desmarcar Usuario activo no desactiva la cuenta.
+    Un checkbox desmarcado no envía el campo activo. El controlador interpreta
+    la ausencia como true, por lo que guarda la cuenta nuevamente activa.
+    Fuente: app/Http/Controllers/Admin/UsuarioController.php:102.
+
+12. MEDIO: omitir el código de producto genera error 500.
+    El código no se valida como obligatorio, pero productos.codigo es NOT NULL.
+    Un envío sin código pasa la validación inicial y falla en la base de datos.
+    Se confirmó la restricción también en los metadatos de MySQL instalado.
+    Fuente: app/Http/Controllers/Admin/ProductoController.php:32.
+
+13. MEDIO: la recuperación anuncia un correo que no envía.
+    Se comprobó el envío usando un mailer simulado: se enviaron cero mensajes.
+    La llamada de envío está comentada; no es un fallo de credenciales SMTP.
+    Fuente: app/Http/Controllers/Auth/PasswordController.php:93.
+
+14. MEDIO: algunos enlaces de recuperación generan error 404.
+    El token se genera con Hash::make y puede contener /. La ruta no admite
+    barras dentro de {token}. Un token de prueba con barras no abrió el formulario.
+    Fuente: app/Http/Controllers/Auth/PasswordController.php:80 y ruta
+    /reset-contrasena/{id}/{token} en routes/web.php.
+
+15. MEDIO: la duración estimada del servicio se pierde.
+    El formulario admite duracion_estimada y el controlador la recibe, pero no
+    existe en la tabla de servicios ni en los atributos permitidos del modelo.
+    Se enviaron 2.5 horas y el dato quedó ausente. Se confirmó la ausencia de
+    la columna tanto en migraciones como en MySQL instalado.
+    Fuentes: app/Models/Admin/Servicio.php:15 y
+    database/migrations/2026_08_12_194151_create_servicios_table.php.
+
+16. MEDIO: el ajuste de inventario no deja registro del motivo.
+    Se modificó la cantidad indicando un motivo obligatorio. La cantidad cambió,
+    pero el número de registros en auditoria_inventario no aumentó.
+    Fuente: app/Http/Controllers/Admin/InventarioController.php:29.
+
+17. MEDIO: las migraciones no reproducen la base instalada para notificaciones.
+    La base MySQL actual admite factura_generada en notificaciones.tipo,
+    pero la migración solamente admite cuatro tipos que no lo incluyen.
+    En una instalación desde cero, generar una factura y su notificación puede
+    fallar por la restricción del tipo. Es una inconsistencia de instalación,
+    diferenciada de los errores del sistema actualmente instalado.
+    Fuente: database/migrations/2026_09_24_create_notificaciones_table.php:19.
+
+COMPROBACIONES QUE FUNCIONARON
+Entre otras: inicio de sesión de los tres roles, rechazo de contraseña incorrecta,
+rechazo del login de una cuenta ya inactiva, registro público de cliente, cambio
+de contraseña autenticado, cierre de sesión, protección de los paneles para
+invitados, protección de vehículos y facturas ajenas de clientes, creación y
+edición de vehículos, fotos, listados y filtros, citas y cancelación, rechazo de
+horario ocupado, aprobación de cotizaciones, abonos administrativos, venta normal
+de técnico con IVA/stock, rechazo de stock insuficiente, devolución de stock al
+anular ventas, PDF de facturas de los tres roles y los tres reportes con CSV.
+
+REPRODUCCIÓN
+Auditoría completa, exclusivamente con fixtures aislados:
+php vendor/phpunit/phpunit/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Feature/SystemAuditTest.php
+
+Regresión existente ejecutada:
+php vendor/phpunit/phpunit/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Feature/VehicleRegistrationTest.php tests/Feature/ListadoFiltersTest.php tests/Feature/ListadosPagesTest.php tests/Feature/ExampleTest.php tests/Unit/ExampleTest.php
+
+Resultados individuales: storage/app/testing/system-audit.json.
+Errores técnicos de los fixtures: storage/framework/testing/system-audit.log.
+
+LÍMITES DE LA PRUEBA
+La prueba usa SQLite en memoria y no demuestra ausencia de condiciones de carrera
+en MySQL ni entrega real de correos. Se normalizaron las fechas/horas de los datos
+de prueba para reflejar el almacenamiento DATE/TIME de MySQL. Para comprobar
+duplicidad de facturas se permitió en ese escenario aislado el tipo de notificación
+que ya admite la base instalada; la inconsistencia de migraciones se probó aparte.
+No se ejecutó RolesAndPanelsTest.php original porque fuerza la conexión MySQL
+real y presupone usuarios/IDs existentes. Sus escenarios de acceso fueron
+cubiertos por la nueva auditoría aislada.
+Esta revisión deja pruebas y diagnóstico; no modifica la lógica del sistema
+ni corrige automáticamente los errores enumerados.

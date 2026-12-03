@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title','Panel') — @yield('role') | Taller Latonería</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}">
+    @fonts
     @vite(['resources/css/app.css','resources/js/app.js'])
+    @stack('styles')
 </head>
-<body style="height:100%; display:flex; flex-direction:column; font-family:'Plus Jakarta Sans','Inter',sans-serif; -webkit-font-smoothing:antialiased;">
+<body class="system-app" style="height:100%; display:flex; flex-direction:column; -webkit-font-smoothing:antialiased;">
+<a href="#main-content" class="skip-navigation">Saltar al contenido</a>
 
 {{-- Overlay mobile --}}
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
@@ -22,11 +23,7 @@
         {{-- Logo --}}
         <div class="sidebar-logo">
             <div class="sidebar-logo-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3-3a1 1 0 000-1.4l-1.6-1.6a1 1 0 00-1.4 0z"/>
-                    <path d="M5 20L4 16l4-4 7 1-3.5 3.5z"/>
-                    <path d="M9 12l-4 4"/>
-                </svg>
+                <img src="{{ asset('img/logo.png') }}" alt="Logo del taller">
             </div>
             <div style="min-width:0;">
                 <p class="sidebar-logo-title">Taller Latonería</p>
@@ -35,9 +32,10 @@
         </div>
 
         {{-- Nav --}}
-        <nav class="sidebar-nav">
+        <nav class="sidebar-nav" aria-label="Navegación principal">
             @yield('nav-items')
         </nav>
+        <div class="sidebar-footer">Taller Latonería y Pintura</div>
     </aside>
 
     {{-- ── MAIN CONTENT ── --}}
@@ -46,12 +44,13 @@
         {{-- Topbar --}}
         <header class="topbar">
             <div class="topbar-left">
-                <button class="topbar-menu-btn" onclick="toggleSidebar()" aria-label="Menú">
+                <button class="topbar-menu-btn" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()" aria-label="Menú">
                     <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
                 <div>
+                    <p class="topbar-caption">Tu espacio de gestión</p>
                     <h1 class="topbar-title">@yield('title','Panel')</h1>
                 </div>
             </div>
@@ -60,10 +59,11 @@
                 
                 {{-- User Menu Dropdown --}}
                 <div style="position:relative;">
-                    <button onclick="toggleUserMenu()" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors" style="border:1px solid #e2e8f0;">
-                        <div style="width:32px; height:32px; background:linear-gradient(135deg, #f97316, #ea580c); box-shadow:0 2px 8px rgba(234,88,12,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:12px;">
-                            {{ strtoupper(substr(auth()->user()->nombre, 0, 2)) }}
+                    <button type="button" onclick="toggleUserMenu()" class="profile-button" id="profileToggle" aria-controls="userMenuDropdown" aria-expanded="false" aria-label="Menú de tu cuenta">
+                        <div class="profile-avatar">
+                            {{ mb_strtoupper(mb_substr(auth()->user()->nombre, 0, 2)) }}
                         </div>
+                        <span class="profile-name">{{ auth()->user()->nombre }}</span>
                         <svg id="userMenuIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" style="width:16px; height:16px; transition:transform 0.3s;">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
                         </svg>
@@ -86,9 +86,9 @@
                         </a>
                         
                         {{-- Logout --}}
-                        <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+                        <form method="POST" action="{{ route('logout') }}" data-confirm-logout style="margin:0;">
                             @csrf
-                            <button type="submit" onclick="return confirm('¿Deseas cerrar sesión?')" style="width:100%; display:flex; align-items:center; gap:12px; padding:12px 16px; color:#ef4444; text-decoration:none; background:none; border:none; cursor:pointer; transition:background-color 0.2s; font-size:14px; font-family:inherit;" onmouseover="this.style.backgroundColor='#fee2e2'" onmouseout="this.style.backgroundColor='transparent'">
+                            <button type="submit" style="width:100%; display:flex; align-items:center; gap:12px; padding:12px 16px; color:#ef4444; text-decoration:none; background:none; border:none; cursor:pointer; transition:background-color 0.2s; font-size:14px; font-family:inherit;" onmouseover="this.style.backgroundColor='#fee2e2'" onmouseout="this.style.backgroundColor='transparent'">
                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" style="width:16px; height:16px; flex-shrink:0;">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                                 </svg>
@@ -101,7 +101,8 @@
         </header>
 
         {{-- Alerts --}}
-        <div style="padding: 16px 28px 0;">
+        @if(session('success') || session('error') || session('info') || $errors->any())
+        <div class="system-alerts">
             @if(session('success'))
                 <div class="alert alert-success">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -129,7 +130,9 @@
             @endif
         </div>
 
-        <main class="page-content">
+        @endif
+
+        <main id="main-content" class="page-content" tabindex="-1">
             @yield('content')
         </main>
     </div>
@@ -139,15 +142,15 @@
 function toggleSidebar() {
     const s = document.getElementById('sidebar');
     const o = document.getElementById('overlay');
-    s.classList.toggle('translate-x-0');
-    s.classList.toggle('-translate-x-full');
-    o.classList.toggle('active');
+    const open = s.classList.toggle('is-open');
+    o.classList.toggle('active', open);
+    document.getElementById('sidebarToggle')?.setAttribute('aria-expanded', String(open));
 }
 function closeSidebar() {
     const s = document.getElementById('sidebar');
     const o = document.getElementById('overlay');
-    s.classList.remove('translate-x-0');
-    s.classList.add('-translate-x-full');
+    s.classList.remove('is-open');
+    document.getElementById('sidebarToggle')?.setAttribute('aria-expanded', 'false');
     o.classList.remove('active');
 }
 function toggleUserMenu() {
@@ -155,6 +158,7 @@ function toggleUserMenu() {
     const icon = document.getElementById('userMenuIcon');
     const isOpen = dropdown.style.display === 'block';
     dropdown.style.display = isOpen ? 'none' : 'block';
+    document.getElementById('profileToggle')?.setAttribute('aria-expanded', String(!isOpen));
     icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
 }
 // Cerrar menú cuando se hace click fuera
@@ -163,10 +167,24 @@ document.addEventListener('click', function(event) {
     const button = event.target.closest('button[onclick="toggleUserMenu()"]');
     if (!button && !event.target.closest('#userMenuDropdown')) {
         dropdown.style.display = 'none';
+        document.getElementById('profileToggle')?.setAttribute('aria-expanded', 'false');
         document.getElementById('userMenuIcon').style.transform = 'rotate(0deg)';
     }
 });
 </script>
+<script>
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeSidebar();
+        const menu = document.getElementById('userMenuDropdown');
+        if (menu?.style.display === 'block') { toggleUserMenu(); document.getElementById('profileToggle')?.focus(); }
+    }
+});
+</script>
+@include('layouts.partials.logout-confirmation')
+@include('layouts.partials.crud-modals')
+@stack('dialogs')
+@include('layouts.partials.catalogos')
 @stack('scripts')
 </body>
 </html>

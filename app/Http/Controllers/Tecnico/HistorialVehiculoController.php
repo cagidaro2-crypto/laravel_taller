@@ -20,13 +20,14 @@ class HistorialVehiculoController extends Controller
                 })->orWhere('id_usuario', Auth::id());
             })
             ->orderByDesc('fecha')
-            ->paginate(20);
+            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'tecnico.historial'))->paginate(20)->withQueryString();
 
         return view('tecnico.historial.index', compact('historial'));
     }
 
-    public function show(HistorialVehiculo $historialVehiculo)
+    public function show(HistorialVehiculo $historial)
     {
+        $historialVehiculo = $historial;
         $autorizado = $historialVehiculo->id_usuario === Auth::id() || 
             ($historialVehiculo->vehiculo && $historialVehiculo->vehiculo->ordenesTrabajo()->where('id_usuario', Auth::id())->exists());
         abort_if(!$autorizado, 403);

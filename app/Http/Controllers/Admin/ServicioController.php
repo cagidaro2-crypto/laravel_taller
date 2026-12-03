@@ -10,7 +10,7 @@ class ServicioController extends Controller
 {
     public function index()
     {
-        $servicios = Servicio::paginate(15);
+        $servicios = Servicio::query()->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.servicios'))->paginate(15)->withQueryString();
         return view('admin.servicios.index', compact('servicios'));
     }
 

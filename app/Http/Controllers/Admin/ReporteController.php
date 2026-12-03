@@ -51,6 +51,11 @@ class ReporteController extends Controller
             'fecha_hasta' => 'required|date|after_or_equal:fecha_desde',
         ]);
 
+        $request->validate([
+            'fecha_desde' => 'required|date',
+            'fecha_hasta' => 'required|date|after_or_equal:fecha_desde',
+        ]);
+
         $ventas = Venta::whereBetween('fecha', [$request->fecha_desde, $request->fecha_hasta])
             ->where('estado', 'Completada')
             ->with(['detalles.producto', 'cliente.usuario'])

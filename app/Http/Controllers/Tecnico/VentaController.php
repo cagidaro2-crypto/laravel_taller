@@ -24,7 +24,7 @@ class VentaController extends Controller
         $ventas = Venta::where('id_usuario', Auth::id())
             ->with(['cliente.usuario', 'detalles'])
             ->orderByDesc('fecha')
-            ->paginate(15);
+            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'tecnico.ventas'))->paginate(15)->withQueryString();
 
         return view('tecnico.ventas.index', compact('ventas'));
     }

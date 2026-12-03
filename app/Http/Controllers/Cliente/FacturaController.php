@@ -22,11 +22,7 @@ class FacturaController extends Controller
             ->with(['orden.vehiculo', 'cotizacion.vehiculo', 'pagos'])
             ->orderByDesc('fecha');
 
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
-        }
-
-        $facturas = $query->paginate(12);
+        $facturas = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.facturas'))->paginate(12)->withQueryString();
 
         $totales = [
             'total'     => Factura::where('id_cliente', $clienteId)->count(),

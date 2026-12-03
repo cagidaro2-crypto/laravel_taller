@@ -10,7 +10,7 @@ class ProveedorController extends Controller
 {
     public function index()
     {
-        $proveedores = Proveedor::paginate(15);
+        $proveedores = Proveedor::query()->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.proveedores'))->paginate(15)->withQueryString();
         return view('admin.proveedores.index', compact('proveedores'));
     }
 

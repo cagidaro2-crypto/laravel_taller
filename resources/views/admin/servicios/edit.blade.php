@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends(request()->boolean('modal') ? 'layouts.modal' : 'layouts.admin')
 @section('title','Editar Servicio')
 
 @section('content')

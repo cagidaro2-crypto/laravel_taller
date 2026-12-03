@@ -1,6 +1,9 @@
 @extends('layouts.cliente')
 
+@section('title', 'Citas')
+
 @section('content')
+<div class="listing-page">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
@@ -12,6 +15,9 @@
             Nueva Cita
         </a>
     </div>
+
+@include('listados.filtros', ['listado' => 'cliente.citas'])
+
 
     @if(session('success'))
         <div class="mb-6 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg flex items-start gap-3">
@@ -57,12 +63,12 @@
                                     <div class="flex-1">
                                         <h3 class="font-bold text-slate-900 text-lg">{{ $cita->vehiculo->placa }}</h3>
                                         <p class="text-slate-600 text-sm">{{ $cita->vehiculo->marca }} {{ $cita->vehiculo->modelo }} ({{ $cita->vehiculo->anio }})</p>
-                                        
+
                                         <div class="mt-3 flex items-center gap-2">
                                             <span class="px-3 py-1 rounded-full text-sm font-semibold
-                                                {{ $cita->estado === 'Completado' ? 'bg-green-100 text-green-700' : 
-                                                   ($cita->estado === 'Cancelado' ? 'bg-red-100 text-red-700' : 
-                                                   ($cita->estado === 'En Progreso' ? 'bg-blue-100 text-blue-700' : 
+                                                {{ $cita->estado === 'Completado' ? 'bg-green-100 text-green-700' :
+                                                   ($cita->estado === 'Cancelado' ? 'bg-red-100 text-red-700' :
+                                                   ($cita->estado === 'En Progreso' ? 'bg-blue-100 text-blue-700' :
                                                     'bg-orange-100 text-orange-700')) }}">
                                                 {{ $cita->estado }}
                                             </span>
@@ -80,7 +86,7 @@
                                 <p class="text-slate-700 font-semibold">
                                     {{ date('h:i A', strtotime($cita->hora)) }}
                                 </p>
-                                
+
                                 @if($cita->observaciones)
                                     <p class="text-xs text-slate-600 mt-2">
                                         <strong>Ref:</strong> {{ $cita->observaciones }}
@@ -116,5 +122,6 @@
             @endforeach
         </div>
     @endif
+</div>
 </div>
 @endsection

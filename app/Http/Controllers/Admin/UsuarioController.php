@@ -15,12 +15,7 @@ class UsuarioController extends Controller
     {
         $query = Usuario::with('rol');
 
-        if ($request->filled('buscar')) {
-            $query->where('nombre', 'like', '%' . $request->buscar . '%')
-                  ->orWhere('correo', 'like', '%' . $request->buscar . '%');
-        }
-
-        $usuarios = $query->paginate(15);
+        $usuarios = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.usuarios'))->paginate(15)->withQueryString();
         $roles    = Rol::all();
 
         return view('admin.usuarios.index', compact('usuarios', 'roles'));

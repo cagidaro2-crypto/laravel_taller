@@ -21,20 +21,7 @@ class FacturaController extends Controller
         $query = Factura::with(['cliente.usuario', 'orden.vehiculo', 'pagos'])
             ->orderByDesc('fecha');
 
-        if ($request->filled('buscar')) {
-            $term = $request->buscar;
-            $query->where(function ($q) use ($term) {
-                $q->where('numero_factura', 'like', "%{$term}%")
-                  ->orWhereHas('cliente.usuario', fn($u) => $u->where('nombre', 'like', "%{$term}%"))
-                  ->orWhereHas('orden.vehiculo', fn($v) => $v->where('placa', 'like', "%{$term}%"));
-            });
-        }
-
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
-        }
-
-        $facturas = $query->paginate(15);
+        $facturas = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'tecnico.facturas'))->paginate(15)->withQueryString();
 
         return view('tecnico.facturas.index', compact('facturas'));
     }

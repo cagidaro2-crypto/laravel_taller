@@ -1,34 +1,26 @@
 @extends('layouts.cliente')
 
 @section('content')
+<div class="listing-page">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-slate-900">Mis Notificaciones</h1>
         <p class="text-slate-600 mt-2">Seguimiento de tu(s) vehículo(s) en taller</p>
     </div>
 
-    <!-- Filtros -->
-    <div class="bg-white rounded-lg shadow p-4 mb-6 flex gap-4">
-        <form action="{{ route('cliente.notificaciones') }}" method="GET" class="flex gap-4">
-            <select name="filtro" class="border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">Todas las notificaciones</option>
-                <option value="no-leidas" {{ request('filtro') === 'no-leidas' ? 'selected' : '' }}>Sin leer</option>
-                <option value="leidas" {{ request('filtro') === 'leidas' ? 'selected' : '' }}>Leídas</option>
-                <option value="estado_vehiculo_cambio" {{ request('filtro') === 'estado_vehiculo_cambio' ? 'selected' : '' }}>Cambios de vehículo</option>
-                <option value="estado_orden_cambio" {{ request('filtro') === 'estado_orden_cambio' ? 'selected' : '' }}>Cambios de orden</option>
-            </select>
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-semibold">Filtrar</button>
-        </form>
+@include('listados.filtros', ['listado' => 'cliente.notificaciones'])
 
-        @if($notificacionesSinLeer > 0)
+
+    @if($notificacionesSinLeer > 0)
+    <div class="bg-white rounded-lg shadow p-4 mb-6 flex gap-4">
             <form action="{{ route('cliente.notificaciones.marcar-leidas') }}" method="POST" class="ml-auto">
                 @csrf
                 <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 font-semibold">
                     Marcar todo como leído
                 </button>
             </form>
-        @endif
     </div>
+    @endif
 
     <!-- Lista de notificaciones -->
     @if($notificaciones->isEmpty())
@@ -112,5 +104,6 @@
             {{ $notificaciones->links() }}
         </div>
     @endif
+</div>
 </div>
 @endsection

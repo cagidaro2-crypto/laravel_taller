@@ -14,12 +14,12 @@ class VehiculoController extends Controller
     public function index()
     {
         $vehiculos = Vehiculo::where('id_cliente', $this->clienteId())
-            ->with('estado')
-            ->get();
+            ->with(['estado', 'fotos'])
+            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.vehiculos'))->get();
 
-        if ($vehiculos->isEmpty()) {
+        if ($vehiculos->isEmpty() && !request()->anyFilled(['placa', 'marca', 'modelo', 'estado'])) {
             return view('cliente.vehiculos.index', ['vehiculos' => $vehiculos])
-                ->with('info', 'No tienes vehículos registrados. Comunícate con el taller para registrar tu vehículo.');
+                ->with('info', 'Aún no tienes vehículos registrados. Agrega el primero con el botón Nuevo vehículo.');
         }
 
         return view('cliente.vehiculos.index', compact('vehiculos'));
@@ -27,12 +27,12 @@ class VehiculoController extends Controller
 
     public function create()
     {
-        return view('cliente.vehiculos.create');
+        return redirect()->route('cliente.vehiculos.index', ['registrar' => 1]);
     }
 
     public function store(Request $request)
     {
-        $request->validate([
+        $request->validateWithBag('vehicleRegistration', [
             'placa'  => 'required|string|max:20|unique:vehiculos,placa|regex:/^[A-Z]{3}-[0-9]{3}$/',
             'marca'  => 'required|string|max:80',
             'modelo' => 'required|string|max:80',
@@ -54,8 +54,9 @@ class VehiculoController extends Controller
         $estadoDefault = \App\Models\Tecnico\EstadoVehiculo::first();
 
         if (!$estadoDefault) {
-            return redirect()->back()
-                ->withErrors(['error' => 'No hay estados de vehículo configurados en el sistema. Comunícate con el administrador.']);
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'estado' => 'No hay estados de vehículo configurados. Comunícate con el administrador.',
+            ])->errorBag('vehicleRegistration');
         }
 
         $vehiculo = Vehiculo::create([
@@ -79,6 +80,13 @@ class VehiculoController extends Controller
                     'descripcion' => null,
                 ]);
             }
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Vehículo registrado exitosamente.',
+                'id' => $vehiculo->id_vehiculo,
+            ], 201);
         }
 
         return redirect()->route('cliente.vehiculos.index')

@@ -2,6 +2,7 @@
 @section('title','Productos')
 
 @section('content')
+<div class="listing-page">
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-bold text-slate-800">Catálogo de productos</h2>
     <a href="{{ route('admin.productos.create') }}" class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
@@ -10,36 +11,11 @@
     </a>
 </div>
 
+@include('listados.filtros', ['listado' => 'admin.productos'])
+
+
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100">
-    <div class="px-5 py-4 border-b border-slate-100">
-        <form method="GET" class="flex gap-3 flex-wrap items-end">
-            <div class="flex-1 min-w-xs">
-                <label class="block text-xs font-semibold text-slate-600 mb-2">Búsqueda</label>
-                <input type="text" name="buscar" placeholder="Nombre o código..." class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" value="{{ request('buscar') }}">
-            </div>
-            <div class="flex-1 min-w-xs">
-                <label class="block text-xs font-semibold text-slate-600 mb-2">Categoría</label>
-                <select name="categoria" class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-                    <option value="">✓ Todas las categorías ({{ $categorias->count() }})</option>
-                    @foreach($categorias as $cat)
-                        <option value="{{ $cat->id_categoria }}" {{ request('categoria') == $cat->id_categoria ? 'selected':'' }}>{{ $cat->nombre }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="flex-1 min-w-xs">
-                <label class="block text-xs font-semibold text-slate-600 mb-2">Estado</label>
-                <select name="activo" class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-                    <option value="">Todos</option>
-                    <option value="1" {{ request('activo') === '1' ? 'selected':'' }}>Activos</option>
-                    <option value="0" {{ request('activo') === '0' ? 'selected':'' }}>Inactivos</option>
-                </select>
-            </div>
-            <div>
-                <button class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition">Filtrar</button>
-                <a href="{{ route('admin.productos.index') }}" class="inline-block ml-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-xl transition">Limpiar</a>
-            </div>
-        </form>
-    </div>
+
 
     <div class="p-5">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -94,5 +70,6 @@
         <div class="mt-6 pt-4 border-t border-slate-100">{{ $productos->links() }}</div>
         @endif
     </div>
+</div>
 </div>
 @endsection

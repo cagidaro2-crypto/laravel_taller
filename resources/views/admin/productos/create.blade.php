@@ -83,7 +83,7 @@
                 <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
                     Marca
                 </label>
-                <input type="text" name="tiqueta" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" placeholder="Ej. Bosch, ACDelco, Brembo" value="{{ old('marca') }}">
+                <input type="text" name="marca" data-catalog="product-brand" class="w-full bg-slate-50 border border-slate-200 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 rounded-xl px-4 py-2.5 text-sm text-slate-800 transition outline-none shadow-sm" placeholder="Ej. Bosch, ACDelco, Brembo" value="{{ old('marca') }}">
             </div>
 
             <div class="md:col-span-6">

@@ -1,4 +1,6 @@
-@extends('layouts.cliente')
+@extends(request()->boolean('modal') ? 'layouts.modal' : 'layouts.cliente')
+
+@section('title', 'Editar vehículo')
 
 @section('content')
 <div class="container mx-auto px-4 py-8 max-w-2xl">
@@ -53,7 +55,7 @@
                     <label class="block text-sm font-semibold text-slate-900 mb-2">Marca *</label>
                     <input 
                         type="text"
-                        name="marca"
+                        name="marca" data-catalog="vehicle-brand" required
                         value="{{ old('marca', $vehiculo->marca) }}"
                         placeholder="Toyota, Ford, Chevrolet..."
                         class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none @error('marca') border-red-500 @enderror"
@@ -68,7 +70,7 @@
                     <label class="block text-sm font-semibold text-slate-900 mb-2">Modelo *</label>
                     <input 
                         type="text"
-                        name="modelo"
+                        name="modelo" data-catalog="vehicle-model" required
                         value="{{ old('modelo', $vehiculo->modelo) }}"
                         placeholder="Corolla, Focus, Spark..."
                         class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none @error('modelo') border-red-500 @enderror"

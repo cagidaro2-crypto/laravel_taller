@@ -19,18 +19,8 @@ class NotificacionController extends Controller
             ->orderByDesc('created_at');
 
         // Filtrar según el parámetro
-        if ($request->has('filtro') && $request->filtro) {
-            if ($request->filtro === 'no-leidas') {
-                $query->where('leida', false);
-            } elseif ($request->filtro === 'leidas') {
-                $query->where('leida', true);
-            } else {
-                // Filtrar por tipo
-                $query->where('tipo', $request->filtro);
-            }
-        }
 
-        $notificaciones = $query->paginate(15);
+        $notificaciones = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.notificaciones'))->paginate(15)->withQueryString();
         $notificacionesSinLeer = Notificacion::where('id_usuario_destinatario', Auth::id())
             ->where('leida', false)
             ->count();

@@ -1,5 +1,7 @@
 @extends('layouts.tecnico')
 
+@section('title', 'Detalle de orden de trabajo')
+
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mb-6 flex justify-between items-center">

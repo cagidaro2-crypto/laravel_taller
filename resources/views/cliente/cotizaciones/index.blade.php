@@ -1,11 +1,17 @@
 @extends('layouts.cliente')
 
+@section('title', 'Cotizaciones')
+
 @section('content')
+<div class="listing-page">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8">
         <h1 class="text-3xl font-bold text-slate-900">Mis Cotizaciones</h1>
         <p class="text-slate-600 mt-2">Cotizaciones de servicios para tus vehículos</p>
     </div>
+
+@include('listados.filtros', ['listado' => 'cliente.cotizaciones'])
+
 
     @if(session('success'))
         <div class="mb-6 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg flex items-start gap-3">
@@ -83,11 +89,11 @@
                                         @else
                                             <h3 class="font-bold text-slate-900 text-lg">Vehículo No Disponible</h3>
                                         @endif
-                                        
+
                                         <div class="mt-3 flex items-center gap-2">
                                             <span class="px-3 py-1 rounded-full text-sm font-semibold
-                                                {{ $cotizacion->estado === 'Aprobada' ? 'bg-green-100 text-green-700' : 
-                                                   ($cotizacion->estado === 'Rechazada' ? 'bg-red-100 text-red-700' : 
+                                                {{ $cotizacion->estado === 'Aprobada' ? 'bg-green-100 text-green-700' :
+                                                   ($cotizacion->estado === 'Rechazada' ? 'bg-red-100 text-red-700' :
                                                     'bg-orange-100 text-orange-700') }}">
                                                 {{ $cotizacion->estado }}
                                             </span>
@@ -145,5 +151,6 @@
             @endforeach
         </div>
     @endif
+</div>
 </div>
 @endsection

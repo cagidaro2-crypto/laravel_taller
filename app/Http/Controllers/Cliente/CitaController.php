@@ -17,7 +17,7 @@ class CitaController extends Controller
         $citas = Cita::where('id_cliente', $this->clienteId())
             ->with('vehiculo')
             ->orderByDesc('fecha')
-            ->get();
+            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.citas'))->get();
 
         return view('cliente.citas.index', compact('citas'));
     }

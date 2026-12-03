@@ -13,21 +13,7 @@ class VehiculoController extends Controller
     {
         $query = Vehiculo::with(['cliente.usuario', 'estado', 'ordenesTrabajo', 'ventas']);
 
-        if ($request->filled('placa')) {
-            $query->where('placa', 'like', '%' . $request->placa . '%');
-        }
-
-        if ($request->filled('cliente')) {
-            $query->whereHas('cliente.usuario', function ($q) use ($request) {
-                $q->where('nombre', 'like', '%' . $request->cliente . '%');
-            });
-        }
-
-        if ($request->filled('estado')) {
-            $query->where('id_estado', $request->estado);
-        }
-
-        $vehiculos = $query->paginate(15);
+        $vehiculos = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.vehiculos'))->paginate(15)->withQueryString();
         $estados = EstadoVehiculo::all();
 
         return view('admin.vehiculos.index', compact('vehiculos', 'estados'));

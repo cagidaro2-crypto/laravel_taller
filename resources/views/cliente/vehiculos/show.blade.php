@@ -1,5 +1,7 @@
 @extends('layouts.cliente')
 
+@section('title', 'Detalle de vehículo')
+
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mb-6 flex justify-between items-center">

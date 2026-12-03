@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cambiar Contraseña — Taller Latonería</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @fonts
     @vite(['resources/css/app.css'])
 </head>
-<body class="h-full font-sans antialiased bg-slate-50">
+<body class="public-site h-full font-sans antialiased bg-slate-50">
 
 <div class="min-h-full flex items-center justify-center px-4 py-12">
     <div class="w-full max-w-md">

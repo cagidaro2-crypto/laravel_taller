@@ -20,11 +20,7 @@ class VehiculoController extends Controller
             $q->where('id_usuario', Auth::id());
         }]);
 
-        if ($request->filled('placa')) {
-            $query->where('placa', 'like', '%' . $request->placa . '%');
-        }
-
-        $vehiculos = $query->paginate(15);
+        $vehiculos = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'tecnico.vehiculos'))->paginate(15)->withQueryString();
         $estados   = EstadoVehiculo::all();
 
         return view('tecnico.vehiculos.index', compact('vehiculos', 'estados'));

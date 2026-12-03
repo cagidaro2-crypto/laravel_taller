@@ -14,21 +14,7 @@ class ProductoController extends Controller
     {
         $query = Producto::with(['categoria', 'proveedor', 'inventario']);
 
-        if ($request->filled('categoria')) {
-            $query->where('id_categoria', $request->categoria);
-        }
-        if ($request->filled('marca')) {
-            $query->where('marca', 'like', '%' . $request->marca . '%');
-        }
-        if ($request->filled('activo')) {
-            $query->where('activo', $request->activo);
-        }
-        if ($request->filled('buscar')) {
-            $query->where('nombre', 'like', '%' . $request->buscar . '%')
-                  ->orWhere('codigo', 'like', '%' . $request->buscar . '%');
-        }
-
-        $productos   = $query->paginate(15);
+        $productos   = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.productos'))->paginate(15)->withQueryString();
         $categorias  = CategoriaProducto::where('activo', true)->get();
         $proveedores = Proveedor::where('activo', true)->get();
 

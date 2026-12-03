@@ -1,18 +1,24 @@
 @extends('layouts.tecnico')
 
+@section('title', 'Órdenes de trabajo')
+
 @section('content')
+<div class="listing-page">
 <div class="container mx-auto px-4 py-8">
     <div class="mb-6">
         <h1 class="text-3xl font-bold text-slate-900">Órdenes de Trabajo</h1>
         <p class="text-slate-600 mt-2">Gestiona las órdenes asignadas a ti</p>
     </div>
 
+@include('listados.filtros', ['listado' => 'tecnico.ordenes'])
+
+
     @if($ordenes->isEmpty())
         <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
             <p class="text-blue-800">No hay órdenes asignadas en este momento</p>
         </div>
     @else
-        <div class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="bg-white rounded-lg shadow overflow-x-auto">
             <table class="w-full">
                 <thead class="bg-slate-100 border-b">
                     <tr>
@@ -43,5 +49,9 @@
             </table>
         </div>
     @endif
+    @if($ordenes->hasPages())
+        <div class="pagination-wrapper">{{ $ordenes->links() }}</div>
+    @endif
+</div>
 </div>
 @endsection

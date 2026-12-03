@@ -16,11 +16,7 @@ class OrdenTrabajoController extends Controller
     {
         $query = OrdenTrabajo::with(['vehiculo.cliente', 'estado', 'usuario']);
 
-        if ($request->filled('estado')) {
-            $query->where('id_estado', $request->estado);
-        }
-
-        $ordenes  = $query->orderByDesc('fecha_ingreso')->paginate(15);
+        $ordenes  = $query->orderByDesc('fecha_ingreso')->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.ordenes'))->paginate(15)->withQueryString();
         $estados  = EstadoOt::all();
 
         return view('admin.ordenes.index', compact('ordenes', 'estados'));
