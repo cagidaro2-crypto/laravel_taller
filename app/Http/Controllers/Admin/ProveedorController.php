@@ -4,13 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Proveedor;
+use App\Rules\ContactNumber;
+use App\Support\ListadoFilters;
 use Illuminate\Http\Request;
 
 class ProveedorController extends Controller
 {
     public function index()
     {
-        $proveedores = Proveedor::query()->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.proveedores'))->paginate(15)->withQueryString();
+        $proveedores = Proveedor::query()->tap(fn ($query) => ListadoFilters::apply($query, 'admin.proveedores'))->paginate(15)->withQueryString();
+
         return view('admin.proveedores.index', compact('proveedores'));
     }
 
@@ -22,15 +25,15 @@ class ProveedorController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nombre'    => 'required|string|max:150',
+            'nombre' => 'required|string|max:150',
             'documento' => 'required|string|max:30|unique:proveedores,documento',
-            'correo'    => 'nullable|email|max:150|unique:proveedores,correo',
-            'telefono'  => 'nullable|string|max:20',
+            'correo' => 'nullable|email|max:150|unique:proveedores,correo',
+            'telefono' => ['nullable', 'string', new ContactNumber],
             'direccion' => 'nullable|string|max:200',
         ], [
-            'nombre.required'     => 'Debe completar todos los campos obligatorios.',
-            'documento.unique'    => 'Ya existe un proveedor registrado con este NIT o correo.',
-            'correo.unique'       => 'Ya existe un proveedor registrado con este NIT o correo.',
+            'nombre.required' => 'Debe completar todos los campos obligatorios.',
+            'documento.unique' => 'Ya existe un proveedor registrado con este NIT o correo.',
+            'correo.unique' => 'Ya existe un proveedor registrado con este NIT o correo.',
         ]);
 
         Proveedor::create($request->only(['nombre', 'documento', 'telefono', 'correo', 'direccion']) + ['activo' => true]);
@@ -42,6 +45,7 @@ class ProveedorController extends Controller
     public function show(Proveedor $proveedor)
     {
         $proveedor->load('productos');
+
         return view('admin.proveedores.show', compact('proveedor'));
     }
 
@@ -53,9 +57,11 @@ class ProveedorController extends Controller
     public function update(Request $request, Proveedor $proveedor)
     {
         $request->validate([
-            'nombre'    => 'required|string|max:150',
-            'documento' => 'required|string|max:30|unique:proveedores,documento,' . $proveedor->id_proveedor . ',id_proveedor',
-            'correo'    => 'nullable|email|max:150|unique:proveedores,correo,' . $proveedor->id_proveedor . ',id_proveedor',
+            'nombre' => 'required|string|max:150',
+            'documento' => 'required|string|max:30|unique:proveedores,documento,'.$proveedor->id_proveedor.',id_proveedor',
+            'correo' => 'nullable|email|max:150|unique:proveedores,correo,'.$proveedor->id_proveedor.',id_proveedor',
+            'telefono' => ['nullable', 'string', new ContactNumber],
+            'direccion' => 'nullable|string|max:200',
         ]);
 
         $proveedor->update($request->only(['nombre', 'documento', 'telefono', 'correo', 'direccion', 'activo']));

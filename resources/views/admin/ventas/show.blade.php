@@ -78,9 +78,9 @@
                 <span class="text-slate-700 font-medium">Impuesto (19%):</span>
                 <span class="font-semibold">${{ number_format($venta->impuesto, 2) }}</span>
             </div>
-            <div class="flex justify-between py-3 bg-orange-50 px-4 rounded-lg">
+            <div class="flex justify-between py-3 bg-blue-50 px-4 rounded-lg">
                 <span class="text-slate-800 font-bold text-lg">Total:</span>
-                <span class="font-bold text-lg text-orange-600">${{ number_format($venta->total, 2) }}</span>
+                <span class="font-bold text-lg text-blue-600">${{ number_format($venta->total, 2) }}</span>
             </div>
         </div>
     </div>

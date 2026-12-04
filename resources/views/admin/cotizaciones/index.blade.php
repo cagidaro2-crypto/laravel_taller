@@ -5,7 +5,7 @@
 <div class="listing-page">
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-bold text-slate-800">Cotizaciones</h2>
-    <a href="{{ route('admin.cotizaciones.create') }}" class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
+    <a href="{{ route('admin.cotizaciones.create') }}" class="inline-flex items-center gap-2 bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-blue-600 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
         Nueva cotización
     </a>
@@ -37,7 +37,7 @@
                         'Aprobada'  => 'bg-green-100 text-green-700',
                         'Rechazada' => 'bg-red-100 text-red-700',
                         'Vencida'   => 'bg-slate-100 text-slate-600',
-                        'Pendiente' => 'bg-amber-100 text-amber-700',
+                        'Pendiente' => 'bg-teal-100 text-teal-700',
                         default     => 'bg-slate-100 text-slate-600',
                     };
                 @endphp

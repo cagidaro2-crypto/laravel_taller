@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Admin\EstadoOt;
 use Illuminate\Database\Seeder;
-use App\Models\EstadoOt;
 
 class EstadoOtSeeder extends Seeder
 {

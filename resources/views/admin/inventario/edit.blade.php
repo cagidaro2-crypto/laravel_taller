@@ -1,4 +1,4 @@
-@extends(request()->boolean('modal') ? 'layouts.modal' : 'layouts.admin')
+@extends('layouts.admin')
 
 @section('title', 'Editar inventario')
 
@@ -47,7 +47,7 @@
                         value="{{ old('cantidad', $inventario->cantidad) }}"
                         min="0"
                         required
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 outline-none @error('cantidad') border-red-500 @enderror"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 outline-none @error('cantidad') border-red-500 @enderror"
                     >
                     @error('cantidad')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -63,7 +63,7 @@
                     <select 
                         name="motivo"
                         required
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 outline-none @error('motivo') border-red-500 @enderror"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 outline-none @error('motivo') border-red-500 @enderror"
                     >
                         <option value="">Selecciona un motivo</option>
                         <option value="Compra de nuevas unidades" {{ old('motivo') === 'Compra de nuevas unidades' ? 'selected' : '' }}>Compra de nuevas unidades</option>
@@ -82,7 +82,7 @@
             <div class="flex gap-4 mt-8">
                 <button 
                     type="submit"
-                    class="bg-orange-500 text-white px-8 py-2.5 rounded-lg hover:bg-orange-600 font-semibold transition"
+                    class="bg-blue-500 text-white px-8 py-2.5 rounded-lg hover:bg-blue-600 font-semibold transition"
                 >
                     Actualizar Inventario
                 </button>

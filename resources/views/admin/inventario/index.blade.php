@@ -86,7 +86,7 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 text-sm">
-                                <a href="{{ route('admin.inventario.edit', $item) }}" class="text-orange-600 hover:text-orange-700 font-semibold">
+                                <a href="{{ route('admin.inventario.edit', $item) }}" class="text-blue-600 hover:text-blue-700 font-semibold">
                                     Actualizar
                                 </a>
                             </td>

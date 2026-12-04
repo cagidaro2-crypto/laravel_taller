@@ -19,7 +19,7 @@
 
         <div class="flex items-center gap-3 w-full sm:w-auto">
             <a href="{{ route('cliente.facturas.pdf', $factura) }}" 
-               class="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm shadow-orange-200 w-full sm:w-auto">
+               class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm shadow-blue-200 w-full sm:w-auto">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 Descargar en PDF
             </a>
@@ -36,7 +36,7 @@
                     $badgeStyle = match($factura->estado) {
                         'Pagada'  => 'bg-emerald-100 text-emerald-800 border-emerald-200',
                         'Anulada' => 'bg-rose-100 text-rose-800 border-rose-200',
-                        default   => 'bg-amber-100 text-amber-800 border-amber-200',
+                        default   => 'bg-teal-100 text-teal-800 border-teal-200',
                     };
                 @endphp
                 <span id="estado-badge" class="px-3 py-1 rounded-full text-xs font-bold border {{ $badgeStyle }}">
@@ -54,12 +54,8 @@
                 </div>
             @endif
 
-            {{-- Botón Marcar Como Pagada --}}
-            @if($factura->estado !== 'Pagada' && $factura->estado !== 'Anulada')
-                <button onclick="marcarPagada()" id="btn-pago" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm shadow-emerald-200">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span>Marcar como Pagada</span>
-                </button>
+            @if($factura->estado === 'Pendiente')
+                <p class="text-sm text-slate-500 max-w-sm">Para registrar un abono o confirmar tu pago, comunícate con el administrador del taller.</p>
             @endif
         </div>
 
@@ -165,7 +161,7 @@
                                     <tr class="hover:bg-slate-50/50">
                                         <td class="px-4 py-3 font-semibold text-slate-900">{{ $m->producto->nombre ?? 'Material Consumido' }}</td>
                                         <td class="px-4 py-3 text-center">
-                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Material</span>
+                                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-700">Material</span>
                                         </td>
                                         <td class="px-4 py-3 text-center">{{ $m->cantidad }}</td>
                                         <td class="px-4 py-3 text-right">${{ number_format($m->precio_unitario, 2) }}</td>
@@ -242,7 +238,7 @@
                             <span>Total Pagado:</span>
                             <span id="total-pagado">-${{ number_format($totalPagado > 0 ? $totalPagado : $factura->total, 2) }}</span>
                         </div>
-                        <div id="saldo-section" class="flex justify-between text-sm font-bold pt-2 border-t border-dashed border-slate-200 {{ $saldo > 0 ? 'text-amber-700' : 'text-emerald-700' }}">
+                        <div id="saldo-section" class="flex justify-between text-sm font-bold pt-2 border-t border-dashed border-slate-200 {{ $saldo > 0 ? 'text-teal-700' : 'text-emerald-700' }}">
                             <span>Saldo Pendiente:</span>
                             <span id="saldo-pendiente">${{ number_format($saldo, 2) }}</span>
                         </div>
@@ -282,80 +278,7 @@
     </div>
 </div>
 
-<script>
-    function marcarPagada() {
-        const btn = document.getElementById('btn-pago');
-        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-        
-        if (!confirm('¿Confirmas que esta factura ha sido pagada?')) {
-            return;
-        }
 
-        btn.disabled = true;
-        btn.innerHTML = '<svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Procesando...';
-
-        fetch('{{ route("cliente.facturas.marcar-pagada", $factura) }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': token,
-                'Accept': 'application/json',
-            },
-            body: JSON.stringify({})
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                // Actualizar badge de estado
-                const badge = document.getElementById('estado-badge');
-                badge.textContent = 'Pagada';
-                badge.className = 'px-3 py-1 rounded-full text-xs font-bold border bg-emerald-100 text-emerald-800 border-emerald-200';
-
-                // Actualizar total pagado
-                document.getElementById('total-pagado').textContent = `-${{ $factura->total }}`;
-
-                // Actualizar saldo pendiente
-                document.getElementById('saldo-pendiente').textContent = '$0.00';
-                document.getElementById('saldo-section').className = 'flex justify-between text-sm font-bold pt-2 border-t border-dashed border-slate-200 text-emerald-700';
-
-                // Ocultar botón
-                btn.remove();
-
-                // Mostrar mensaje de éxito
-                showNotification('✓ Factura marcada como pagada', 'success');
-
-                // Recargar la página después de 2 segundos
-                setTimeout(() => {
-                    window.location.reload();
-                }, 2000);
-            } else {
-                showNotification(data.message || 'Error al procesar el pago', 'error');
-                btn.disabled = false;
-                btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Marcar como Pagada</span>';
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            showNotification('Error de conexión', 'error');
-            btn.disabled = false;
-            btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Marcar como Pagada</span>';
-        });
-    }
-
-    function showNotification(message, type) {
-        const notification = document.createElement('div');
-        const bgColor = type === 'success' ? 'bg-emerald-100 border-emerald-200 text-emerald-800' : 'bg-rose-100 border-rose-200 text-rose-800';
-        
-        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg border ${bgColor} shadow-lg z-50 animate-fade-in`;
-        notification.innerHTML = message;
-        
-        document.body.appendChild(notification);
-        
-        setTimeout(() => {
-            notification.remove();
-        }, 3000);
-    }
-</script>
 
 <style>
     @keyframes fade-in {

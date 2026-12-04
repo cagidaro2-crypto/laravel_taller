@@ -28,7 +28,7 @@
         .company-title {
             font-size: 22px;
             font-weight: bold;
-            color: #ea580c;
+            color: #1d4ed8;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin: 0;
@@ -50,7 +50,7 @@
         .invoice-number {
             font-size: 16px;
             font-weight: bold;
-            color: #ea580c;
+            color: #1d4ed8;
             font-family: monospace;
         }
         .badge {
@@ -62,7 +62,7 @@
             border-radius: 9999px;
             margin-top: 4px;
         }
-        .badge-pendiente { background-color: #fef3c7; color: #b45309; }
+        .badge-pendiente { background-color: #ccfbf1; color: #115e59; }
         .badge-pagada { background-color: #dcfce7; color: #15803d; }
         .badge-anulada { background-color: #fee2e2; color: #b91c1c; }
 
@@ -143,7 +143,7 @@
             padding-top: 8px;
         }
         .total-amount {
-            color: #ea580c;
+            color: #1d4ed8;
         }
 
         .clear {
@@ -326,7 +326,7 @@
                         <td>
                             <strong>{{ $m->producto->nombre ?? 'Material Consumido' }}</strong>
                         </td>
-                        <td class="text-center"><span style="color: #d97706; font-weight: 600;">Material</span></td>
+                        <td class="text-center"><span style="color: #0f766e; font-weight: 600;">Material</span></td>
                         <td class="text-center">{{ $m->cantidad }}</td>
                         <td class="text-right">${{ number_format($m->precio_unitario, 2) }}</td>
                         <td class="text-right">${{ number_format($m->subtotal, 2) }}</td>

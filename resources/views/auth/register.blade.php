@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear cuenta | Taller Latonería</title>
     <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}">
-    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="auth-page">
@@ -16,9 +15,9 @@
             <h1 id="registration-heading">Crea tu cuenta</h1>
             <p class="auth-intro">Completa tus datos para consultar tus vehículos y servicios. Los campos con * son obligatorios.</p>
             @auth
-                <div class="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-sm space-y-2">
-                    <div class="flex items-center gap-2 font-semibold text-amber-300">
-                        <svg class="w-5 h-5 flex-shrink-0 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="mb-6 p-4 rounded-2xl bg-teal-500/10 border border-teal-500/25 text-teal-200 text-sm space-y-2">
+                    <div class="flex items-center gap-2 font-semibold text-teal-300">
+                        <svg class="w-5 h-5 flex-shrink-0 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                         <span>Sesión activa actualmente</span>
@@ -27,9 +26,12 @@
                         Estás conectado como <strong class="text-white">{{ Auth::user()->nombre }}</strong>. Al registrar un nuevo cliente, se creará su cuenta y accederás con el nuevo perfil.
                     </p>
                     <div class="pt-1">
-                        <a href="{{ route('logout') }}" class="text-xs font-bold text-rose-400 hover:text-rose-300 underline">
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                        <button type="submit" class="text-xs font-bold text-rose-400 hover:text-rose-300 underline">
                             Cerrar sesión actual &rarr;
-                        </a>
+                        </button>
+                        </form>
                     </div>
                 </div>
             @endauth
@@ -56,15 +58,15 @@
                 <h3>Datos personales</h3>
                 <div>
                     <label for="registro-nombre" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                        Nombre completo <span class="text-orange-400">*</span>
+                        Nombre completo <span class="text-blue-400">*</span>
                     </label>
                     <input
                         id="registro-nombre" type="text"
-                        name="nombre"
+                        name="nombre" data-person-name pattern="(?=.*\p{L})[\p{L}\p{M} \x27\u2019\-]+" maxlength="100" autocomplete="name" title="Solo letras, espacios, tildes, guiones y apóstrofes."
                         value="{{ old('nombre') }}"
                         required
                         placeholder="Ej. Juan Carlos Pérez"
-                        class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('nombre') border-rose-500 @enderror"
+                        class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm @error('nombre') border-rose-500 @enderror"
                     >
                 </div>
 
@@ -72,7 +74,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="registro-documento" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                            Identificación / Cédula <span class="text-orange-400">*</span>
+                            Identificación / Cédula <span class="text-blue-400">*</span>
                         </label>
                         <input
                             id="registro-documento" type="text"
@@ -80,7 +82,7 @@
                             value="{{ old('documento') }}"
                             required
                             placeholder="Número de documento"
-                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('documento') border-rose-500 @enderror"
+                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm @error('documento') border-rose-500 @enderror"
                         >
                     </div>
 
@@ -89,11 +91,11 @@
                             Teléfono / Móvil
                         </label>
                         <input
-                            id="registro-telefono" type="text"
-                            name="telefono"
+                            id="registro-telefono" type="tel"
+                            name="telefono" data-digits-only inputmode="numeric" pattern="[0-9]{7,20}" minlength="7" maxlength="20" autocomplete="tel" title="Escribe entre 7 y 20 números, sin letras, espacios ni símbolos."
                             value="{{ old('telefono') }}"
-                            placeholder="Ej. +57 300 123 4567"
-                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm"
+                            placeholder="Ej. 573001234567"
+                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                         >
                     </div>
                 </div>
@@ -102,7 +104,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="registro-correo" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                            Correo electrónico <span class="text-orange-400">*</span>
+                            Correo electrónico <span class="text-blue-400">*</span>
                         </label>
                         <input
                             id="registro-correo" type="email"
@@ -110,7 +112,7 @@
                             value="{{ old('correo') }}"
                             required
                             placeholder="tu@correo.com"
-                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('correo') border-rose-500 @enderror"
+                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm @error('correo') border-rose-500 @enderror"
                         >
                     </div>
 
@@ -123,7 +125,7 @@
                             name="direccion"
                             value="{{ old('direccion') }}"
                             placeholder="Ciudad, Calle o Carrera"
-                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm"
+                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                         >
                     </div>
                 </div>
@@ -132,28 +134,28 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="registro-password" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                            Contraseña <span class="text-orange-400">*</span>
+                            Contraseña <span class="text-blue-400">*</span>
                         </label>
                         <input
                             id="registro-password" type="password"
                             name="password" autocomplete="new-password"
                             required
                             placeholder="••••••••"
-                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm @error('password') border-rose-500 @enderror"
+                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm @error('password') border-rose-500 @enderror"
                         >
                         <p class="text-[11px] text-slate-400 mt-1">Mínimo 6 caracteres.</p>
                     </div>
 
                     <div>
                         <label for="registro-password_confirmation" class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                            Confirmar contraseña <span class="text-orange-400">*</span>
+                            Confirmar contraseña <span class="text-blue-400">*</span>
                         </label>
                         <input
                             id="registro-password_confirmation" type="password"
                             name="password_confirmation" autocomplete="new-password"
                             required
                             placeholder="••••••••"
-                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all shadow-sm"
+                            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                         >
                     </div>
                 </div>
@@ -161,7 +163,7 @@
                 <!-- Botón de Registro -->
                 <button
                     type="submit"
-                    class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 transition-all duration-200 transform active:scale-98 flex items-center justify-center gap-2"
+                    class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-500 to-teal-600 hover:from-blue-600 hover:to-teal-700 text-white font-bold text-sm shadow-lg shadow-blue-500/25 hover:shadow-blue-500/35 transition-all duration-200 transform active:scale-98 flex items-center justify-center gap-2"
                 >
                     <span>Completar Registro</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -173,7 +175,7 @@
             <div class="auth-footer">
                 <p class="text-sm text-slate-400">
                     ¿Ya tienes una cuenta registrada?
-                    <a href="{{ route('login') }}" class="font-bold text-orange-400 hover:text-orange-300 transition-colors ml-1">
+                    <a href="{{ route('login') }}" class="font-bold text-blue-400 hover:text-blue-300 transition-colors ml-1">
                         Inicia sesión aquí
                     </a>
                 </p>

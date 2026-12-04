@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\RecuperarPasswordMail;
 use App\Models\Admin\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class PasswordController extends Controller
 {
@@ -21,9 +22,10 @@ class PasswordController extends Controller
     public function changePassword(Request $request)
     {
         $request->validate([
-            'password_actual'  => 'required',
-            'password_nueva'   => [
+            'password_actual' => 'required|string',
+            'password_nueva' => [
                 'required',
+                'string',
                 'confirmed',
                 'min:8',
                 'regex:/[A-Z]/',
@@ -31,17 +33,17 @@ class PasswordController extends Controller
                 'regex:/[@$!%*?&#]/',
             ],
         ], [
-            'password_actual.required'       => 'Ingrese su contraseña actual.',
-            'password_nueva.required'        => 'La nueva contraseña es obligatoria.',
-            'password_nueva.min'             => 'La contraseña debe tener al menos 8 caracteres.',
-            'password_nueva.regex'           => 'La contraseña debe contener mayúscula, número y carácter especial.',
-            'password_nueva.confirmed'       => 'Las contraseñas no coinciden.',
+            'password_actual.required' => 'Ingrese su contraseña actual.',
+            'password_nueva.required' => 'La nueva contraseña es obligatoria.',
+            'password_nueva.min' => 'La contraseña debe tener al menos 8 caracteres.',
+            'password_nueva.regex' => 'La contraseña debe contener mayúscula, número y carácter especial.',
+            'password_nueva.confirmed' => 'Las contraseñas no coinciden.',
         ]);
 
         $usuario = Auth::user();
 
         // Verificar que la contraseña actual sea correcta
-        if (!Hash::check($request->password_actual, $usuario->password)) {
+        if (! Hash::check($request->password_actual, $usuario->password)) {
             return back()->with('error', 'La contraseña actual es incorrecta.');
         }
 
@@ -54,6 +56,10 @@ class PasswordController extends Controller
         $usuario->update([
             'password' => Hash::make($request->password_nueva),
         ]);
+        $usuario->setRememberToken(Str::random(60));
+        $usuario->save();
+        cache()->forget('password_reset_'.$usuario->id_usuario);
+        $request->session()->regenerate();
 
         return back()->with('success', 'Contraseña cambió correctamente.');
     }
@@ -67,44 +73,50 @@ class PasswordController extends Controller
     public function sendResetLink(Request $request)
     {
         $request->validate([
-            'correo' => 'required|email|exists:usuarios,correo',
+            'correo' => 'required|email|max:150',
         ], [
             'correo.required' => 'Ingrese su correo electrónico.',
-            'correo.email'    => 'Ingrese un correo válido.',
-            'correo.exists'   => 'Este correo no está registrado en el sistema.',
+            'correo.email' => 'Ingrese un correo válido.',
+            'correo.exists' => 'Este correo no está registrado en el sistema.',
         ]);
 
         $usuario = Usuario::where('correo', $request->correo)->first();
-
-        // Generar token de recuperación
-        $token = Hash::make($usuario->id_usuario . '-' . now()->timestamp);
+        $mensaje = 'Si el correo está registrado, recibirás un enlace de recuperación válido por 30 minutos.';
+        if (! $usuario || ! $usuario->activo) {
+            return back()->with('success', $mensaje);
+        }
+        $token = Str::random(64);
 
         // Guardar en cache por 30 minutos
         cache()->put(
-            'password_reset_' . $usuario->id_usuario,
+            'password_reset_'.$usuario->id_usuario,
             [
-                'token'      => $token,
+                'token_hash' => hash('sha256', $token),
                 'expires_at' => now()->addMinutes(30),
             ],
             now()->addMinutes(30)
         );
 
-        // En producción: enviar email
-        // Mail::send('emails.reset-password', [...], function ($mail) {...});
-
-        // Para desarrollo: mostrar el link
         $resetLink = route('password.reset.form', ['id' => $usuario->id_usuario, 'token' => $token]);
+        try {
+            Mail::to($usuario->correo)->send(new RecuperarPasswordMail($resetLink));
+        } catch (\Throwable $error) {
+            cache()->forget('password_reset_'.$usuario->id_usuario);
+            report($error);
 
-        return back()->with('success', "Se ha enviado un enlace de recuperación a {$request->correo}. (Desarrollo: <a href='{$resetLink}' class='underline'>Link aquí</a>)");
+            return back()->withErrors(['correo' => 'No se pudo enviar el correo. Intenta de nuevo más tarde.']);
+        }
+
+        return back()->with('success', $mensaje);
     }
 
     public function showResetForm(Request $request)
     {
-        $usuario = Usuario::findOrFail($request->id);
-        $cached  = cache()->get('password_reset_' . $usuario->id_usuario);
+        $usuario = Usuario::findOrFail($request->route('id'));
+        $cached = cache()->get('password_reset_'.$usuario->id_usuario);
 
         // Verificar token y que no haya expirado
-        if (!$cached || $cached['token'] !== $request->token || $cached['expires_at']->isPast()) {
+        if (! $this->tokenValido($cached, (string) $request->route('token'))) {
             return redirect()->route('login')->with('error', 'El enlace de recuperación ha expirado o es inválido.');
         }
 
@@ -114,10 +126,11 @@ class PasswordController extends Controller
     public function resetPassword(Request $request)
     {
         $request->validate([
-            'id'                  => 'required|exists:usuarios,id_usuario',
-            'token'               => 'required',
-            'password'            => [
+            'id' => 'required|integer|exists:usuarios,id_usuario',
+            'token' => 'required|string',
+            'password' => [
                 'required',
+                'string',
                 'confirmed',
                 'min:8',
                 'regex:/[A-Z]/',
@@ -126,24 +139,33 @@ class PasswordController extends Controller
             ],
         ], [
             'password.required' => 'Ingrese una nueva contraseña.',
-            'password.min'      => 'La contraseña debe tener al menos 8 caracteres.',
-            'password.regex'    => 'La contraseña debe contener mayúscula, número y carácter especial.',
+            'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
+            'password.regex' => 'La contraseña debe contener mayúscula, número y carácter especial.',
         ]);
 
         $usuario = Usuario::findOrFail($request->id);
-        $cached  = cache()->get('password_reset_' . $usuario->id_usuario);
+        $cached = cache()->get('password_reset_'.$usuario->id_usuario);
 
         // Verificar token nuevamente
-        if (!$cached || $cached['token'] !== $request->token || $cached['expires_at']->isPast()) {
+        if (! $this->tokenValido($cached, (string) $request->token)) {
             return redirect()->route('login')->with('error', 'El enlace de recuperación ha expirado.');
         }
 
         // Actualizar contraseña
         $usuario->update(['password' => Hash::make($request->password)]);
+        $usuario->setRememberToken(Str::random(60));
+        $usuario->save();
 
         // Limpiar token
-        cache()->forget('password_reset_' . $usuario->id_usuario);
+        cache()->forget('password_reset_'.$usuario->id_usuario);
 
         return redirect()->route('login')->with('success', 'Contraseña recuperada correctamente. Puedes iniciar sesión con tu nueva contraseña.');
+    }
+
+    private function tokenValido(?array $cached, string $token): bool
+    {
+        return $cached && isset($cached['token_hash'], $cached['expires_at'])
+            && ! $cached['expires_at']->isPast()
+            && hash_equals($cached['token_hash'], hash('sha256', $token));
     }
 }

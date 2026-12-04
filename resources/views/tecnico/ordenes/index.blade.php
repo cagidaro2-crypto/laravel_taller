@@ -35,7 +35,7 @@
                             <td class="px-6 py-4 text-sm text-slate-900">#{{ $orden->id_orden }}</td>
                             <td class="px-6 py-4 text-sm text-slate-900">{{ $orden->vehiculo->placa ?? 'N/A' }}</td>
                             <td class="px-6 py-4 text-sm">
-                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
                                     {{ $orden->estado->nombre ?? 'Pendiente' }}
                                 </span>
                             </td>

@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Admin\CategoriaProducto;
 use Illuminate\Database\Seeder;
-use App\Models\CategoriaProducto;
 
 class CategoriaProductoSeeder extends Seeder
 {

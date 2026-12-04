@@ -1,0 +1,61 @@
+REVISIÓN DE CONSISTENCIA — 4 de diciembre de 2026
+
+Resultado
+80 pruebas y 700 aserciones aprobadas. La primera ejecución de 11 casos nuevos
+reprodujo diez fallos de aserción y un error de base de datos. Se añadieron además
+pruebas de compatibilidad de sesiones y parámetros de recuperación.
+
+Errores corregidos
+1. Las migraciones creaban sessions.id_usuario, pero el manejador de sesiones
+   de Laravel escribe user_id. En una instalación nueva con SESSION_DRIVER=database
+   esto producía errores SQL. Una migración aditiva incorpora la columna estándar
+   y copia asociaciones antiguas sin sobrescribir user_id existentes.
+2. La base MySQL local no tenía la tabla sessions. La misma migración también
+   crea una tabla compatible si falta. Se aplicó tras guardar un respaldo SQL
+   en storage/app/private/pre-session-fix-*.sql.
+3. Identificadores recibidos como listas podían superar la regla exists y causar
+   errores al consultar modelos o guardar datos. Ahora también se exige integer
+   en los identificadores numéricos de los controladores afectados.
+4. El alta de vehículo no validaba tipo y VIN; recibir listas en esos campos
+   provocaba errores del servidor. Se valida texto y longitud antes de guardar.
+5. Una subida de fotografía que devolvía false se consideraba exitosa y dejaba
+   registros de imágenes sin archivo válido. Ahora se devuelve un error visible.
+6. Si fallaba la segunda foto de un registro de vehículo, podían quedar el vehículo,
+   fotos parciales y archivos guardados. El alta usa una transacción y limpia los
+   archivos de la operación fallida. Las pruebas simulan fallo total y parcial.
+7. La descripción de una foto subida por el cliente no se validaba; un valor de
+   tipo lista causaba un error después de guardar el archivo. Se valida antes de subirlo.
+8. Dos eliminaciones con un consumo ya cargado podían devolver stock dos veces.
+   Se bloquea y vuelve a consultar la orden y el consumo dentro de la transacción,
+   y se vuelve a comprobar la asignación del técnico antes de modificar inventario.
+9. Cambiar la contraseña no invalidaba enlaces de recuperación ya emitidos.
+   Ahora se elimina el token pendiente, se renueva remember_token y se regenera
+   la sesión actual al cambiar la contraseña.
+10. Una contraseña actual recibida como lista producía un error de password_verify.
+    Se exige texto tanto en cambio como en restablecimiento de contraseña.
+11. El cierre de sesión desde la pantalla de registro seguía usando un enlace GET,
+    aunque logout solo acepta POST. Se sustituyó por un formulario con CSRF.
+12. La pantalla de recuperación tomaba id y token de la entrada general de la
+    petición; parámetros query de tipo lista podían causar errores. Ahora utiliza
+    los parámetros de la ruta y exige un identificador numérico en la URL.
+
+Verificación
+- Suite completa: storage/logs/consistency-suite-final.txt.
+- Reproducción inicial: storage/logs/consistency-audit-before.txt.
+- Pruebas nuevas: tests/Feature/ConsistencyAuditTest.php.
+- Compilación de producción correcta: storage/logs/consistency-build.txt.
+- Inicio de sesión con el driver database comprobado en las pruebas HTTP.
+- Escritura y lectura de una sesión autenticada verificadas también en MySQL local
+  dentro de una transacción revertida. No se conservó la sesión de prueba.
+- La migración de compatibilidad consta como ejecutada en MySQL.
+- Archivos PHP revisados con Pint; git diff --check sin errores.
+
+Operación y límites
+Se conserva SESSION_DRIVER=file en el entorno local. La compatibilidad con
+SESSION_DRIVER=database queda preparada para el servidor. La migración no elimina
+id_usuario ni sesiones existentes. Su down conserva user_id deliberadamente:
+quitar esa columna rompería el driver de sesiones y podría afectar instalaciones
+que ya la tenían antes de ejecutar esta migración.
+La limpieza de archivos fallidos se intenta y registra cualquier fallo del disco;
+si el almacenamiento está completamente caído, puede requerir limpieza posterior.
+No se probó carga concurrente sobre MySQL, SMTP real ni un servidor remoto.

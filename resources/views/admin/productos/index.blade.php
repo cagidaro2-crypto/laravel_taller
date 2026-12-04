@@ -5,7 +5,7 @@
 <div class="listing-page">
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-bold text-slate-800">Catálogo de productos</h2>
-    <a href="{{ route('admin.productos.create') }}" class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
+    <a href="{{ route('admin.productos.create') }}" class="inline-flex items-center gap-2 bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-blue-600 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
         Agregar producto
     </a>
@@ -47,14 +47,14 @@
                             {{ $p->activo ? 'Activo' : 'Inactivo' }}
                         </span>
                         @if($p->inventario && $p->inventario->tieneStockBajo())
-                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">Bajo stock</span>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-teal-100 text-teal-700">Bajo stock</span>
                         @endif
                     </div>
 
                     <!-- Botones -->
                     <div class="flex gap-2">
                         <a href="{{ route('admin.productos.show', $p) }}" class="flex-1 text-xs text-slate-600 border border-slate-200 px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors text-center font-medium">Ver</a>
-                        <a href="{{ route('admin.productos.edit', $p) }}" class="flex-1 text-xs text-orange-600 border border-orange-200 px-3 py-2 rounded-lg hover:bg-orange-50 transition-colors text-center font-medium">Editar</a>
+                        <a href="{{ route('admin.productos.edit', $p) }}" class="flex-1 text-xs text-blue-600 border border-blue-200 px-3 py-2 rounded-lg hover:bg-blue-50 transition-colors text-center font-medium">Editar</a>
                     </div>
                 </div>
             </div>

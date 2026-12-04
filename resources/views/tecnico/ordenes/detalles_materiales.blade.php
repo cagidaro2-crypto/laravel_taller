@@ -23,7 +23,7 @@
         <div class="bg-white rounded-lg shadow p-4">
             <p class="text-slate-600 text-sm">Estado</p>
             <p class="text-lg font-bold text-slate-900">
-                <span class="px-3 py-1 rounded-full text-xs bg-orange-100 text-orange-800">
+                <span class="px-3 py-1 rounded-full text-xs bg-blue-100 text-blue-800">
                     {{ $ordene->estado->nombre ?? 'Pendiente' }}
                 </span>
             </p>
@@ -65,7 +65,7 @@
                 <!-- Producto -->
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Producto *</label>
-                    <select name="id_producto" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                    <select name="id_producto" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
                         <option value="">-- Selecciona un producto --</option>
                         @foreach($productos as $producto)
                             <option value="{{ $producto->id_producto }}" {{ old('id_producto') == $producto->id_producto ? 'selected' : '' }}>
@@ -82,7 +82,7 @@
                 <!-- Cantidad -->
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Cantidad *</label>
-                    <input type="number" name="cantidad_usada" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500" min="1" required value="{{ old('cantidad_usada', 1) }}">
+                    <input type="number" name="cantidad_usada" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" min="1" required value="{{ old('cantidad_usada', 1) }}">
                     @error('cantidad_usada')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -91,12 +91,12 @@
                 <!-- Observaciones -->
                 <div>
                     <label class="block text-sm font-semibold text-slate-700 mb-2">Observaciones</label>
-                    <input type="text" name="observaciones" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Ej: Defecto encontrado" value="{{ old('observaciones') }}">
+                    <input type="text" name="observaciones" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ej: Defecto encontrado" value="{{ old('observaciones') }}">
                 </div>
 
                 <!-- Botón Submit -->
                 <div class="flex items-end">
-                    <button type="submit" class="w-full bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 font-semibold">
+                    <button type="submit" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-semibold">
                         Agregar Material
                     </button>
                 </div>
@@ -164,7 +164,7 @@
                     <tfoot>
                         <tr class="bg-slate-50 border-t-2 border-slate-300 font-bold">
                             <td colspan="3" class="px-4 py-3 text-right">Total Materiales:</td>
-                            <td class="px-4 py-3 text-right text-lg text-orange-600">
+                            <td class="px-4 py-3 text-right text-lg text-blue-600">
                                 ${{ number_format($ordene->consumoMateriales->sum('subtotal'), 2) }}
                             </td>
                             <td colspan="3"></td>
@@ -227,11 +227,11 @@
     </div>
 
     <!-- Cuota a Reparación -->
-    <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-lg shadow p-6">
+    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg shadow p-6">
         <div class="flex justify-between items-center">
             <div>
                 <p class="text-slate-600 text-sm font-medium">Cuota Total a Reparar</p>
-                <p class="text-4xl font-bold text-orange-600 mt-2">
+                <p class="text-4xl font-bold text-blue-600 mt-2">
                     ${{ number_format($ordene->cuota_reparos, 2) }}
                 </p>
             </div>
@@ -258,7 +258,7 @@
     input[type="text"]:focus,
     input[type="number"]:focus,
     select:focus {
-        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     }
 </style>
 @endsection

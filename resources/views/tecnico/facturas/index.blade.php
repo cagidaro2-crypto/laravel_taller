@@ -71,7 +71,7 @@
                                 <td class="px-5 py-3.5 text-right font-black text-slate-900">${{ number_format($factura->total, 2) }}</td>
                                 <td class="px-5 py-3.5 text-center">
                                     @php
-                                        $badge = match($factura->estado){ 'Pagada'=>'bg-emerald-100 text-emerald-700','Anulada'=>'bg-rose-100 text-rose-700',default=>'bg-amber-100 text-amber-700' };
+                                        $badge = match($factura->estado){ 'Pagada'=>'bg-emerald-100 text-emerald-700','Anulada'=>'bg-rose-100 text-rose-700',default=>'bg-teal-100 text-teal-700' };
                                     @endphp
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $badge }}">{{ $factura->estado }}</span>
                                 </td>
@@ -82,7 +82,7 @@
                                             Ver
                                         </a>
                                         <a href="{{ route('tecnico.facturas.pdf', $factura) }}"
-                                           class="text-orange-600 hover:text-orange-800 font-semibold text-xs px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 transition flex items-center gap-1">
+                                           class="text-blue-600 hover:text-blue-800 font-semibold text-xs px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition flex items-center gap-1">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                             PDF
                                         </a>

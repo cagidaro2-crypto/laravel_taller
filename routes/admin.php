@@ -30,7 +30,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Administrador'
     Route::patch('productos/{producto}/desactivar', [ProductoController::class, 'desactivar'])->name('productos.desactivar');
 
     // RF-80 al RF-83: Proveedores
-    Route::resource('proveedores', ProveedorController::class);
+    Route::resource('proveedores', ProveedorController::class)->parameters(['proveedores' => 'proveedor']);
 
     // RF-65 al RF-73: Inventario
     Route::get('inventario', [InventarioController::class, 'index'])->name('inventario.index');

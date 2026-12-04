@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restablecer Contraseña — Taller Latonería</title>
-    @fonts
     @vite(['resources/css/app.css'])
 </head>
 <body class="public-site font-sans antialiased bg-slate-50">
@@ -33,7 +32,7 @@
             <form method="POST" action="{{ route('password.reset') }}" class="space-y-4">
                 @csrf
                 <input type="hidden" name="id" value="{{ $usuario->id_usuario }}">
-                <input type="hidden" name="token" value="{{ $request->token }}">
+                <input type="hidden" name="token" value="{{ request()->route('token') }}">
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Nueva contraseña</label>

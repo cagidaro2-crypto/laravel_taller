@@ -86,37 +86,6 @@ class FacturaController extends Controller
     {
         abort_if($factura->id_cliente !== $this->clienteId(), 403, 'No tienes permiso para actualizar esta factura.');
 
-        // Verificar que no esté ya pagada
-        if ($factura->estado === 'Pagada') {
-            return response()->json(['message' => 'Esta factura ya está pagada'], 422);
-        }
-
-        try {
-            // Actualizar estado a pagado
-            $factura->update([
-                'estado' => 'Pagada',
-                'fecha_pago' => now(),
-            ]);
-
-            // Si no existe pago, crear uno
-            if ($factura->pagos()->whereNull('fecha_pago')->doesntExist()) {
-                $factura->pagos()->create([
-                    'monto' => $factura->total,
-                    'metodo_pago' => 'En línea',
-                    'referencia' => 'Pago realizado por cliente',
-                    'fecha_pago' => now(),
-                ]);
-            }
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Factura marcada como pagada',
-                'estado' => 'Pagada',
-                'total_pagado' => $factura->total,
-                'saldo_pendiente' => 0,
-            ]);
-        } catch (\Exception $e) {
-            return response()->json(['message' => 'Error al procesar el pago: ' . $e->getMessage()], 500);
-        }
+        return response()->json(['message' => 'Los pagos deben ser verificados y registrados por el administrador del taller.'], 403);
     }
 }

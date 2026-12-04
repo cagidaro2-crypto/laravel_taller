@@ -7,7 +7,7 @@ Antes de instalar el sistema, asegúrate de tener instalado:
 - **PHP 8.3+** - [Descargar](https://www.php.net/downloads)
 - **Composer** - [Descargar](https://getcomposer.org/download/)
 - **MySQL 8.0+** - [Descargar](https://dev.mysql.com/downloads/mysql/)
-- **Node.js 18+** - [Descargar](https://nodejs.org/)
+- **Node.js 22.12+** - [Descargar](https://nodejs.org/)
 - **Git** - [Descargar](https://git-scm.com/downloads)
 
 ### Verificar Instalación
@@ -17,7 +17,7 @@ Antes de instalar el sistema, asegúrate de tener instalado:
 php --version          # Debe ser 8.3+
 composer --version     # Composer 2.x
 mysql --version        # MySQL 8.0+
-node --version         # Node 18+
+node --version         # Node 22.12+
 npm --version          # npm 9+
 git --version          # Git 2.x
 ```
@@ -118,7 +118,7 @@ npm install --legacy-peer-deps
 - `--legacy-peer-deps` → Permite versiones antiguas si hay conflictos
 
 **Si falla:**
-- Verifica Node.js 18+: `node --version`
+- Verifica Node.js 22.12+: `node --version`
 - Limpia cache: `npm cache clean --force`
 - Reintenta: `npm install`
 
@@ -367,7 +367,7 @@ export default {
 - Resultado: CSS muy pequeño (19.89 kB vs 150+ kB sin optimizar)
 
 **Si falla:**
-- Verifica que Node 18+: `node --version`
+- Verifica que Node 22.12+: `node --version`
 - Verifica npm install completó: `ls node_modules/@vitejs` debe existir
 - Intenta: `npm run dev` (muestra errores en consola)
 

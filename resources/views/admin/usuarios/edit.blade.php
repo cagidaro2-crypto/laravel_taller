@@ -1,4 +1,4 @@
-@extends(request()->boolean('modal') ? 'layouts.modal' : 'layouts.admin')
+@extends('layouts.admin')
 @section('title','Editar Usuario')
 
 @section('content')
@@ -26,7 +26,7 @@
             <p class="form-section-title">Información personal</p>
             <div class="form-group">
                 <label class="form-label">Nombre completo <span class="required">*</span></label>
-                <input type="text" name="nombre" value="{{ old('nombre',$usuario->nombre) }}"
+                <input type="text" name="nombre" data-person-name pattern="(?=.*\p{L})[\p{L}\p{M} \x27\u2019\-]+" maxlength="100" autocomplete="name" title="Solo letras, espacios, tildes, guiones y apóstrofes." value="{{ old('nombre',$usuario->nombre) }}"
                        class="form-control" required>
             </div>
             <div class="form-grid-2">
@@ -37,8 +37,8 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Teléfono</label>
-                    <input type="text" name="telefono" value="{{ old('telefono',$usuario->telefono) }}"
-                           class="form-control" placeholder="Ej: 300 123 4567">
+                    <input type="tel" name="telefono" data-digits-only inputmode="numeric" pattern="[0-9]{7,20}" minlength="7" maxlength="20" autocomplete="tel" title="Escribe entre 7 y 20 números, sin letras, espacios ni símbolos." value="{{ old('telefono',$usuario->telefono) }}"
+                           class="form-control" placeholder="Ej: 3001234567">
                 </div>
             </div>
         </div>

@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Cliente;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Cotizacion;
+use App\Support\ListadoFilters;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class CotizacionController extends Controller
 {
@@ -16,7 +16,7 @@ class CotizacionController extends Controller
     {
         $cotizaciones = Cotizacion::where('id_cliente', $this->clienteId())
             ->orderByDesc('fecha')
-            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.cotizaciones'))->get();
+            ->tap(fn ($query) => ListadoFilters::apply($query, 'cliente.cotizaciones'))->get();
 
         // RF-43: Si no tiene cotizaciones pendientes
         $pendientes = Cotizacion::where('id_cliente', $this->clienteId())->where('estado', 'Pendiente')->count();
@@ -28,6 +28,7 @@ class CotizacionController extends Controller
     {
         abort_if($cotizacione->id_cliente !== $this->clienteId(), 403);
         $cotizacione->load(['servicios.servicio', 'productos.producto', 'vehiculo']);
+
         return view('cliente.cotizaciones.show', compact('cotizacione'));
     }
 
@@ -37,7 +38,7 @@ class CotizacionController extends Controller
         abort_if($cotizacione->id_cliente !== $this->clienteId(), 403);
 
         // RF-45: Verificar que no esté vencida
-        if ($cotizacione->fecha_vencimiento && $cotizacione->fecha_vencimiento->isPast()) {
+        if ($cotizacione->fecha_vencimiento && $cotizacione->fecha_vencimiento->lt(today())) {
             return back()->with('error', 'Esta cotización ha expirado. Solicite una nueva cotización al administrador.');
         }
 

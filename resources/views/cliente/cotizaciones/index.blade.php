@@ -29,13 +29,13 @@
 
     <!-- Resumen de Cotizaciones -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        <div class="bg-orange-50 border border-orange-200 rounded-xl p-6">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm text-orange-600 uppercase tracking-wide font-semibold">Pendientes</p>
-                    <p class="text-3xl font-bold text-orange-700">{{ $pendientes }}</p>
+                    <p class="text-sm text-blue-600 uppercase tracking-wide font-semibold">Pendientes</p>
+                    <p class="text-3xl font-bold text-blue-700">{{ $pendientes }}</p>
                 </div>
-                <i class="bi bi-file-earmark text-4xl text-orange-300"></i>
+                <i class="bi bi-file-earmark text-4xl text-blue-300"></i>
             </div>
         </div>
         <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
@@ -67,7 +67,7 @@
     @else
         <div class="space-y-4">
             @foreach($cotizaciones as $cotizacion)
-                <div class="bg-white rounded-xl shadow hover:shadow-lg transition border-l-4 {{ $cotizacion->estado === 'Aprobada' ? 'border-green-500' : ($cotizacion->estado === 'Rechazada' ? 'border-red-500' : 'border-orange-500') }}">
+                <div class="bg-white rounded-xl shadow hover:shadow-lg transition border-l-4 {{ $cotizacion->estado === 'Aprobada' ? 'border-green-500' : ($cotizacion->estado === 'Rechazada' ? 'border-red-500' : 'border-blue-500') }}">
                     <div class="p-6">
                         <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
                             <!-- Información Principal -->
@@ -94,7 +94,7 @@
                                             <span class="px-3 py-1 rounded-full text-sm font-semibold
                                                 {{ $cotizacion->estado === 'Aprobada' ? 'bg-green-100 text-green-700' :
                                                    ($cotizacion->estado === 'Rechazada' ? 'bg-red-100 text-red-700' :
-                                                    'bg-orange-100 text-orange-700') }}">
+                                                    'bg-blue-100 text-blue-700') }}">
                                                 {{ $cotizacion->estado }}
                                             </span>
                                         </div>

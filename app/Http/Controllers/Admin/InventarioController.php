@@ -36,10 +36,21 @@ class InventarioController extends Controller
             'cantidad.min'     => 'Los datos ingresados son inválidos. Verifique los campos señalados.',
         ]);
 
-        $inventario->update([
-            'cantidad'             => $request->cantidad,
-            'ultima_actualizacion' => now(),
-        ]);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($request, $inventario) {
+            $inventario = Inventario::whereKey($inventario->getKey())->lockForUpdate()->firstOrFail();
+            \Illuminate\Support\Facades\DB::table('auditoria_inventario')->insert([
+                'id_producto' => $inventario->id_producto,
+                'cantidad_cambio' => (int) $request->cantidad - $inventario->cantidad,
+                'tipo_movimiento' => 'ajuste',
+                'id_usuario' => $request->user()->getAuthIdentifier(),
+                'descripcion' => $request->motivo,
+                'created_at' => now(), 'updated_at' => now(),
+            ]);
+            $inventario->update([
+                'cantidad' => $request->cantidad,
+                'ultima_actualizacion' => now(),
+            ]);
+        });
 
         return redirect()->route('admin.inventario.index')
             ->with('success', 'Inventario actualizado correctamente.');

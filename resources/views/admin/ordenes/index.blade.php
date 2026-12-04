@@ -5,7 +5,7 @@
 <div class="listing-page">
 <div class="flex items-center justify-between mb-6">
     <h2 class="text-xl font-bold text-slate-800">Órdenes de trabajo</h2>
-    <a href="{{ route('admin.ordenes.create') }}" class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
+    <a href="{{ route('admin.ordenes.create') }}" class="inline-flex items-center gap-2 bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-blue-600 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
         Nueva orden
     </a>
@@ -35,7 +35,7 @@
                     $estadoColor = match($o->estado->nombre ?? '') {
                         'Finalizado','Entregado' => 'bg-green-100 text-green-700',
                         'En reparación'          => 'bg-blue-100 text-blue-700',
-                        'En espera'              => 'bg-amber-100 text-amber-700',
+                        'En espera'              => 'bg-teal-100 text-teal-700',
                         default                  => 'bg-slate-100 text-slate-600',
                     };
                 @endphp
@@ -49,7 +49,7 @@
                     <td class="px-5 py-3.5 text-right">
                         <div class="flex items-center justify-end gap-2">
                             <a href="{{ route('admin.ordenes.show',$o) }}" class="text-xs text-slate-600 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">Ver</a>
-                            <a href="{{ route('admin.ordenes.edit',$o) }}" class="text-xs text-orange-600 border border-orange-200 px-3 py-1.5 rounded-lg hover:bg-orange-50 transition-colors">Editar</a>
+                            <a href="{{ route('admin.ordenes.edit',$o) }}" class="text-xs text-blue-600 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors">Editar</a>
                         </div>
                     </td>
                 </tr>

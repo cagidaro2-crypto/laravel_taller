@@ -137,7 +137,7 @@
                                 <span class="inline-block mt-2 px-2 py-1 rounded text-xs font-semibold
                                     {{ $orden->estado->nombre === 'Terminado' ? 'bg-green-100 text-green-700' : 
                                        ($orden->estado->nombre === 'Cancelado' ? 'bg-red-100 text-red-700' : 
-                                        'bg-orange-100 text-orange-700') }}">
+                                        'bg-blue-100 text-blue-700') }}">
                                     {{ $orden->estado->nombre ?? 'Pendiente' }}
                                 </span>
                             </div>

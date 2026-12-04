@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Taller Latonería y Pintura — Inicio</title>
     <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}">
-    @fonts
     @vite(['resources/css/app.css'])
 </head>
 <body class="public-site font-sans antialiased text-slate-800 bg-white">
@@ -25,10 +24,10 @@
 
         {{-- Nav links --}}
         <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
-            <a href="#servicios" class="hover:text-orange-500 transition-colors">Servicios</a>
-            <a href="#como-funciona" class="hover:text-orange-500 transition-colors">¿Cómo funciona?</a>
-            <a href="#nosotros" class="hover:text-orange-500 transition-colors">Nosotros</a>
-            <a href="#contacto" class="hover:text-orange-500 transition-colors">Contacto</a>
+            <a href="#servicios" class="hover:text-blue-500 transition-colors">Servicios</a>
+            <a href="#como-funciona" class="hover:text-blue-500 transition-colors">¿Cómo funciona?</a>
+            <a href="#nosotros" class="hover:text-blue-500 transition-colors">Nosotros</a>
+            <a href="#contacto" class="hover:text-blue-500 transition-colors">Contacto</a>
         </nav>
 
         {{-- CTA --}}
@@ -47,17 +46,15 @@
             </details>
             @auth
                 <a href="{{ match(Auth::user()->rol?->nombre_rol) { 'Administrador' => route('admin.dashboard'), 'Técnico', 'Empleado' => route('tecnico.dashboard'), default => route('cliente.dashboard') } }}" 
-                   class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
+                   class="bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
                     Ir a mi Panel ({{ Auth::user()->nombre }})
                 </a>
-                <a href="{{ route('logout') }}" class="text-sm font-semibold text-rose-500 hover:text-rose-600 transition-colors">
-                    Cerrar sesión
-                </a>
+                <form action="{{ route('logout') }}" method="POST">@csrf<button type="submit" class="text-sm font-semibold text-rose-500 hover:text-rose-600 transition-colors">Cerrar sesión</button></form>
             @else
-                <a href="{{ route('login') }}" class="text-sm font-semibold text-slate-700 hover:text-orange-500 transition-colors hidden sm:block">
+                <a href="{{ route('login') }}" class="text-sm font-semibold text-slate-700 hover:text-blue-500 transition-colors hidden sm:block">
                     Iniciar sesión
                 </a>
-                <a href="{{ route('register') }}" class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
+                <a href="{{ route('register') }}" class="bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
                     Registrarse
                 </a>
             @endauth
@@ -137,7 +134,7 @@
 <section id="servicios" class="py-24 bg-slate-50">
     <div class="max-w-6xl mx-auto px-6">
         <div class="text-center mb-14">
-            <span class="text-orange-500 text-xs font-bold uppercase tracking-widest">Lo que hacemos</span>
+            <span class="text-blue-500 text-xs font-bold uppercase tracking-widest">Lo que hacemos</span>
             <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3">Nuestros servicios</h2>
             <p class="text-slate-500 mt-3 max-w-xl mx-auto">Cubrimos todo lo que tu vehículo necesita, desde reparaciones menores hasta restauraciones completas.</p>
         </div>
@@ -171,12 +168,12 @@
                       'color'=>'amber'],
                 ];
                 $colorMap = [
-                    'orange'=>['bg'=>'bg-orange-100','text'=>'text-orange-600','border'=>'group-hover:border-orange-300'],
+                    'orange'=>['bg'=>'bg-blue-100','text'=>'text-blue-600','border'=>'group-hover:border-blue-300'],
                     'blue'  =>['bg'=>'bg-blue-100',  'text'=>'text-blue-600',  'border'=>'group-hover:border-blue-300'],
                     'emerald'=>['bg'=>'bg-emerald-100','text'=>'text-emerald-600','border'=>'group-hover:border-emerald-300'],
                     'purple'=>['bg'=>'bg-purple-100','text'=>'text-purple-600','border'=>'group-hover:border-purple-300'],
                     'rose'  =>['bg'=>'bg-rose-100',  'text'=>'text-rose-600',  'border'=>'group-hover:border-rose-300'],
-                    'amber' =>['bg'=>'bg-amber-100', 'text'=>'text-amber-600', 'border'=>'group-hover:border-amber-300'],
+                    'amber' =>['bg'=>'bg-teal-100', 'text'=>'text-teal-600', 'border'=>'group-hover:border-teal-300'],
                 ];
             @endphp
 
@@ -203,7 +200,7 @@
 <section id="como-funciona" class="py-24 bg-white">
     <div class="max-w-6xl mx-auto px-6">
         <div class="text-center mb-14">
-            <span class="text-orange-500 text-xs font-bold uppercase tracking-widest">Proceso simple</span>
+            <span class="text-blue-500 text-xs font-bold uppercase tracking-widest">Proceso simple</span>
             <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3">¿Cómo funciona?</h2>
             <p class="text-slate-500 mt-3 max-w-lg mx-auto">En 4 pasos simples llevamos tu vehículo de regreso a su mejor estado.</p>
         </div>
@@ -222,15 +219,15 @@
             <div class="relative text-center">
                 {{-- Línea conectora --}}
                 @if($i < 3)
-                <div class="hidden lg:block absolute top-6 left-1/2 w-full h-px bg-gradient-to-r from-orange-300 to-slate-200 z-0"></div>
+                <div class="hidden lg:block absolute top-6 left-1/2 w-full h-px bg-gradient-to-r from-blue-300 to-slate-200 z-0"></div>
                 @endif
                 <div class="relative z-10">
-                    <div class="w-12 h-12 bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-orange-200">
+                    <div class="w-12 h-12 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-200">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $p['icon'] }}"/>
                         </svg>
                     </div>
-                    <span class="text-xs font-black text-orange-400 tracking-widest">{{ $p['n'] }}</span>
+                    <span class="text-xs font-black text-blue-400 tracking-widest">{{ $p['n'] }}</span>
                     <h3 class="font-bold text-slate-800 mt-1 mb-2">{{ $p['titulo'] }}</h3>
                     <p class="text-slate-500 text-sm leading-relaxed">{{ $p['desc'] }}</p>
                 </div>
@@ -249,7 +246,7 @@
         <div class="grid lg:grid-cols-2 gap-16 items-center">
             {{-- Texto --}}
             <div>
-                <span class="text-orange-400 text-xs font-bold uppercase tracking-widest">Sobre nosotros</span>
+                <span class="text-blue-400 text-xs font-bold uppercase tracking-widest">Sobre nosotros</span>
                 <h2 class="text-3xl sm:text-4xl font-black text-white mt-3 mb-5">
                     Más de 10 años transformando vehículos
                 </h2>
@@ -262,7 +259,7 @@
                 <div class="grid grid-cols-3 gap-6">
                     @foreach([['10+','Años'],['500+','Vehículos'],['98%','Satisfacción']] as [$n,$l])
                     <div class="text-center border border-slate-700 rounded-2xl p-4">
-                        <p class="text-2xl font-black text-orange-400">{{ $n }}</p>
+                        <p class="text-2xl font-black text-blue-400">{{ $n }}</p>
                         <p class="text-slate-500 text-xs mt-1">{{ $l }}</p>
                     </div>
                     @endforeach
@@ -274,9 +271,9 @@
                 <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
                      alt="Taller" class="w-full h-80 object-cover rounded-3xl">
                 {{-- Floating card --}}
-                <div class="absolute -bottom-5 -left-5 bg-orange-500 text-white rounded-2xl px-5 py-4 shadow-xl">
+                <div class="absolute -bottom-5 -left-5 bg-blue-500 text-white rounded-2xl px-5 py-4 shadow-xl">
                     <p class="text-2xl font-black">98%</p>
-                    <p class="text-orange-100 text-xs">Clientes satisfechos</p>
+                    <p class="text-blue-100 text-xs">Clientes satisfechos</p>
                 </div>
             </div>
         </div>
@@ -290,7 +287,7 @@
 <section class="py-24 bg-slate-50">
     <div class="max-w-6xl mx-auto px-6">
         <div class="text-center mb-14">
-            <span class="text-orange-500 text-xs font-bold uppercase tracking-widest">Testimonios</span>
+            <span class="text-blue-500 text-xs font-bold uppercase tracking-widest">Testimonios</span>
             <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3">Lo que dicen nuestros clientes</h2>
         </div>
 
@@ -308,14 +305,14 @@
                 {{-- Stars --}}
                 <div class="flex gap-1 mb-4">
                     @for($i=0;$i<5;$i++)
-                    <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+                    <svg class="w-4 h-4 text-teal-400" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
                     </svg>
                     @endfor
                 </div>
                 <p class="text-slate-600 text-sm leading-relaxed mb-5">"{{ $t['texto'] }}"</p>
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-orange-100 text-orange-600 text-xs font-bold flex items-center justify-center">{{ $t['avatar'] }}</div>
+                    <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-600 text-xs font-bold flex items-center justify-center">{{ $t['avatar'] }}</div>
                     <div>
                         <p class="font-semibold text-slate-800 text-sm">{{ $t['nombre'] }}</p>
                         <p class="text-slate-400 text-xs">{{ $t['cargo'] }}</p>
@@ -331,17 +328,17 @@
 {{-- ══════════════════════════════════════
      CTA FINAL
 ════════════════════════════════════════ --}}
-<section class="py-24 bg-gradient-to-br from-orange-500 to-orange-700">
+<section class="py-24 bg-gradient-to-br from-blue-500 to-blue-700">
     <div class="max-w-3xl mx-auto px-6 text-center">
         <h2 class="text-3xl sm:text-5xl font-black text-white mb-5">
             ¿Listo para darle vida a tu vehículo?
         </h2>
-        <p class="text-orange-100 text-lg mb-10">
+        <p class="text-blue-100 text-lg mb-10">
             Regístrate gratis, agenda tu cita y recibe la mejor atención en latonería y pintura.
         </p>
         <div class="flex flex-wrap gap-4 justify-center">
             <a href="{{ route('register') }}"
-               class="bg-white text-orange-600 font-bold px-8 py-3.5 rounded-2xl text-sm hover:bg-orange-50 transition-colors shadow-lg">
+               class="bg-white text-blue-600 font-bold px-8 py-3.5 rounded-2xl text-sm hover:bg-blue-50 transition-colors shadow-lg">
                 Crear cuenta gratis
             </a>
             <a href="{{ route('login') }}"
@@ -361,7 +358,7 @@
         <div class="grid lg:grid-cols-2 gap-16">
             {{-- Info --}}
             <div>
-                <span class="text-orange-400 text-xs font-bold uppercase tracking-widest">Contacto</span>
+                <span class="text-blue-400 text-xs font-bold uppercase tracking-widest">Contacto</span>
                 <h2 class="text-3xl font-black text-white mt-3 mb-6">Estamos para ayudarte</h2>
 
                 <div class="space-y-5">
@@ -375,8 +372,8 @@
                     @endphp
                     @foreach($contactos as $c)
                     <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center shrink-0">
-                            <svg class="w-4.5 h-4.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center shrink-0">
+                            <svg class="w-4.5 h-4.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="{{ $c['icon'] }}"/>
                             </svg>
                         </div>
@@ -402,7 +399,7 @@
                         </svg>
                     </a>
                     <a href="{{ route('register') }}"
-                       class="flex items-center justify-between w-full bg-orange-500 hover:bg-orange-600 text-white px-5 py-3.5 rounded-xl text-sm font-bold transition-colors">
+                       class="flex items-center justify-between w-full bg-blue-500 hover:bg-blue-600 text-white px-5 py-3.5 rounded-xl text-sm font-bold transition-colors">
                         <span>Crear cuenta gratis</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -415,7 +412,7 @@
         {{-- Footer bottom --}}
         <div class="mt-16 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded-lg bg-orange-500 flex items-center justify-center">
+                <div class="w-6 h-6 rounded-lg bg-blue-500 flex items-center justify-center">
                     <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
@@ -423,9 +420,9 @@
                 <span class="text-slate-500 text-xs">© {{ date('Y') }} Taller Latonería. Todos los derechos reservados.</span>
             </div>
             <div class="flex gap-6 text-slate-600 text-xs">
-                <a href="#servicios" class="hover:text-orange-400 transition-colors">Servicios</a>
-                <a href="#nosotros" class="hover:text-orange-400 transition-colors">Nosotros</a>
-                <a href="{{ route('login') }}" class="hover:text-orange-400 transition-colors">Ingresar</a>
+                <a href="#servicios" class="hover:text-blue-400 transition-colors">Servicios</a>
+                <a href="#nosotros" class="hover:text-blue-400 transition-colors">Nosotros</a>
+                <a href="{{ route('login') }}" class="hover:text-blue-400 transition-colors">Ingresar</a>
             </div>
         </div>
     </div>

@@ -49,7 +49,7 @@
                 <div>
                     <label class="text-sm text-slate-600">Estado</label>
                     <p class="text-slate-900 font-semibold">
-                        <span class="px-3 py-1 rounded-full text-xs bg-orange-100 text-orange-800">
+                        <span class="px-3 py-1 rounded-full text-xs bg-blue-100 text-blue-800">
                             {{ $ordene->estado->nombre ?? 'Pendiente' }}
                         </span>
                     </p>
@@ -146,13 +146,13 @@
             </div>
             <div>
                 <p class="text-slate-600 text-sm">Total</p>
-                <p class="text-2xl font-bold text-orange-600">${{ number_format($ordene->total, 2) }}</p>
+                <p class="text-2xl font-bold text-blue-600">${{ number_format($ordene->total, 2) }}</p>
             </div>
         </div>
     </div>
 
     <!-- Sección Materiales Consumidos -->
-    <div class="bg-orange-50 rounded-lg shadow p-6 mt-6">
+    <div class="bg-blue-50 rounded-lg shadow p-6 mt-6">
         <div class="flex justify-between items-center">
             <div>
                 <h2 class="text-xl font-bold text-slate-900">Materiales Consumidos</h2>
@@ -161,11 +161,11 @@
                         No hay materiales registrados aún
                     @else
                         {{ $ordene->consumoMateriales->count() }} material(es) registrado(s)
-                        • Total: <span class="font-bold text-orange-600">${{ number_format($ordene->consumoMateriales->sum('subtotal'), 2) }}</span>
+                        • Total: <span class="font-bold text-blue-600">${{ number_format($ordene->consumoMateriales->sum('subtotal'), 2) }}</span>
                     @endif
                 </p>
             </div>
-            <a href="{{ route('tecnico.consumo-materiales.show', $ordene->id_orden) }}" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 font-semibold">
+            <a href="{{ route('tecnico.consumo-materiales.show', $ordene->id_orden) }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-semibold">
                 Gestionar Materiales
             </a>
         </div>

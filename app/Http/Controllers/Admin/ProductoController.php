@@ -6,7 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\CategoriaProducto;
 use App\Models\Admin\Producto;
 use App\Models\Admin\Proveedor;
+use App\Models\Tecnico\ConsumoMaterial;
+use App\Support\ListadoFilters;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ProductoController extends Controller
 {
@@ -14,8 +18,8 @@ class ProductoController extends Controller
     {
         $query = Producto::with(['categoria', 'proveedor', 'inventario']);
 
-        $productos   = $query->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.productos'))->paginate(15)->withQueryString();
-        $categorias  = CategoriaProducto::where('activo', true)->get();
+        $productos = $query->tap(fn ($query) => ListadoFilters::apply($query, 'admin.productos'))->paginate(15)->withQueryString();
+        $categorias = CategoriaProducto::where('activo', true)->get();
         $proveedores = Proveedor::where('activo', true)->get();
 
         return view('admin.productos.index', compact('productos', 'categorias', 'proveedores'));
@@ -23,7 +27,7 @@ class ProductoController extends Controller
 
     public function create()
     {
-        $categorias  = CategoriaProducto::where('activo', true)->get();
+        $categorias = CategoriaProducto::where('activo', true)->get();
         $proveedores = Proveedor::where('activo', true)->get();
 
         return view('admin.productos.create', compact('categorias', 'proveedores'));
@@ -32,17 +36,21 @@ class ProductoController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nombre'       => 'required|string|max:150',
-            'id_categoria' => 'required|exists:categorias_productos,id_categoria',
+            'nombre' => 'required|string|max:150',
+            'id_categoria' => 'required|integer|exists:categorias_productos,id_categoria',
             'precio_venta' => 'required|numeric|min:0',
             'stock_minimo' => 'required|integer|min:0',
-            'foto'         => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
+            'stock_inicial' => 'nullable|integer|min:0',
+            'codigo' => 'required|string|max:50|unique:productos,codigo',
+            'id_proveedor' => 'nullable|integer|exists:proveedores,id_proveedor',
+            'precio_compra' => 'nullable|numeric|min:0',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
         ], [
-            'nombre.required'       => 'Por favor complete todos los campos obligatorios.',
+            'nombre.required' => 'Por favor complete todos los campos obligatorios.',
             'id_categoria.required' => 'Por favor complete todos los campos obligatorios.',
             'precio_venta.required' => 'Por favor complete todos los campos obligatorios.',
-            'foto.mimes'            => 'Formato de imagen no permitido. Use JPG o PNG.',
-            'foto.max'              => 'El archivo supera el tamaño máximo permitido de 10 MB.',
+            'foto.mimes' => 'Formato de imagen no permitido. Use JPG o PNG.',
+            'foto.max' => 'El archivo supera el tamaño máximo permitido de 10 MB.',
         ]);
 
         // TDLP-017 escenario duplicado
@@ -67,8 +75,8 @@ class ProductoController extends Controller
 
         // Crear registro de inventario inicial
         $producto->inventario()->create([
-            'cantidad'             => $request->stock_inicial ?? 0,
-            'stock_minimo'         => $request->stock_minimo,
+            'cantidad' => $request->stock_inicial ?? 0,
+            'stock_minimo' => $request->stock_minimo,
             'ultima_actualizacion' => now(),
         ]);
 
@@ -79,12 +87,13 @@ class ProductoController extends Controller
     public function show(Producto $producto)
     {
         $producto->load(['categoria', 'proveedor', 'fotos', 'inventario']);
+
         return view('admin.productos.show', compact('producto'));
     }
 
     public function edit(Producto $producto)
     {
-        $categorias  = CategoriaProducto::where('activo', true)->get();
+        $categorias = CategoriaProducto::where('activo', true)->get();
         $proveedores = Proveedor::where('activo', true)->get();
 
         return view('admin.productos.edit', compact('producto', 'categorias', 'proveedores'));
@@ -93,20 +102,30 @@ class ProductoController extends Controller
     public function update(Request $request, Producto $producto)
     {
         $request->validate([
-            'nombre'       => 'required|string|max:150',
-            'id_categoria' => 'required|exists:categorias_productos,id_categoria',
+            'nombre' => 'required|string|max:150',
+            'id_categoria' => 'required|integer|exists:categorias_productos,id_categoria',
             'precio_venta' => 'required|numeric|min:0',
-            'foto'         => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
+            'codigo' => ['sometimes', 'required', 'string', 'max:50', Rule::unique('productos', 'codigo')->ignore($producto->id_producto, 'id_producto')],
+            'id_proveedor' => 'nullable|integer|exists:proveedores,id_proveedor',
+            'precio_compra' => 'nullable|numeric|min:0|max:9999999999.99',
+            'stock_minimo' => 'sometimes|required|integer|min:0|max:2147483647',
+            'activo' => 'sometimes|boolean',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
         ], [
             'foto.mimes' => 'Formato de imagen no permitido. Use JPG o PNG.',
-            'foto.max'   => 'El archivo supera el tamaño máximo permitido de 10 MB.',
+            'foto.max' => 'El archivo supera el tamaño máximo permitido de 10 MB.',
         ]);
 
-        $producto->update($request->only([
-            'id_categoria', 'id_proveedor', 'nombre', 'codigo',
-            'descripcion', 'marca', 'unidad_medida',
-            'precio_compra', 'precio_venta', 'stock_minimo', 'activo',
-        ]));
+        DB::transaction(function () use ($request, $producto) {
+            $producto->update($request->only([
+                'id_categoria', 'id_proveedor', 'nombre', 'codigo',
+                'descripcion', 'marca', 'unidad_medida',
+                'precio_compra', 'precio_venta', 'stock_minimo', 'activo',
+            ]));
+            if ($request->has('stock_minimo')) {
+                $producto->inventario()->update(['stock_minimo' => $request->integer('stock_minimo')]);
+            }
+        });
 
         if ($request->hasFile('foto')) {
             $path = $request->file('foto')->store('productos', 'public');
@@ -130,9 +149,12 @@ class ProductoController extends Controller
         $tieneVentas = $producto->ventas()->exists();
         $tieneOrdenes = $producto->ordenes()->exists();
         $tieneCotizaciones = $producto->cotizaciones()->exists();
+        $tieneConsumos = ConsumoMaterial::where('id_producto', $producto->id_producto)->exists();
+        $tieneAuditoria = DB::table('auditoria_inventario')->where('id_producto', $producto->id_producto)->exists();
 
-        if ($tieneVentas || $tieneOrdenes || $tieneCotizaciones) {
+        if ($tieneVentas || $tieneOrdenes || $tieneCotizaciones || $tieneConsumos || $tieneAuditoria) {
             $producto->update(['activo' => false]);
+
             return redirect()->route('admin.productos.index')
                 ->with('success', 'El producto tiene registros históricos asociados; ha sido desactivado en lugar de eliminado.');
         }

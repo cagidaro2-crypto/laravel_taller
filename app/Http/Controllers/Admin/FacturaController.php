@@ -37,19 +37,17 @@ class FacturaController extends Controller
             'referencia'  => 'nullable|string|max:100',
         ]);
 
-        Pago::create([
-            'id_factura'  => $factura->id_factura,
-            'monto'       => $request->monto,
-            'metodo_pago' => $request->metodo_pago,
-            'fecha_pago'  => $request->fecha_pago,
-            'referencia'  => $request->referencia,
-        ]);
-
-        // Actualizar estado si está completamente pagado
-        $totalPagado = $factura->pagos()->sum('monto');
-        if ($totalPagado >= $factura->total) {
-            $factura->update(['estado' => 'Pagada']);
-        }
+        \Illuminate\Support\Facades\DB::transaction(function () use ($request, $factura) {
+            $factura = Factura::whereKey($factura->getKey())->lockForUpdate()->firstOrFail();
+            $saldo = round((float) $factura->total - (float) $factura->pagos()->sum('monto'), 2);
+            if ($factura->estado === 'Anulada' || $saldo <= 0 || round((float) $request->monto, 2) > $saldo) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['monto' => 'El abono debe corresponder a una factura pendiente y no superar su saldo.']);
+            }
+            Pago::create($request->only(['monto', 'metodo_pago', 'fecha_pago', 'referencia']) + ['id_factura' => $factura->id_factura]);
+            if (round((float) $factura->pagos()->sum('monto'), 2) >= (float) $factura->total) {
+                $factura->update(['estado' => 'Pagada']);
+            }
+        });
 
         return redirect()->route('admin.facturas.show', $factura)
             ->with('success', 'Pago registrado correctamente.');

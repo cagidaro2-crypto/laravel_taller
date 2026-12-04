@@ -10,7 +10,14 @@ class RolesAndPanelsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config(['database.default' => 'mysql']);
+        config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:']);
+        \Illuminate\Support\Facades\DB::purge('sqlite');
+        $this->artisan('migrate', ['--database' => 'sqlite', '--force' => true])->assertExitCode(0);
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+        $cliente = \App\Models\Cliente\Cliente::firstOrFail();
+        $estado = \App\Models\Tecnico\EstadoVehiculo::create(['nombre_estado' => 'Recibido']);
+        $vehiculo = \App\Models\Tecnico\Vehiculo::create(['id_cliente' => $cliente->id_cliente, 'id_estado' => $estado->id_estado, 'placa' => 'TES-123', 'marca' => 'Toyota', 'modelo' => 'Corolla', 'anio' => 2024]);
+        \App\Models\Tecnico\HistorialVehiculo::create(['id_vehiculo' => $vehiculo->id_vehiculo, 'fecha' => now()->toDateString(), 'descripcion' => 'Prueba', 'valor' => 0]);
     }
     public function test_admin_routes()
     {

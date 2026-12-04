@@ -9,17 +9,17 @@
     ══════════════════════════════════════════════════ -->
     <div class="dashboard-welcome relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border border-slate-800 p-6 sm:p-8 text-white shadow-xl shadow-slate-950/20">
         <!-- Luces ambientales de fondo -->
-        <div class="absolute -right-12 -top-12 w-64 h-64 bg-orange-600/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-12 -top-12 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-2">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs font-semibold uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     Tu jornada en el taller
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    ¡Buen día, <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-400">{{ auth()->user()->nombre }}</span>!
+                    ¡Buen día, <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-yellow-400">{{ auth()->user()->nombre }}</span>!
                 </h1>
                 <p class="text-slate-300 text-sm max-w-xl leading-relaxed">
                     Gestiona tus órdenes de trabajo, registra materiales consumidos, actualiza el estado de los vehículos y genera facturas para los clientes.
@@ -29,7 +29,7 @@
             <!-- Acciones rápidas en el banner -->
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('tecnico.facturas.create') }}" 
-                   class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-2xl shadow-lg shadow-orange-500/25 transition-all hover:scale-105 active:scale-95">
+                   class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-teal-600 hover:from-blue-600 hover:to-teal-700 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-2xl shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
                     <span>Generar Factura</span>
                 </a>
@@ -49,15 +49,15 @@
 
         <!-- 1. Mis Órdenes Activas -->
         <a href="{{ route('tecnico.ordenes.index') }}" 
-           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-orange-600 transition-colors">Órdenes Asignadas</span>
-                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 group-hover:bg-orange-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">Órdenes Asignadas</span>
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 group-hover:bg-blue-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                 </div>
             </div>
             <div class="mt-4">
-                <p class="text-3xl font-black text-slate-900 group-hover:text-orange-600 transition-colors">{{ $misOrdenes }}</p>
+                <p class="text-3xl font-black text-slate-900 group-hover:text-blue-600 transition-colors">{{ $misOrdenes }}</p>
                 <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
                     <span>En ejecución bajo tu cargo</span> →
                 </p>
@@ -66,15 +66,15 @@
 
         <!-- 2. Citas para Hoy -->
         <a href="{{ route('tecnico.citas.index') }}" 
-           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 transition-colors">Citas Hoy</span>
-                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-teal-600 transition-colors">Citas Hoy</span>
+                <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 group-hover:bg-teal-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 </div>
             </div>
             <div class="mt-4">
-                <p class="text-3xl font-black text-slate-900 group-hover:text-amber-600 transition-colors">{{ $citasHoy }}</p>
+                <p class="text-3xl font-black text-slate-900 group-hover:text-teal-600 transition-colors">{{ $citasHoy }}</p>
                 <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
                     <span>Recepción e inspecciones</span> →
                 </p>
@@ -83,15 +83,15 @@
 
         <!-- 3. Vehículos en Taller -->
         <a href="{{ route('tecnico.vehiculos.index') }}" 
-           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-orange-600 transition-colors">Vehículos en Taller</span>
-                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 group-hover:bg-orange-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">Vehículos en Taller</span>
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 group-hover:bg-blue-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2 2h1m6-9h5l3 3v4h-1"/></svg>
                 </div>
             </div>
             <div class="mt-4">
-                <p class="text-3xl font-black text-slate-900 group-hover:text-orange-600 transition-colors">{{ $vehiculosEnTaller }}</p>
+                <p class="text-3xl font-black text-slate-900 group-hover:text-blue-600 transition-colors">{{ $vehiculosEnTaller }}</p>
                 <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
                     <span>En bahías de trabajo</span> →
                 </p>
@@ -112,7 +112,7 @@
                     <h2 class="text-lg font-bold text-slate-900">Órdenes de Trabajo Asignadas</h2>
                     <p class="text-xs text-slate-500 mt-0.5">Vehículos que estás interviniendo actualmente</p>
                 </div>
-                <a href="{{ route('tecnico.ordenes.index') }}" class="text-xs font-bold text-orange-600 hover:text-orange-800 transition">
+                <a href="{{ route('tecnico.ordenes.index') }}" class="text-xs font-bold text-blue-600 hover:text-blue-800 transition">
                     Ver todas →
                 </a>
             </div>
@@ -138,7 +138,7 @@
                             <tr class="hover:bg-slate-50/80 transition-colors">
                                 <td class="py-3.5 px-4 font-black font-mono text-slate-900">#{{ $ord->id_orden }}</td>
                                 <td class="py-3.5 px-4">
-                                    <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono text-xs font-bold border border-amber-200">
+                                    <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-900 font-mono text-xs font-bold border border-teal-200">
                                         {{ $ord->vehiculo->placa ?? 'S/P' }}
                                     </span>
                                 </td>
@@ -146,12 +146,12 @@
                                     {{ $ord->vehiculo->marca ?? '' }} {{ $ord->vehiculo->modelo ?? '' }}
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
                                         {{ $ord->estado->nombre ?? 'En Proceso' }}
                                     </span>
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
-                                    <a href="{{ route('tecnico.ordenes.show', $ord) }}" class="text-xs font-bold text-orange-600 hover:text-orange-800">
+                                    <a href="{{ route('tecnico.ordenes.show', $ord) }}" class="text-xs font-bold text-blue-600 hover:text-blue-800">
                                         Ver orden →
                                     </a>
                                 </td>
@@ -171,7 +171,7 @@
                         <h2 class="text-lg font-bold text-slate-900">Próximas Citas</h2>
                         <p class="text-xs text-slate-500 mt-0.5">Ingresos programados</p>
                     </div>
-                    <a href="{{ route('tecnico.citas.index') }}" class="text-xs font-bold text-orange-600 hover:text-orange-800 transition">
+                    <a href="{{ route('tecnico.citas.index') }}" class="text-xs font-bold text-blue-600 hover:text-blue-800 transition">
                         Ver agenda →
                     </a>
                 </div>
@@ -194,7 +194,7 @@
                                     </span>
                                 @endif
                             </div>
-                            <a href="{{ route('tecnico.citas.show', $cita) }}" class="text-xs font-bold text-orange-600 hover:text-orange-800">
+                            <a href="{{ route('tecnico.citas.show', $cita) }}" class="text-xs font-bold text-blue-600 hover:text-blue-800">
                                 Ver →
                             </a>
                         </div>
@@ -207,16 +207,16 @@
             <div class="pt-4 border-t border-slate-100 space-y-2">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Herramientas</p>
                 <div class="grid grid-cols-2 gap-2">
-                    <a href="{{ route('tecnico.facturas.index') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200/80 hover:border-orange-200 text-slate-700 hover:text-orange-700 text-xs font-bold transition text-center">
+                    <a href="{{ route('tecnico.facturas.index') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-200 text-slate-700 hover:text-blue-700 text-xs font-bold transition text-center">
                         Facturas
                     </a>
-                    <a href="{{ route('tecnico.ventas.create') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200/80 hover:border-orange-200 text-slate-700 hover:text-orange-700 text-xs font-bold transition text-center">
+                    <a href="{{ route('tecnico.ventas.create') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-200 text-slate-700 hover:text-blue-700 text-xs font-bold transition text-center">
                         + Registrar Venta
                     </a>
-                    <a href="{{ route('tecnico.vehiculos.index') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200/80 hover:border-orange-200 text-slate-700 hover:text-orange-700 text-xs font-bold transition text-center">
+                    <a href="{{ route('tecnico.vehiculos.index') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-200 text-slate-700 hover:text-blue-700 text-xs font-bold transition text-center">
                         Vehículos
                     </a>
-                    <a href="{{ route('tecnico.historial.index') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200/80 hover:border-orange-200 text-slate-700 hover:text-orange-700 text-xs font-bold transition text-center">
+                    <a href="{{ route('tecnico.historial.index') }}" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-200 text-slate-700 hover:text-blue-700 text-xs font-bold transition text-center">
                         Historial
                     </a>
                 </div>

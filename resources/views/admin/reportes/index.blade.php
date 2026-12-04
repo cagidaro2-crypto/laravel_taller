@@ -59,7 +59,7 @@
                 <h3 class="text-lg font-bold text-slate-800 mb-1">Consumo de Materiales</h3>
                 <p class="text-sm text-slate-600">Productos utilizados por período</p>
             </div>
-            <svg class="w-8 h-8 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10L4 17m8-10l8 4"/></svg>
+            <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10L4 17m8-10l8 4"/></svg>
         </div>
 
         <form action="{{ route('admin.reportes.consumo') }}" method="GET" class="listing-filter-row">
@@ -71,7 +71,7 @@
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Hasta</label>
                 <input type="date" name="fecha_hasta" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" value="{{ date('Y-m-d') }}" required>
             </div>
-            <button type="submit" class="btn btn-primary bg-orange-500 text-white text-sm font-semibold py-2 rounded-lg hover:bg-orange-600 transition-colors">Ver Reporte</button>
+            <button type="submit" class="btn btn-primary bg-blue-500 text-white text-sm font-semibold py-2 rounded-lg hover:bg-blue-600 transition-colors">Ver Reporte</button>
         </form>
     </div>
 </div>

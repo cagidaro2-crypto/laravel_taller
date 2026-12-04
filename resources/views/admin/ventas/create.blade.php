@@ -16,7 +16,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-2">Cliente <span class="text-red-500">*</span></label>
-                <select name="id_cliente" id="selectCliente" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 @error('id_cliente') border-red-500 @enderror" required>
+                <select name="id_cliente" id="selectCliente" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 @error('id_cliente') border-red-500 @enderror" required>
                     <option value="">Seleccione cliente...</option>
                     @foreach($clientes as $c)
                         <option value="{{ $c->id_cliente }}" {{ old('id_cliente') == $c->id_cliente ? 'selected' : '' }}>{{ $c->usuario->nombre }}</option>
@@ -27,7 +27,7 @@
 
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-2">Vehículo (Opcional)</label>
-                <select name="id_vehiculo" id="selectVehiculo" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 disabled:bg-slate-100 disabled:cursor-not-allowed">
+                <select name="id_vehiculo" id="selectVehiculo" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:bg-slate-100 disabled:cursor-not-allowed">
                     <option value="">Seleccione un cliente primero</option>
                 </select>
                 @error('id_vehiculo') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
@@ -35,7 +35,7 @@
 
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-2">Fecha <span class="text-red-500">*</span></label>
-                <input type="date" name="fecha" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" value="{{ old('fecha', date('Y-m-d')) }}" required>
+                <input type="date" name="fecha" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" value="{{ old('fecha', date('Y-m-d')) }}" required>
                 @error('fecha') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
         </div>
@@ -82,7 +82,7 @@
                     </tbody>
                 </table>
             </div>
-            <button type="button" id="addItem" class="mt-3 text-sm text-orange-600 font-semibold hover:text-orange-700">+ Agregar producto</button>
+            <button type="button" id="addItem" class="mt-3 text-sm text-blue-600 font-semibold hover:text-blue-700">+ Agregar producto</button>
             @error('items') <p class="text-red-500 text-xs mt-2">{{ $message }}</p> @enderror
         </div>
 
@@ -97,15 +97,15 @@
                     <span class="text-slate-700 font-medium">Impuesto (19%):</span>
                     <span class="font-semibold">$<span id="totalImpuesto">0.00</span></span>
                 </div>
-                <div class="flex justify-between py-3 bg-orange-50 px-4 rounded-lg">
+                <div class="flex justify-between py-3 bg-blue-50 px-4 rounded-lg">
                     <span class="text-slate-800 font-bold text-lg">Total:</span>
-                    <span class="font-bold text-lg text-orange-600">$<span id="totalFinal">0.00</span></span>
+                    <span class="font-bold text-lg text-blue-600">$<span id="totalFinal">0.00</span></span>
                 </div>
             </div>
         </div>
 
         <div class="flex gap-3 pt-4">
-            <button type="submit" class="bg-orange-500 text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">Registrar Venta</button>
+            <button type="submit" class="bg-blue-500 text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-blue-600 transition-colors">Registrar Venta</button>
             <a href="{{ route('admin.ventas.index') }}" class="bg-slate-200 text-slate-700 text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-slate-300 transition-colors">Cancelar</a>
         </div>
     </form>

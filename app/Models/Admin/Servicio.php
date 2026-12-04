@@ -16,11 +16,13 @@ class Servicio extends Model
         'nombre',
         'descripcion',
         'precio_base',
+        'duracion_estimada',
         'activo',
     ];
 
     protected $casts = [
         'precio_base' => 'decimal:2',
+        'duracion_estimada' => 'decimal:2',
         'activo'      => 'boolean',
     ];
 

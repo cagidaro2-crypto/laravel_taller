@@ -24,9 +24,9 @@
 
 @if(!$sinDatos)
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl border border-orange-200 p-6">
-            <p class="text-sm text-orange-700 mb-1">Total de Productos Consumidos</p>
-            <p class="text-3xl font-bold text-orange-900">{{ $consumo->count() }}</p>
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl border border-blue-200 p-6">
+            <p class="text-sm text-blue-700 mb-1">Total de Productos Consumidos</p>
+            <p class="text-3xl font-bold text-blue-900">{{ $consumo->count() }}</p>
         </div>
         <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl border border-blue-200 p-6">
             <p class="text-sm text-blue-700 mb-1">Inversión Total en Materiales</p>
@@ -58,7 +58,7 @@
                 <tfoot class="bg-slate-100 border-t-2 border-slate-300">
                     <tr>
                         <td colspan="3" class="px-6 py-4 text-right font-semibold text-slate-800">TOTAL INVERTIDO:</td>
-                        <td class="px-6 py-4 text-right font-bold text-orange-600 text-lg">${{ number_format($consumo->sum('total_subtotal'), 2) }}</td>
+                        <td class="px-6 py-4 text-right font-bold text-blue-600 text-lg">${{ number_format($consumo->sum('total_subtotal'), 2) }}</td>
                     </tr>
                 </tfoot>
             </table>

@@ -109,7 +109,7 @@
                                         <td class="px-4 py-3 font-semibold text-slate-900">#{{ $orden->id_orden }}</td>
                                         <td class="px-4 py-3 text-slate-600">{{ $orden->fecha_ingreso->format('d/m/Y H:i') }}</td>
                                         <td class="px-4 py-3">
-                                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
                                                 {{ $orden->estado?->nombre ?? 'Pendiente' }}
                                             </span>
                                         </td>

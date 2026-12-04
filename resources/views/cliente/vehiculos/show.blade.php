@@ -10,7 +10,7 @@
             <p class="text-slate-600">{{ $vehiculo->marca }} {{ $vehiculo->modelo }}</p>
         </div>
         <div class="flex gap-2">
-            <a href="{{ route('cliente.vehiculos.edit', $vehiculo) }}" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 font-semibold">Editar</a>
+            <a href="{{ route('cliente.vehiculos.edit', $vehiculo) }}" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 font-semibold">Editar</a>
             <a href="{{ route('cliente.vehiculos.index') }}" class="bg-slate-500 text-white px-4 py-2 rounded-lg hover:bg-slate-600">Volver</a>
         </div>
     </div>
@@ -52,7 +52,7 @@
                 <div class="col-span-2">
                     <p class="text-slate-600 text-sm">Estado</p>
                     <p class="font-semibold">
-                        <span class="px-3 py-1 rounded-full text-xs bg-orange-100 text-orange-800">
+                        <span class="px-3 py-1 rounded-full text-xs bg-blue-100 text-blue-800">
                             {{ $vehiculo->estado->nombre ?? 'Activo' }}
                         </span>
                     </p>
@@ -71,7 +71,7 @@
             @else
                 <div class="grid grid-cols-1 gap-3 mb-4">
                     @foreach($vehiculo->fotos as $foto)
-                        <div class="relative group overflow-hidden rounded-lg border-2 border-slate-200 hover:border-orange-400 transition cursor-pointer" onclick="abrirFoto('{{ asset('storage/' . $foto->ruta_foto) }}')">
+                        <div class="relative group overflow-hidden rounded-lg border-2 border-slate-200 hover:border-blue-400 transition cursor-pointer" onclick="abrirFoto('{{ asset('storage/' . $foto->ruta_foto) }}')">
                             <img src="{{ asset('storage/' . $foto->ruta_foto) }}" alt="Foto" class="w-full h-32 object-cover group-hover:scale-105 transition">
                             <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition flex items-center justify-center">
                                 <span class="text-white text-sm font-semibold opacity-0 group-hover:opacity-100 transition">Ver</span>
@@ -89,13 +89,13 @@
                         type="file" 
                         name="foto"
                         accept="image/*"
-                        class="w-full text-sm text-slate-600 file:mr-2 file:py-2 file:px-4 file:rounded file:bg-orange-500 file:text-white file:font-semibold hover:file:bg-orange-600"
+                        class="w-full text-sm text-slate-600 file:mr-2 file:py-2 file:px-4 file:rounded file:bg-blue-500 file:text-white file:font-semibold hover:file:bg-blue-600"
                     >
                     @error('foto')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
-                <button type="submit" class="w-full mt-2 bg-orange-500 text-white py-2 rounded-lg hover:bg-orange-600 font-semibold">
+                <button type="submit" class="w-full mt-2 bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 font-semibold">
                     Subir
                 </button>
             </form>
@@ -146,7 +146,7 @@
                                 <td class="px-4 py-3 font-semibold text-slate-900">#{{ $orden->id_orden }}</td>
                                 <td class="px-4 py-3 text-slate-600">{{ $orden->fecha_ingreso->format('d/m/Y') }}</td>
                                 <td class="px-4 py-3">
-                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
                                         {{ $orden->estado->nombre ?? 'Pendiente' }}
                                     </span>
                                 </td>

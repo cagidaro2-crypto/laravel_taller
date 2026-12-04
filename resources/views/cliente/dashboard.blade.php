@@ -10,7 +10,7 @@
     <div class="dashboard-welcome relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-900/40 p-6 sm:p-8 text-white shadow-xl shadow-slate-950/20">
         <!-- Luces ambientales de fondo -->
         <div class="absolute -right-12 -top-12 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-orange-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-2">
@@ -19,7 +19,7 @@
                     El cuidado de tu vehículo
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    ¡Hola de nuevo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-orange-300">{{ auth()->user()->nombre }}</span>!
+                    ¡Hola de nuevo, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-blue-300">{{ auth()->user()->nombre }}</span>!
                 </h1>
                 <p class="text-slate-300 text-sm max-w-xl leading-relaxed">
                     Sigue en tiempo real la reparación, pintura y cotizaciones de tus vehículos con total trazabilidad y descarga tus comprobantes en un clic.
@@ -29,7 +29,7 @@
             <!-- Acciones rápidas en el banner -->
             <div class="flex flex-wrap items-center gap-3">
                 <a href="{{ route('cliente.citas.create') }}" 
-                   class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-2xl shadow-lg shadow-orange-500/25 transition-all hover:scale-105 active:scale-95">
+                   class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-teal-500 hover:from-blue-600 hover:to-teal-600 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-2xl shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/></svg>
                     <span>Agendar Cita</span>
                 </a>
@@ -66,15 +66,15 @@
 
         <!-- 2. Citas Activas -->
         <a href="{{ route('cliente.citas.index') }}" 
-           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-amber-300 hover:shadow-xl hover:shadow-amber-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
+           class="group bg-white rounded-3xl p-6 shadow-sm border border-slate-100 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-500/5 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-amber-600 transition-colors">Citas de Taller</span>
-                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-teal-600 transition-colors">Citas de Taller</span>
+                <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 group-hover:bg-teal-500 group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 </div>
             </div>
             <div class="mt-4">
-                <p class="text-3xl font-black text-slate-900 group-hover:text-amber-600 transition-colors">{{ $misCitas }}</p>
+                <p class="text-3xl font-black text-slate-900 group-hover:text-teal-600 transition-colors">{{ $misCitas }}</p>
                 <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
                     <span>Agendadas y activas</span> →
                 </p>
@@ -94,7 +94,7 @@
                 <div class="flex items-baseline gap-2">
                     <p class="text-3xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors">{{ $cotizacionesPendientes }}</p>
                     @if($cotizacionesPendientes > 0)
-                        <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800 animate-pulse">Requiere acción</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-100 text-teal-800 animate-pulse">Requiere acción</span>
                     @endif
                 </div>
                 <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
@@ -161,7 +161,7 @@
                     @foreach($ultimosVehiculos as $veh)
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-indigo-300 transition-all group">
                         <div class="flex items-center justify-between mb-2">
-                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-mono text-xs font-black tracking-wider border border-amber-300/80">
+                            <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 font-mono text-xs font-black tracking-wider border border-teal-300/80">
                                 {{ $veh->placa }}
                             </span>
                             <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">

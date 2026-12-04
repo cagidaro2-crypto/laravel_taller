@@ -5,7 +5,7 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8 flex items-center gap-4">
-        <a href="{{ route('cliente.citas.index') }}" class="text-orange-500 hover:text-orange-600 font-semibold flex items-center gap-2">
+        <a href="{{ route('cliente.citas.index') }}" class="text-blue-500 hover:text-blue-600 font-semibold flex items-center gap-2">
             <i class="bi bi-arrow-left"></i>
             Volver
         </a>
@@ -23,7 +23,7 @@
                         {{ $cita->estado === 'Completado' ? 'bg-green-100 text-green-700' : 
                            ($cita->estado === 'Cancelado' ? 'bg-red-100 text-red-700' : 
                            ($cita->estado === 'En Progreso' ? 'bg-blue-100 text-blue-700' : 
-                            'bg-orange-100 text-orange-700')) }}">
+                            'bg-blue-100 text-blue-700')) }}">
                         {{ $cita->estado }}
                     </span>
                 </div>
@@ -59,7 +59,7 @@
                 <div class="bg-white rounded-xl shadow p-8">
                     <h3 class="text-xl font-bold text-slate-900 mb-4">Técnico Asignado</h3>
                     <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-2xl font-bold">
                             {{ substr($cita->usuario->nombre, 0, 1) }}
                         </div>
                         <div>
@@ -109,7 +109,7 @@
                         <p class="text-slate-900 font-semibold">{{ $cita->vehiculo->color }}</p>
                     </div>
 
-                    <a href="{{ route('cliente.vehiculos.show', $cita->vehiculo) }}" class="block text-center mt-4 text-orange-500 hover:text-orange-600 font-semibold transition text-sm">
+                    <a href="{{ route('cliente.vehiculos.show', $cita->vehiculo) }}" class="block text-center mt-4 text-blue-500 hover:text-blue-600 font-semibold transition text-sm">
                         Ver Historial del Vehículo →
                     </a>
                 </div>

@@ -1,0 +1,115 @@
+SEGUNDA REVISIÓN DEL PROYECTO — 4 de diciembre de 2026
+
+Resultado de la investigación
+La primera ejecución de 14 pruebas adicionales reprodujo 13 fallos.
+Se amplió la cobertura de escenarios que no verificaba la revisión anterior.
+No se ejecutaron migraciones ni se modificaron registros reales en esta revisión:
+las escrituras de las pruebas usan SQLite en memoria y almacenamiento simulado.
+
+Correcciones adicionales
+
+Permisos de técnicos
+- Subir fotografías a un vehículo no comprobaba que el técnico tuviera una
+  orden asignada a ese vehículo. Ahora se rechaza antes de guardar archivos.
+- Actualizar el estado desde la ficha del vehículo tampoco verificaba asignación.
+- Generar una factura desde una orden permitía actuar sobre órdenes ajenas.
+- La creación directa de facturas permitía eludir la asignación de la orden.
+- El selector de órdenes para facturar ahora muestra las asignadas al técnico.
+- La generación por orden del técnico usa bloqueo, vuelve a comprobar permisos
+  y factura existente dentro de la transacción y evita numeración con count()+1.
+
+Cotizaciones y facturación
+- Los totales de cotizaciones se tomaban del navegador y podían no coincidir
+  con las cantidades y precios. Ahora se calculan en el servidor, incluido el IVA.
+- Faltaban validaciones de los renglones: identificadores, cantidades, precios,
+  productos repetidos y límite de importe. Los errores se rechazan antes de escribir.
+- Era posible asociar una cotización a un vehículo de otro cliente.
+- Las cotizaciones que vencen hoy se consideraban expiradas desde medianoche.
+  Ahora siguen vigentes durante la fecha de vencimiento, incluida la vista del cliente.
+- Una factura directa ligada a una orden podía recibir un subtotal diferente al
+  real. Ahora toma los renglones de la orden y calcula su IVA y total.
+
+Órdenes y estados
+- El estado Terminado usado por los catálogos no coincidía con Finalizado,
+  utilizado en varias comprobaciones. Se admite la denominación histórica
+  y la instalada por el sistema.
+- Órdenes terminadas o canceladas bloqueaban nuevas órdenes para el vehículo.
+  La comprobación de orden activa se realiza con bloqueo sobre el vehículo.
+- Se podía asignar una orden a un cliente o a un técnico inactivo. Ahora se
+  exige un técnico/empleado activo, tanto al crear como al reasignar.
+- La edición de fecha de salida comparaba con un campo de entrada que el
+  formulario no envía. Ahora compara con la fecha de ingreso guardada.
+- El cambio de estado de vehículos reconoce los estados del catálogo instalado
+  y comprueba las órdenes del técnico que realiza la operación.
+
+Citas y validación
+- La hora solo tenía required: aceptaba texto sin formato y horas pasadas del día.
+  Se valida formato HH:mm y una fecha/hora futura, y se almacena HH:mm:ss.
+- La comprobación de disponibilidad utiliza la misma representación de hora.
+  Se aceptan HH:mm y HH:mm:ss por compatibilidad con las peticiones existentes;
+  los horarios se normalizan a minutos antes de comprobar disponibilidad.
+- El alta de cliente desde administración devolvía un error SQL al repetir cédula;
+  ahora devuelve una validación y no crea una cuenta incompleta.
+- Una contraseña enviada como lista podía provocar un error de servidor en login;
+  ahora se exige texto antes de comprobarla.
+
+Productos y conservación de datos
+- La edición de producto no validaba código repetido, proveedor, precio de compra
+  y stock mínimo. Se añadieron las validaciones correspondientes.
+- Cambiar el stock mínimo del producto no actualizaba su registro de inventario.
+- Eliminar un producto usado solo como material o con movimientos de auditoría
+  podía fallar después de borrar su inventario. Ahora se desactiva, conservando
+  inventario, consumos y auditoría.
+- Eliminar una cuenta de cliente podía borrar sus vehículos y órdenes en cascada.
+  Se impide eliminar cuentas con esos registros y operaciones asociadas.
+- Se impide eliminar la propia cuenta o quitar acceso al último administrador activo.
+
+Instalación y reportes
+- Cuatro cargadores de catálogos (seeders) apuntaban a modelos inexistentes:
+  roles, estados de orden, estados de vehículo y categorías. Se corrigieron imports.
+- Los reportes de productividad no contaban las órdenes con estado Terminado.
+- La exportación CSV no validaba tipo de reporte ni rango de fechas.
+- Las consultas de productividad y consumo comparan días completos, incluido
+  el último día del período si el motor almacena una hora junto a la fecha.
+- El reporte de consumo omitía materiales registrados por el técnico. Ahora
+  agrega productos de la orden y consumos de materiales, tanto en pantalla
+  como en CSV, agrupados por producto. Conserva el criterio de período por
+  fecha de ingreso de la orden que utilizaba el reporte existente.
+
+Pruebas y evidencia
+- Resultado final: 55 pruebas y 551 aserciones aprobadas; 24 pruebas nuevas
+  respecto de las 31 existentes. Duración informada por PHPUnit: 17.944 segundos.
+- Casos adicionales: tests/Feature/AdditionalBusinessAuditTest.php.
+- Resultado inicial: storage/logs/additional-audit-before.txt.
+- Resultado de la suite completa: storage/logs/additional-suite-final.txt.
+- Formato de los archivos PHP revisados con Laravel Pint.
+- git diff --check sin errores de formato.
+
+Alcance
+Se comprobó la lógica mediante pruebas automatizadas y revisión de código.
+No se hicieron pruebas de carga con peticiones simultáneas sobre MySQL,
+ni pruebas de envío real por SMTP ni de un servidor remoto. Esta revisión
+no permite asegurar la ausencia absoluta de errores.
+
+Validaciones solicitadas posteriormente
+- Teléfonos del registro, usuarios y proveedores: opcionales cuando ya lo eran;
+  si se completan, admiten de 7 a 20 dígitos, sin letras, espacios ni símbolos.
+  Se conservan los ceros iniciales. El indicativo debe escribirse sin signo +.
+- Nombres de personas en registro y administración: letras Unicode, espacios,
+  tildes, guiones y apóstrofes. No se permiten números. La creación de un
+  administrador por consola utiliza la misma regla.
+- Los nombres comerciales, modelos, placas, direcciones y códigos conservan
+  letras y números porque forman parte válida de esos datos.
+- Los formularios tienen restricciones HTML y filtrado de escritura/pegado;
+  las mismas restricciones se verifican en el servidor sin depender de JavaScript.
+- Las órdenes nuevas exigen fecha de ingreso desde hoy, según la zona horaria
+  del proyecto. El calendario deshabilita fechas pasadas y el servidor rechaza
+  peticiones alteradas. Las órdenes históricas se conservan y siguen editables.
+- Resultado: 65 pruebas y 624 aserciones aprobadas; compilación de producción
+  correcta. Once comprobaciones de navegador aprobadas sin errores JavaScript.
+- Evidencia: storage/logs/field-validation-tests.txt,
+  storage/logs/field-validation-build.txt y
+  storage/app/testing/field-validation-browser.json.
+
+Revisión posterior de consistencia: docs/REVISION_CONSISTENCIA_2026-12-04.txt.
+La suite actual quedó en 80 pruebas y 700 aserciones aprobadas.

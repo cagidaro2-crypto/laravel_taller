@@ -1,4 +1,4 @@
-@extends(request()->boolean('modal') ? 'layouts.modal' : 'layouts.cliente')
+@extends('layouts.cliente')
 
 @section('title', 'Editar vehículo')
 
@@ -43,7 +43,7 @@
                         name="placa"
                         value="{{ old('placa', $vehiculo->placa) }}"
                         placeholder="ABC-123"
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none @error('placa') border-red-500 @enderror"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none @error('placa') border-red-500 @enderror"
                     >
                     @error('placa')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -58,7 +58,7 @@
                         name="marca" data-catalog="vehicle-brand" required
                         value="{{ old('marca', $vehiculo->marca) }}"
                         placeholder="Toyota, Ford, Chevrolet..."
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none @error('marca') border-red-500 @enderror"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none @error('marca') border-red-500 @enderror"
                     >
                     @error('marca')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -73,7 +73,7 @@
                         name="modelo" data-catalog="vehicle-model" required
                         value="{{ old('modelo', $vehiculo->modelo) }}"
                         placeholder="Corolla, Focus, Spark..."
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none @error('modelo') border-red-500 @enderror"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none @error('modelo') border-red-500 @enderror"
                     >
                     @error('modelo')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -90,7 +90,7 @@
                         placeholder="2023"
                         min="1900"
                         max="{{ date('Y') + 1 }}"
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none @error('anio') border-red-500 @enderror"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none @error('anio') border-red-500 @enderror"
                     >
                     @error('anio')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -105,7 +105,7 @@
                         name="color"
                         value="{{ old('color', $vehiculo->color) }}"
                         placeholder="Rojo, Negro, Blanco..."
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none"
                     >
                 </div>
 
@@ -114,7 +114,7 @@
                     <label class="block text-sm font-semibold text-slate-900 mb-2">Tipo</label>
                     <select 
                         name="tipo"
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none"
                     >
                         <option value="">Selecciona un tipo</option>
                         <option value="Sedán" {{ old('tipo', $vehiculo->tipo) === 'Sedán' ? 'selected' : '' }}>Sedán</option>
@@ -133,7 +133,7 @@
                         name="vin"
                         value="{{ old('vin', $vehiculo->vin) }}"
                         placeholder="Opcional"
-                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none"
+                        class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none"
                     >
                 </div>
             </div>
@@ -177,7 +177,7 @@
                                     type="file" 
                                     name="foto"
                                     accept="image/*"
-                                    class="w-full text-sm text-slate-600 file:mr-2 file:py-2 file:px-4 file:rounded file:bg-orange-500 file:text-white file:font-semibold hover:file:bg-orange-600"
+                                    class="w-full text-sm text-slate-600 file:mr-2 file:py-2 file:px-4 file:rounded file:bg-blue-500 file:text-white file:font-semibold hover:file:bg-blue-600"
                                 >
                                 @error('foto')
                                     <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -190,11 +190,11 @@
                                     type="text"
                                     name="descripcion"
                                     placeholder="Ej: Frente del vehículo, Lateral derecho..."
-                                    class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-400 focus:border-orange-400 outline-none"
+                                    class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none"
                                 >
                             </div>
 
-                            <button type="submit" class="w-full bg-orange-500 text-white py-2.5 rounded-lg hover:bg-orange-600 font-semibold transition">
+                            <button type="submit" class="w-full bg-blue-500 text-white py-2.5 rounded-lg hover:bg-blue-600 font-semibold transition">
                                 Subir Foto
                             </button>
                         </div>
@@ -205,7 +205,7 @@
             <div class="flex gap-4 mt-8">
                 <button 
                     type="submit"
-                    class="bg-orange-500 text-white px-8 py-2.5 rounded-lg hover:bg-orange-600 font-semibold transition"
+                    class="bg-blue-500 text-white px-8 py-2.5 rounded-lg hover:bg-blue-600 font-semibold transition"
                 >
                     Guardar Cambios
                 </button>

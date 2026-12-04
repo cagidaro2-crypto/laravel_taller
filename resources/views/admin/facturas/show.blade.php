@@ -6,7 +6,7 @@
     <h2 class="text-xl font-bold text-slate-800">Factura {{ $factura->numero_factura }}</h2>
     <div class="flex gap-2">
         <a href="{{ route('admin.facturas.pdf', $factura) }}" target="_blank"
-           class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
+           class="inline-flex items-center gap-2 bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-blue-600 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Descargar PDF
         </a>
@@ -26,7 +26,7 @@
             <div><dt class="text-slate-400 text-xs">Cliente</dt><dd class="font-medium">{{ $factura->cliente->usuario->nombre }}</dd></div>
             <div><dt class="text-slate-400 text-xs">Estado</dt>
                 <dd>
-                    @php $badge = match($factura->estado){ 'Pagada'=>'bg-green-100 text-green-700','Anulada'=>'bg-red-100 text-red-700',default=>'bg-amber-100 text-amber-700' }; @endphp
+                    @php $badge = match($factura->estado){ 'Pagada'=>'bg-green-100 text-green-700','Anulada'=>'bg-red-100 text-red-700',default=>'bg-teal-100 text-teal-700' }; @endphp
                     <span class="text-xs font-medium px-2.5 py-1 rounded-full {{ $badge }}">{{ $factura->estado }}</span>
                 </dd>
             </div>
@@ -57,17 +57,17 @@
         <form method="POST" action="{{ route('admin.facturas.pago', $factura) }}" class="mt-4 space-y-2">
             @csrf
             <input type="number" name="monto" step="0.01" placeholder="Monto" required
-                   class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-            <select name="metodo_pago" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+                   class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <select name="metodo_pago" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
                 <option value="Efectivo">Efectivo</option>
                 <option value="Transferencia">Transferencia</option>
                 <option value="Tarjeta">Tarjeta</option>
             </select>
             <input type="date" name="fecha_pago" value="{{ date('Y-m-d') }}" required
-                   class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+                   class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
             <input type="text" name="referencia" placeholder="Referencia (opcional)"
-                   class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
-            <button type="submit" class="w-full bg-orange-500 text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-orange-600 transition-colors">
+                   class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <button type="submit" class="w-full bg-blue-500 text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-blue-600 transition-colors">
                 Registrar pago
             </button>
         </form>
@@ -99,7 +99,7 @@
                 @foreach($factura->orden->productos as $p)
                 <tr class="hover:bg-slate-50">
                     <td class="px-5 py-3 font-medium">{{ $p->producto->nombre }}</td>
-                    <td class="px-5 py-3"><span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">Producto</span></td>
+                    <td class="px-5 py-3"><span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Producto</span></td>
                     <td class="px-5 py-3">{{ $p->cantidad }}</td>
                     <td class="px-5 py-3">${{ number_format($p->precio_unitario, 2) }}</td>
                     <td class="px-5 py-3 font-semibold">${{ number_format($p->subtotal, 2) }}</td>

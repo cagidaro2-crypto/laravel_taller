@@ -12,7 +12,7 @@
 
 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 max-w-lg">
     <div class="flex items-center gap-4 mb-6 pb-6 border-b border-slate-100">
-        <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 text-xl font-bold flex items-center justify-center">
+        <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 text-xl font-bold flex items-center justify-center">
             {{ strtoupper(substr($usuario->nombre,0,1)) }}
         </div>
         <div>
@@ -34,7 +34,7 @@
         </div>
     </dl>
     <div class="mt-6">
-        <a href="{{ route('admin.usuarios.edit',$usuario) }}" class="inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-orange-600 transition-colors">Editar</a>
+        <a href="{{ route('admin.usuarios.edit',$usuario) }}" class="inline-flex items-center gap-2 bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-blue-600 transition-colors">Editar</a>
     </div>
 </div>
 @endsection

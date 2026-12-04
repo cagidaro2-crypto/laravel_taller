@@ -10,7 +10,7 @@
             <h1 class="text-3xl font-bold text-slate-900">Mis Vehículos</h1>
             <p class="text-slate-600 mt-2">Gestiona tus vehículos registrados</p>
         </div>
-        <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration" class="bg-orange-500 text-white px-6 py-2.5 rounded-xl hover:bg-orange-600 font-semibold transition">
+        <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration" class="bg-blue-500 text-white px-6 py-2.5 rounded-xl hover:bg-blue-600 font-semibold transition">
             + Nuevo Vehículo
         </a>
     </div>
@@ -27,7 +27,7 @@
     @if($vehiculos->isEmpty())
         <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-12 text-center">
             <p class="text-slate-600 mb-4">No tienes vehículos registrados</p>
-            <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration" class="text-orange-600 hover:text-orange-700 font-semibold">Registra tu primer vehículo</a>
+            <a href="{{ route('cliente.vehiculos.create') }}" data-open-vehicle aria-haspopup="dialog" aria-controls="vehicle-registration" class="text-blue-600 hover:text-blue-700 font-semibold">Registra tu primer vehículo</a>
         </div>
     @else
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -57,7 +57,7 @@
 
                     <!-- Badge de estado -->
                     <div class="mb-4 flex justify-end">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
                             {{ $vehiculo->estado->nombre ?? 'Activo' }}
                         </span>
                     </div>
@@ -71,7 +71,7 @@
 
                     <!-- Botón Ver Detalles -->
                     <div class="flex gap-2">
-                        <a href="{{ route('cliente.vehiculos.show', $vehiculo) }}" class="flex-1 bg-orange-500 text-white text-center py-3 rounded-lg hover:bg-orange-600 font-semibold transition">
+                        <a href="{{ route('cliente.vehiculos.show', $vehiculo) }}" class="flex-1 bg-blue-500 text-white text-center py-3 rounded-lg hover:bg-blue-600 font-semibold transition">
                             Ver Detalles
                         </a>
                         <a href="{{ route('cliente.vehiculos.edit', $vehiculo) }}" class="flex-1 bg-slate-200 text-slate-900 text-center py-3 rounded-lg hover:bg-slate-300 font-semibold transition">

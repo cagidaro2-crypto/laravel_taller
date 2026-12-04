@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cambiar Contraseña — Taller Latonería</title>
-    @fonts
     @vite(['resources/css/app.css'])
 </head>
 <body class="public-site h-full font-sans antialiased bg-slate-50">
@@ -43,7 +42,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Contraseña actual</label>
                     <input type="password" name="password_actual" required
-                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 @error('password_actual') border-red-400 @enderror"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 @error('password_actual') border-red-400 @enderror"
                            placeholder="Ingrese su contraseña actual">
                     @error('password_actual')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
@@ -51,7 +50,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Nueva contraseña</label>
                     <input type="password" name="password_nueva" required
-                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 @error('password_nueva') border-red-400 @enderror"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 @error('password_nueva') border-red-400 @enderror"
                            placeholder="Mín 8 caracteres, mayúscula, número y símbolo">
                     <p class="text-xs text-slate-400 mt-1">Debe tener: mayúscula, número, símbolo (@$!%*?&#)</p>
                     @error('password_nueva')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
@@ -60,11 +59,11 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">Confirmar nueva contraseña</label>
                     <input type="password" name="password_nueva_confirmation" required
-                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
                            placeholder="Repita la nueva contraseña">
                 </div>
 
-                <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2.5 rounded-xl transition-colors mt-6">
+                <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2.5 rounded-xl transition-colors mt-6">
                     Cambiar contraseña
                 </button>
             </form>

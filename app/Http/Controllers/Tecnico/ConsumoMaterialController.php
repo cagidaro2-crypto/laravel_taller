@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Tecnico;
 
 use App\Http\Controllers\Controller;
-use App\Models\Tecnico\OrdenTrabajo;
-use App\Models\Tecnico\ConsumoMaterial;
-use App\Models\Admin\Producto;
 use App\Models\Admin\Inventario;
+use App\Models\Admin\Producto;
+use App\Models\Tecnico\ConsumoMaterial;
+use App\Models\Tecnico\OrdenTrabajo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class ConsumoMaterialController extends Controller
 {
@@ -24,7 +25,7 @@ class ConsumoMaterialController extends Controller
             'estado',
             'servicios.servicio',
             'productos.producto',
-            'consumoMateriales.producto.inventario'
+            'consumoMateriales.producto.inventario',
         ]);
 
         $productos = Producto::where('activo', true)
@@ -41,42 +42,47 @@ class ConsumoMaterialController extends Controller
         abort_if($ordene->id_usuario !== Auth::id(), 403);
 
         $request->validate([
-            'id_producto'    => 'required|exists:productos,id_producto',
+            'id_producto' => 'required|integer|exists:productos,id_producto',
             'cantidad_usada' => 'required|integer|min:1|max:10000',
-            'observaciones'  => 'nullable|string|max:500',
+            'observaciones' => 'nullable|string|max:500',
         ]);
 
         // Obtener producto
         $producto = Producto::findOrFail($request->id_producto);
 
         // BUG #5: Validar que producto esté activo
-        if (!$producto->activo) {
-            return back()->withInput()->with('error', 
+        if (! $producto->activo) {
+            return back()->withInput()->with('error',
                 "El producto '{$producto->nombre}' no está activo y no puede ser consumido.");
         }
 
         // Verificar stock disponible
         $inventario = Inventario::where('id_producto', $request->id_producto)->first();
 
-        if (!$inventario || $inventario->cantidad < $request->cantidad_usada) {
-            return back()->with('error', 
-                "Stock insuficiente para '{$producto->nombre}'. Disponible: " . ($inventario->cantidad ?? 0)
+        if (! $inventario || $inventario->cantidad < $request->cantidad_usada) {
+            return back()->with('error',
+                "Stock insuficiente para '{$producto->nombre}'. Disponible: ".($inventario->cantidad ?? 0)
             );
         }
 
         // Usar transacción para consistencia
         DB::transaction(function () use ($request, $producto, $inventario, $ordene) {
+            OrdenTrabajo::whereKey($ordene->getKey())->lockForUpdate()->firstOrFail();
+            $inventario = Inventario::whereKey($inventario->getKey())->lockForUpdate()->firstOrFail();
+            if ($inventario->cantidad < $request->cantidad_usada) {
+                throw ValidationException::withMessages(['cantidad_usada' => 'Stock insuficiente.']);
+            }
             $subtotal = $producto->precio_venta * $request->cantidad_usada;
 
             // Registrar consumo
             ConsumoMaterial::create([
-                'id_orden'          => $ordene->id_orden,
-                'id_producto'       => $request->id_producto,
-                'cantidad_usada'    => $request->cantidad_usada,
-                'precio_unitario'   => $producto->precio_venta,
-                'subtotal'          => $subtotal,
-                'observaciones'     => $request->observaciones,
-                'fecha_consumo'     => now(),
+                'id_orden' => $ordene->id_orden,
+                'id_producto' => $request->id_producto,
+                'cantidad_usada' => $request->cantidad_usada,
+                'precio_unitario' => $producto->precio_venta,
+                'subtotal' => $subtotal,
+                'observaciones' => $request->observaciones,
+                'fecha_consumo' => now(),
             ]);
 
             // Restar del inventario
@@ -99,7 +105,13 @@ class ConsumoMaterialController extends Controller
         abort_if($ordene->id_usuario !== Auth::id(), 403);
 
         DB::transaction(function () use ($consumo, $ordene) {
-            $inventario = Inventario::where('id_producto', $consumo->id_producto)->first();
+            $ordene = OrdenTrabajo::whereKey($ordene->getKey())->lockForUpdate()->firstOrFail();
+            abort_if($ordene->id_usuario !== Auth::id(), 403);
+            $consumo = ConsumoMaterial::whereKey($consumo->getKey())->lockForUpdate()->first();
+            if (! $consumo) {
+                return;
+            }
+            $inventario = Inventario::where('id_producto', $consumo->id_producto)->lockForUpdate()->first();
 
             // Devolver al inventario
             if ($inventario) {
@@ -122,7 +134,7 @@ class ConsumoMaterialController extends Controller
     {
         $ordene->load('consumoMateriales', 'servicios', 'productos');
 
-        $totalServicios = $ordene->servicios->sum('valor_unitario') ?? 0;
+        $totalServicios = $ordene->servicios->sum('subtotal') ?? 0;
         $totalProductos = ($ordene->productos->sum('subtotal') ?? 0);
         $totalMateriales = $ordene->consumoMateriales->sum('subtotal') ?? 0;
 
@@ -133,7 +145,7 @@ class ConsumoMaterialController extends Controller
         $ordene->update([
             'subtotal' => $subtotal,
             'impuesto' => $impuesto,
-            'total'    => $total,
+            'total' => $total,
         ]);
     }
 }

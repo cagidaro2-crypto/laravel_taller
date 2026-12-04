@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Tecnico\EstadoVehiculo;
 use Illuminate\Database\Seeder;
-use App\Models\EstadoVehiculo;
 
 class EstadoVehiculoSeeder extends Seeder
 {

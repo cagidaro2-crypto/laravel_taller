@@ -1,0 +1,85 @@
+REVISIÓN Y CORRECCIONES — Taller Laravel — 4 de diciembre de 2026
+
+Interfaz
+- Tailwind 4 compilado mediante Vite, sin CDN ni descarga de fuentes al compilar.
+- Paleta azul y turquesa en acceso, registro, portada y los tres paneles.
+- Sustitución de acentos naranjas en clases, estilos y documentos PDF.
+- Tipografía de sistema, jerarquía de títulos, tarjetas, formularios y tablas.
+- Integración de los estilos compartidos y de los diálogos de vehículos y catálogos.
+- Reconstrucción de los estilos faltantes de la portada: contraste, espaciado,
+  fondo, botones y estadísticas, con adaptación a pantallas pequeñas.
+- Acceso, registro y portada revisados en Chrome a 390 px y 1440 px.
+
+Errores funcionales corregidos
+1. Formulario de productos: nombres de campos distintos a los del controlador.
+2. Código de producto omitido: provocaba un error SQL en vez de validación.
+3. Falta de validación del proveedor, precio de compra y stock inicial.
+4. Proveedores: singular automático de ruta incorrecto; fallaban detalle,
+   edición, actualización y eliminación al no vincular el modelo correcto.
+5. Checkbox de usuario activo: al desmarcarlo se volvía a activar la cuenta.
+6. Duración del servicio: no se guardaba y faltaba en las migraciones.
+7. Órdenes de técnicos: un técnico podía ver el detalle de órdenes ajenas.
+8. Consumo de materiales: sumaba una columna de servicios inexistente y
+   reemplazaba el subtotal con un valor inferior al correcto.
+9. Ventas: se podía vincular un vehículo perteneciente a otro cliente.
+10. Ventas de administrador: productos duplicados permitían superar el stock.
+11. Bloqueos de stock fuera de la transacción: no protegían escrituras simultáneas.
+12. Ajustes de inventario: el motivo se pedía, pero no quedaba auditado.
+13. Nuevas instalaciones: el tipo factura_generada no estaba permitido por el esquema.
+14. Conversión repetida de cotización: creaba varias facturas para la misma cotización.
+15. Numeración con count()+1: podía colisionar; se usan identificadores ULID.
+16. Generación desde orden: se verifica nuevamente dentro de una transacción.
+17. Abonos: se valida el saldo dentro de una transacción y se rechazan facturas
+    anuladas, ya pagadas e importes superiores al saldo.
+
+Seguridad
+- Eliminadas las rutas públicas de diagnóstico y el acceso alternativo de prueba.
+- Logout acepta POST con protección CSRF; se eliminó la salida por enlace GET.
+- Recuperación de contraseña: dejó de entregar el enlace privado en pantalla.
+  Envía un correo, guarda un hash del token, caduca en 30 minutos y lo invalida
+  después de usarlo. El token generado es apto para URLs y se limita la frecuencia.
+- Una cuenta desactivada deja de tener acceso a los paneles con su sesión previa.
+- El cliente ya no puede marcar una factura como pagada sin verificación del taller.
+- Se evita mostrar excepciones internas de ventas o registrar toda la petición.
+- Actualizadas dependencias con avisos de seguridad, conservando Laravel 13
+  y las versiones principales compatibles. Consultar resultados en los registros.
+
+Instalación y despliegue
+- Añadido phpunit.xml con conexión SQLite en memoria, correo simulado y sesión
+  de pruebas. Las pruebas de roles ya no dependen de usuarios reales de MySQL.
+- Corregido el nombre Mysql/mysql y permitido normalizar configuraciones existentes.
+- Configurada zona horaria de Bogotá y ejemplo de entorno de producción.
+- Vite usa el cargador nativo: el empaquetador de configuración fallaba al tratar
+  de leer binarios de Tailwind como texto. Se requiere Node 22.12 o superior.
+- Añadido ProductionSeeder repetible, sin cuentas ni claves de ejemplo.
+- Añadido php artisan app:create-admin para crear una cuenta con contraseña privada.
+- Guardado respaldo SQL privado antes de ejecutar la migración nueva en MySQL.
+- Se conservaron los cambios que ya tenía el proyecto al comenzar la revisión.
+
+Verificaciones
+- 31 pruebas automatizadas y 442 aserciones aprobadas, incluyendo navegación
+  por los tres roles, permisos, CRUD, stock, citas, cotizaciones, facturas,
+  descargas PDF, reportes CSV, recuperación y protección de pagos.
+- Compilación de producción, caché de rutas y compilación de vistas comprobadas.
+- Requisitos de Composer y validación de composer.json comprobados.
+- Auditorías finales: Composer sin avisos de seguridad y npm con cero
+  vulnerabilidades reportadas. Laravel 13.45.0 y Vite 8.4.1 instalados.
+- Revisión visual de cinco combinaciones de página/tamaño, sin errores JS ni
+  desbordamiento horizontal en las páginas públicas revisadas.
+- Panel de administrador renderizado y revisado visualmente en escritorio.
+- Los detalles de las pruebas se guardan en storage/logs/test-final.txt y
+  storage/app/testing/system-audit.json; las capturas en storage/app/.
+
+Límites de la comprobación
+No garantiza ausencia absoluta de errores ni sustituye las pruebas en el hosting.
+Las pruebas de negocio usan SQLite; también se comprobó la migración nueva sobre
+MySQL local, pero no se hizo una prueba de carga con usuarios simultáneos.
+No se probó entrega real por SMTP ni un servidor remoto. No hay pasarela bancaria.
+La portada conserva contenido comercial e imágenes externas del proyecto;
+confirmar textos, cifras, datos de contacto y disponibilidad de esas imágenes.
+
+Guía para publicar: docs/DESPLIEGUE_SERVIDOR.txt.
+
+Actualización: se realizó una segunda revisión, detallada en
+docs/REVISION_ADICIONAL_2026-12-04.txt. La suite ampliada quedó en
+55 pruebas y 551 aserciones aprobadas.

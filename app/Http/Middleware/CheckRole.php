@@ -16,6 +16,13 @@ class CheckRole
             return redirect()->route('login');
         }
 
+        if (!$user->activo) {
+            \Illuminate\Support\Facades\Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('login')->withErrors(['correo' => 'Tu cuenta está desactivada.']);
+        }
+
         $userRole = $user->rol?->nombre_rol ?? null;
 
         if (!in_array($userRole, $roles)) {

@@ -4,11 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\EstadoOt;
+use App\Models\Admin\Factura;
+use App\Models\Admin\Notificacion;
 use App\Models\Admin\Usuario;
-use App\Models\Cliente\Cliente;
 use App\Models\Tecnico\OrdenTrabajo;
 use App\Models\Tecnico\Vehiculo;
+use App\Support\ListadoFilters;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class OrdenTrabajoController extends Controller
 {
@@ -16,8 +21,8 @@ class OrdenTrabajoController extends Controller
     {
         $query = OrdenTrabajo::with(['vehiculo.cliente', 'estado', 'usuario']);
 
-        $ordenes  = $query->orderByDesc('fecha_ingreso')->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'admin.ordenes'))->paginate(15)->withQueryString();
-        $estados  = EstadoOt::all();
+        $ordenes = $query->orderByDesc('fecha_ingreso')->tap(fn ($query) => ListadoFilters::apply($query, 'admin.ordenes'))->paginate(15)->withQueryString();
+        $estados = EstadoOt::all();
 
         return view('admin.ordenes.index', compact('ordenes', 'estados'));
     }
@@ -25,8 +30,8 @@ class OrdenTrabajoController extends Controller
     public function create()
     {
         $vehiculos = Vehiculo::with('cliente')->get();
-        $estados   = EstadoOt::all();
-        $tecnicos  = Usuario::whereHas('rol', fn($q) => $q->where('nombre_rol', 'Técnico'))->get();
+        $estados = EstadoOt::all();
+        $tecnicos = Usuario::where('activo', true)->whereHas('rol', fn ($q) => $q->whereIn('nombre_rol', ['Técnico', 'Empleado']))->get();
 
         return view('admin.ordenes.create', compact('vehiculos', 'estados', 'tecnicos'));
     }
@@ -34,48 +39,60 @@ class OrdenTrabajoController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'id_vehiculo'          => 'required|exists:vehiculos,id_vehiculo',
-            'id_estado'            => 'required|exists:estados_ot,id_estado',
-            'id_usuario'           => 'required|exists:usuarios,id_usuario',
-            'fecha_ingreso'        => 'required|date',
+            'id_vehiculo' => 'required|integer|exists:vehiculos,id_vehiculo',
+            'id_estado' => 'required|integer|exists:estados_ot,id_estado',
+            'id_usuario' => 'required|integer|exists:usuarios,id_usuario',
+            'fecha_ingreso' => 'required|date_format:Y-m-d|after_or_equal:today',
+            'fecha_salida' => 'nullable|date|after_or_equal:fecha_ingreso',
             'descripcion_problema' => 'nullable|string',
+            'subtotal' => 'nullable|numeric|min:0|max:9999999999.99',
+            'impuesto' => 'nullable|numeric|min:0|max:9999999999.99',
+            'total' => 'nullable|numeric|min:0|max:9999999999.99',
         ], [
             'id_vehiculo.required' => 'Debe completar todos los campos obligatorios para crear la orden.',
-            'id_estado.required'   => 'Debe completar todos los campos obligatorios para crear la orden.',
+            'id_estado.required' => 'Debe completar todos los campos obligatorios para crear la orden.',
+            'fecha_ingreso.date_format' => 'Ingresa una fecha válida para la orden.',
+            'fecha_ingreso.after_or_equal' => 'No puedes registrar órdenes con una fecha anterior a hoy.',
         ]);
 
-        // TDLP-012 escenario 2: vehículo no registrado ya lo cubre la validación exists
-        // TDLP-012 escenario 4: orden activa existente
-        $ordenActiva = OrdenTrabajo::where('id_vehiculo', $request->id_vehiculo)
-            ->whereHas('estado', fn($q) => $q->whereNotIn('nombre', ['Finalizado', 'Entregado']))
-            ->exists();
+        $this->validarTecnico($request->id_usuario);
 
-        if ($ordenActiva) {
-            return back()->withInput()->with('error', 'Este vehículo ya tiene una orden de servicio activa. Finalícela antes de crear una nueva.');
-        }
+        return DB::transaction(function () use ($request) {
+            Vehiculo::whereKey($request->id_vehiculo)->lockForUpdate()->firstOrFail();
+            // TDLP-012 escenario 2: vehículo no registrado ya lo cubre la validación exists
+            // TDLP-012 escenario 4: orden activa existente
+            $ordenActiva = OrdenTrabajo::where('id_vehiculo', $request->id_vehiculo)
+                ->whereHas('estado', fn ($q) => $q->whereNotIn('nombre', ['Terminado', 'Finalizado', 'Entregado', 'Cancelado']))
+                ->exists();
 
-        OrdenTrabajo::create($request->only([
-            'id_vehiculo', 'id_estado', 'id_usuario',
-            'fecha_ingreso', 'fecha_salida',
-            'descripcion_problema', 'diagnostico', 'observaciones',
-            'subtotal', 'impuesto', 'total',
-        ]));
+            if ($ordenActiva) {
+                return back()->withInput()->with('error', 'Este vehículo ya tiene una orden de servicio activa. Finalícela antes de crear una nueva.');
+            }
 
-        return redirect()->route('admin.ordenes.index')
-            ->with('success', 'Orden de servicio creada exitosamente.');
+            OrdenTrabajo::create($request->only([
+                'id_vehiculo', 'id_estado', 'id_usuario',
+                'fecha_ingreso', 'fecha_salida',
+                'descripcion_problema', 'diagnostico', 'observaciones',
+                'subtotal', 'impuesto', 'total',
+            ]));
+
+            return redirect()->route('admin.ordenes.index')
+                ->with('success', 'Orden de servicio creada exitosamente.');
+        });
     }
 
     public function show(OrdenTrabajo $ordene)
     {
         $ordene->load(['vehiculo.cliente', 'estado', 'usuario', 'servicios.servicio', 'productos.producto', 'factura']);
+
         return view('admin.ordenes.show', compact('ordene'));
     }
 
     public function edit(OrdenTrabajo $ordene)
     {
         $vehiculos = Vehiculo::with('cliente')->get();
-        $estados   = EstadoOt::all();
-        $tecnicos  = Usuario::whereHas('rol', fn($q) => $q->where('nombre_rol', 'Técnico'))->get();
+        $estados = EstadoOt::all();
+        $tecnicos = Usuario::where('activo', true)->whereHas('rol', fn ($q) => $q->whereIn('nombre_rol', ['Técnico', 'Empleado']))->get();
 
         return view('admin.ordenes.edit', compact('ordene', 'vehiculos', 'estados', 'tecnicos'));
     }
@@ -83,9 +100,17 @@ class OrdenTrabajoController extends Controller
     public function update(Request $request, OrdenTrabajo $ordene)
     {
         $request->validate([
-            'id_estado'   => 'required|exists:estados_ot,id_estado',
-            'fecha_salida'=> 'nullable|date|after_or_equal:fecha_ingreso',
+            'id_estado' => 'required|integer|exists:estados_ot,id_estado',
+            'id_usuario' => 'sometimes|required|integer|exists:usuarios,id_usuario',
+            'fecha_salida' => 'nullable|date|after_or_equal:'.$ordene->fecha_ingreso->toDateString(),
+            'subtotal' => 'nullable|numeric|min:0|max:9999999999.99',
+            'impuesto' => 'nullable|numeric|min:0|max:9999999999.99',
+            'total' => 'nullable|numeric|min:0|max:9999999999.99',
         ]);
+
+        if ($request->has('id_usuario')) {
+            $this->validarTecnico($request->id_usuario);
+        }
 
         $ordene->update($request->only([
             'id_estado', 'id_usuario', 'fecha_salida',
@@ -109,7 +134,7 @@ class OrdenTrabajoController extends Controller
         $ordene->load(['vehiculo.cliente.usuario', 'servicios', 'productos', 'consumoMateriales']);
 
         $cliente = $ordene->vehiculo?->cliente;
-        if (!$cliente) {
+        if (! $cliente) {
             return back()->with('error', 'El vehículo de esta orden no tiene un cliente asignado.');
         }
 
@@ -127,37 +152,41 @@ class OrdenTrabajoController extends Controller
         $impuesto = round($subtotal * 0.19, 2);
         $total = $subtotal + $impuesto;
 
-        $factura = \Illuminate\Support\Facades\DB::transaction(function () use ($ordene, $cliente, $subtotal, $impuesto, $total) {
-            $numero = 'F-' . str_pad(\App\Models\Admin\Factura::count() + 1, 6, '0', STR_PAD_LEFT);
+        $factura = DB::transaction(function () use ($ordene, $cliente, $subtotal, $impuesto, $total) {
+            $ordene = OrdenTrabajo::whereKey($ordene->getKey())->lockForUpdate()->firstOrFail();
+            if ($existente = $ordene->factura()->first()) {
+                return $existente;
+            }
+            $numero = 'F-'.Str::ulid();
 
-            $factura = \App\Models\Admin\Factura::create([
-                'id_cliente'     => $cliente->id_cliente,
-                'id_orden'       => $ordene->id_orden,
+            $factura = Factura::create([
+                'id_cliente' => $cliente->id_cliente,
+                'id_orden' => $ordene->id_orden,
                 'numero_factura' => $numero,
-                'fecha'          => now()->toDateString(),
-                'subtotal'       => $subtotal,
-                'impuesto'       => $impuesto,
-                'total'          => $total,
-                'estado'         => 'Pendiente',
+                'fecha' => now()->toDateString(),
+                'subtotal' => $subtotal,
+                'impuesto' => $impuesto,
+                'total' => $total,
+                'estado' => 'Pendiente',
             ]);
 
             if ($ordene->total <= 0) {
                 $ordene->update([
                     'subtotal' => $subtotal,
                     'impuesto' => $impuesto,
-                    'total'    => $total,
+                    'total' => $total,
                 ]);
             }
 
             if ($cliente->id_usuario) {
-                \App\Models\Admin\Notificacion::create([
+                Notificacion::create([
                     'id_usuario_destinatario' => $cliente->id_usuario,
-                    'id_orden'               => $ordene->id_orden,
-                    'id_vehiculo'            => $ordene->id_vehiculo,
-                    'tipo'                   => 'factura_generada',
-                    'titulo'                 => "Factura Generada #{$numero}",
-                    'descripcion'            => "Se ha generado la factura {$numero} por un valor de $" . number_format($total, 2) . " para tu vehículo {$ordene->vehiculo->placa}. Ya puedes consultarla y descargarla en PDF desde tu portal.",
-                    'leida'                  => false,
+                    'id_orden' => $ordene->id_orden,
+                    'id_vehiculo' => $ordene->id_vehiculo,
+                    'tipo' => 'factura_generada',
+                    'titulo' => "Factura Generada #{$numero}",
+                    'descripcion' => "Se ha generado la factura {$numero} por un valor de $".number_format($total, 2)." para tu vehículo {$ordene->vehiculo->placa}. Ya puedes consultarla y descargarla en PDF desde tu portal.",
+                    'leida' => false,
                 ]);
             }
 
@@ -166,5 +195,12 @@ class OrdenTrabajoController extends Controller
 
         return redirect()->route('admin.facturas.show', $factura)
             ->with('success', "Factura {$factura->numero_factura} generada exitosamente.");
+    }
+
+    private function validarTecnico($id): void
+    {
+        if (! Usuario::whereKey($id)->where('activo', true)->whereHas('rol', fn ($q) => $q->whereIn('nombre_rol', ['Técnico', 'Empleado']))->exists()) {
+            throw ValidationException::withMessages(['id_usuario' => 'Selecciona un técnico activo.']);
+        }
     }
 }

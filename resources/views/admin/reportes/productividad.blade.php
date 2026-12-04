@@ -32,9 +32,9 @@
             <p class="text-sm text-green-700 mb-1">Total de Técnicos</p>
             <p class="text-3xl font-bold text-green-900">{{ $tecnicos->count() }}</p>
         </div>
-        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl border border-orange-200 p-6">
-            <p class="text-sm text-orange-700 mb-1">Promedio por Técnico</p>
-            <p class="text-3xl font-bold text-orange-900">{{ $tecnicos->count() > 0 ? round($ordenesCompletadas / $tecnicos->count(), 1) : 0 }}</p>
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl border border-blue-200 p-6">
+            <p class="text-sm text-blue-700 mb-1">Promedio por Técnico</p>
+            <p class="text-3xl font-bold text-blue-900">{{ $tecnicos->count() > 0 ? round($ordenesCompletadas / $tecnicos->count(), 1) : 0 }}</p>
         </div>
     </div>
 

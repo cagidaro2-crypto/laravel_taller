@@ -35,10 +35,10 @@
 
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center justify-between">
             <div>
-                <p class="text-amber-600 text-xs font-semibold uppercase tracking-wider">Pendientes de Pago</p>
-                <p class="text-3xl font-black text-amber-600 mt-1">{{ $totales['pendientes'] }}</p>
+                <p class="text-teal-600 text-xs font-semibold uppercase tracking-wider">Pendientes de Pago</p>
+                <p class="text-3xl font-black text-teal-600 mt-1">{{ $totales['pendientes'] }}</p>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
         </div>
@@ -85,7 +85,7 @@
                                         $badgeColor = match($factura->estado) {
                                             'Pagada'   => 'bg-emerald-100 text-emerald-700',
                                             'Anulada'  => 'bg-rose-100 text-rose-700',
-                                            default    => 'bg-amber-100 text-amber-700',
+                                            default    => 'bg-teal-100 text-teal-700',
                                         };
                                     @endphp
                                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $badgeColor }}">
@@ -124,7 +124,7 @@
                             <p class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Total Factura</p>
                             <p class="text-xl font-black text-slate-900 mt-0.5">${{ number_format($factura->total, 2) }}</p>
                             @if($saldo > 0)
-                                <p class="text-xs text-amber-600 font-semibold mt-0.5">Saldo: ${{ number_format($saldo, 2) }}</p>
+                                <p class="text-xs text-teal-600 font-semibold mt-0.5">Saldo: ${{ number_format($saldo, 2) }}</p>
                             @else
                                 <p class="text-xs text-emerald-600 font-semibold mt-0.5">Pagada al 100%</p>
                             @endif
@@ -138,7 +138,7 @@
                                 Ver Detalle
                             </a>
                             <a href="{{ route('cliente.facturas.pdf', $factura) }}"
-                               class="inline-flex items-center justify-center gap-2 bg-orange-600 text-white hover:bg-orange-700 font-semibold px-4 py-2.5 rounded-xl transition text-xs shadow-sm shadow-orange-200">
+                               class="inline-flex items-center justify-center gap-2 bg-blue-600 text-white hover:bg-blue-700 font-semibold px-4 py-2.5 rounded-xl transition text-xs shadow-sm shadow-blue-200">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                 Descargar PDF
                             </a>

@@ -5,7 +5,7 @@
 @section('content')
 <div class="container mx-auto px-4 py-8">
     <div class="mb-8 flex items-center gap-4">
-        <a href="{{ route('cliente.cotizaciones.index') }}" class="text-orange-500 hover:text-orange-600 font-semibold flex items-center gap-2">
+        <a href="{{ route('cliente.cotizaciones.index') }}" class="text-blue-500 hover:text-blue-600 font-semibold flex items-center gap-2">
             <i class="bi bi-arrow-left"></i>
             Volver
         </a>
@@ -25,7 +25,7 @@
                     <span class="px-4 py-2 rounded-full text-sm font-semibold
                         {{ $cotizacione->estado === 'Aprobada' ? 'bg-green-100 text-green-700' : 
                            ($cotizacione->estado === 'Rechazada' ? 'bg-red-100 text-red-700' : 
-                            'bg-orange-100 text-orange-700') }}">
+                            'bg-blue-100 text-blue-700') }}">
                         {{ $cotizacione->estado }}
                     </span>
                 </div>
@@ -38,11 +38,11 @@
                 @endif
 
                 @if($cotizacione->fecha_vencimiento)
-                    <div class="mt-4 bg-orange-50 border border-orange-200 rounded-lg p-4">
+                    <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
                         <p class="text-sm text-slate-600 uppercase tracking-wide font-semibold mb-1">Vigencia de la Cotización</p>
-                        <p class="font-semibold text-orange-700">
+                        <p class="font-semibold text-blue-700">
                             Vence el {{ $cotizacione->fecha_vencimiento->format('d/m/Y') }}
-                            @if($cotizacione->fecha_vencimiento->isPast())
+                            @if($cotizacione->fecha_vencimiento->lt(today()))
                                 <span class="text-red-600 ml-2">(Expirada)</span>
                             @endif
                         </p>
@@ -100,7 +100,7 @@
             @endif
 
             <!-- Resumen de Costos -->
-            <div class="bg-gradient-to-r from-orange-50 to-orange-100 rounded-xl shadow p-8 border border-orange-200">
+            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl shadow p-8 border border-blue-200">
                 <h3 class="text-lg font-bold text-slate-900 mb-6">Resumen de Costos</h3>
                 <div class="space-y-3">
                     <div class="flex items-center justify-between">
@@ -111,9 +111,9 @@
                         <p class="text-slate-700">Impuesto (19% IVA):</p>
                         <p class="font-semibold text-slate-900">${{ number_format($cotizacione->impuesto, 2, '.', ',') }}</p>
                     </div>
-                    <div class="border-t-2 border-orange-300 pt-3 flex items-center justify-between">
+                    <div class="border-t-2 border-blue-300 pt-3 flex items-center justify-between">
                         <p class="text-lg font-bold text-slate-900">Total:</p>
-                        <p class="text-2xl font-bold text-orange-700">${{ number_format($cotizacione->total, 2, '.', ',') }}</p>
+                        <p class="text-2xl font-bold text-blue-700">${{ number_format($cotizacione->total, 2, '.', ',') }}</p>
                     </div>
                 </div>
             </div>

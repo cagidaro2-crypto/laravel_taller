@@ -10,7 +10,7 @@
             <h1 class="text-3xl font-bold text-slate-900">Mis Citas</h1>
             <p class="text-slate-600 mt-2">Gestiona tus citas de servicio</p>
         </div>
-        <a href="{{ route('cliente.citas.create') }}" class="bg-orange-500 text-white px-6 py-2.5 rounded-lg hover:bg-orange-600 font-semibold transition flex items-center gap-2">
+        <a href="{{ route('cliente.citas.create') }}" class="bg-blue-500 text-white px-6 py-2.5 rounded-lg hover:bg-blue-600 font-semibold transition flex items-center gap-2">
             <i class="bi bi-plus-lg"></i>
             Nueva Cita
         </a>
@@ -38,14 +38,14 @@
             <i class="bi bi-calendar2-x text-5xl text-slate-300 mb-4"></i>
             <h3 class="text-xl font-semibold text-slate-900 mb-2">No tienes citas agendadas</h3>
             <p class="text-slate-600 mb-6">Agenda una cita ahora para que nuestros técnicos puedan revisar tu vehículo</p>
-            <a href="{{ route('cliente.citas.create') }}" class="inline-block bg-orange-500 text-white px-6 py-2.5 rounded-lg hover:bg-orange-600 font-semibold transition">
+            <a href="{{ route('cliente.citas.create') }}" class="inline-block bg-blue-500 text-white px-6 py-2.5 rounded-lg hover:bg-blue-600 font-semibold transition">
                 Agendar Cita
             </a>
         </div>
     @else
         <div class="space-y-4">
             @foreach($citas as $cita)
-                <div class="bg-white rounded-xl shadow hover:shadow-lg transition border-l-4 {{ $cita->estado === 'Completado' ? 'border-green-500' : ($cita->estado === 'Cancelado' ? 'border-red-500' : 'border-orange-500') }}">
+                <div class="bg-white rounded-xl shadow hover:shadow-lg transition border-l-4 {{ $cita->estado === 'Completado' ? 'border-green-500' : ($cita->estado === 'Cancelado' ? 'border-red-500' : 'border-blue-500') }}">
                     <div class="p-6">
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                             <!-- Información Principal -->
@@ -69,7 +69,7 @@
                                                 {{ $cita->estado === 'Completado' ? 'bg-green-100 text-green-700' :
                                                    ($cita->estado === 'Cancelado' ? 'bg-red-100 text-red-700' :
                                                    ($cita->estado === 'En Progreso' ? 'bg-blue-100 text-blue-700' :
-                                                    'bg-orange-100 text-orange-700')) }}">
+                                                    'bg-blue-100 text-blue-700')) }}">
                                                 {{ $cita->estado }}
                                             </span>
                                         </div>

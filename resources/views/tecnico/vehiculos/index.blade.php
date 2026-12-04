@@ -75,9 +75,9 @@
                                 ->filter(fn($ot) => !in_array($ot->estado->nombre ?? '', ['Terminado', 'Entregado', 'Cancelado']))
                                 ->count();
                         @endphp
-                        <div class="mb-4 p-3 bg-orange-50 rounded-lg">
+                        <div class="mb-4 p-3 bg-blue-50 rounded-lg">
                             <p class="text-xs text-slate-600 uppercase tracking-wide font-semibold mb-1">Mis Órdenes Activas</p>
-                            <p class="text-lg font-bold {{ $ordenesActivas > 0 ? 'text-orange-600' : 'text-slate-400' }}">
+                            <p class="text-lg font-bold {{ $ordenesActivas > 0 ? 'text-blue-600' : 'text-slate-400' }}">
                                 {{ $ordenesActivas > 0 ? $ordenesActivas : 'Sin órdenes asignadas' }}
                             </p>
                         </div>

@@ -10,7 +10,7 @@ body.system-app .catalog-picker > input { width: 100%; padding-right: 40px !impo
 .catalog-picker-options [role=option] { padding: 10px 13px; font-size: 13px; line-height: 1.5; cursor: pointer; }
 .catalog-picker-options [role=option]:hover,
 .catalog-picker-options [role=option].is-highlighted { background: #edf3f9; color: #193650; }
-.catalog-picker-options [role=option][aria-selected=true] { color: #254766; font-weight: 600; border-left: 3px solid #d9b779; padding-left: 10px; }
+.catalog-picker-options [role=option][aria-selected=true] { color: #254766; font-weight: 600; border-left: 3px solid #5eead4; padding-left: 10px; }
 .catalog-picker-empty { padding: 14px 13px; color: #768a9d; font-size: 12px; line-height: 1.6; }
 .catalog-picker > input:disabled { background: #f0f4f8; color: #8293a5; cursor: not-allowed; }
 @media (max-width: 540px) { .catalog-picker-options [role=option] { padding-block: 12px; font-size: 14px; } }

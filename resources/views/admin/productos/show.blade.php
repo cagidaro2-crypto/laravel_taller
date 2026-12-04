@@ -13,7 +13,7 @@
         <p class="text-sm text-slate-500 mt-1">Detalle de producto y estado de existencias en tiempo real</p>
     </div>
     <div class="flex items-center gap-2">
-        <a href="{{ route('admin.productos.edit', $producto) }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold transition shadow-sm">
+        <a href="{{ route('admin.productos.edit', $producto) }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold transition shadow-sm">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
             Editar
         </a>
@@ -67,7 +67,7 @@
                 <div class="flex items-center gap-2">
                     <span class="text-xl font-black text-slate-800">{{ $producto->inventario?->cantidad ?? 0 }}</span>
                     @if($producto->inventario?->tieneStockBajo())
-                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700">Bajo Stock</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-700">Bajo Stock</span>
                     @else
                         <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Disponible</span>
                     @endif

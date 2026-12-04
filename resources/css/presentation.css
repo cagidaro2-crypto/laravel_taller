@@ -2,27 +2,10 @@
 body.system-app,
 .auth-page,
 .public-site {
-    font-family: 'Times New Roman', Times, serif !important;
-    font-size: 12pt;
+    font-family: var(--font-sans);
+    font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-}
-
-:is(body.system-app, .auth-page, .public-site) :where(p, a, span, label, input, select, textarea, button, th, td, li, div) {
-    font-family: inherit;
-    font-size: 12pt !important;
-}
-
-:is(body.system-app, .auth-page, .public-site) :is(h1, h2, .page-title, .topbar-title),
-:is(body.system-app, .auth-page, .public-site) :is(h1, h2) span {
-    font-size: 18pt !important;
-    line-height: 1.25;
-    letter-spacing: 0;
-}
-
-:is(body.system-app, .auth-page, .public-site) :is(h3, h4, h5, h6, .page-subtitle, .card-title, .form-section-title) {
-    font-size: 14pt !important;
-    letter-spacing: 0;
 }
 
 body.system-app {
@@ -76,7 +59,7 @@ body.system-app .sidebar-logo-title {
 body.system-app .sidebar-logo-subtitle {
     text-transform: none;
     letter-spacing: 0;
-    color: #d8bf8b;
+    color: #99f6e4;
 }
 
 body.system-app .sidebar-nav {
@@ -104,12 +87,12 @@ body.system-app .nav-item:hover {
 
 body.system-app .nav-item.active {
     background: #ffffff12;
-    border-left-color: #d9b779;
-    color: #f4d69e;
+    border-left-color: #5eead4;
+    color: #99f6e4;
 }
 
 body.system-app .nav-item.active svg {
-    color: #f4d69e;
+    color: #99f6e4;
 }
 
 .sidebar-footer {
@@ -280,8 +263,8 @@ body.system-app .badge {
 }
 
 body.system-app .badge-warning {
-    background: #fff0d8;
-    color: #995312;
+    background: #ccfbf1;
+    color: #0f766e;
 }
 
 body.system-app .badge-success {
@@ -468,7 +451,7 @@ body.system-app .dashboard-welcome {
 }
 
 .dashboard-welcome h1 span {
-    color: #f1d399;
+    color: #99f6e4;
     background: none;
 }
 
@@ -483,9 +466,9 @@ body.system-app .dashboard-welcome {
 }
 
 .dashboard-welcome a:first-child {
-    background: #d9b779;
+    background: #5eead4;
     color: #172d47;
-    border-color: #d9b779;
+    border-color: #5eead4;
 }
 
 .dashboard-welcome a:hover {
@@ -526,7 +509,7 @@ body.system-app .overlay {
 }
 
 :is(body.system-app, .auth-page, .public-site) :focus-visible {
-    outline: 2px solid #b47a26;
+    outline: 2px solid #2563eb;
     outline-offset: 3px;
 }
 
@@ -582,7 +565,7 @@ body.system-app .overlay {
 
 .auth-brand h2 {
     margin-bottom: 16px;
-    color: #f4d8a2;
+    color: #99f6e4;
 }
 
 .auth-brand p {
@@ -609,7 +592,7 @@ body.system-app .overlay {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #d9b779;
+    background: #5eead4;
 }
 
 .auth-form-panel {
@@ -772,8 +755,8 @@ body.system-app .overlay {
     color: #24364b;
 }
 
-.auth-registration .auth-form-panel .text-orange-400 {
-    color: #99651f;
+.auth-registration .auth-form-panel .text-blue-400 {
+    color: #0f766e;
 }
 
 .auth-registration .auth-form-panel button[type=submit] {

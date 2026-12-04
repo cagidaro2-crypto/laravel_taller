@@ -56,7 +56,7 @@
                                                 {{ $cita->estado === 'Completado' ? 'bg-green-100 text-green-700' :
                                                    ($cita->estado === 'Cancelado' ? 'bg-red-100 text-red-700' :
                                                    ($cita->estado === 'En Progreso' ? 'bg-blue-100 text-blue-700' :
-                                                    'bg-orange-100 text-orange-700')) }}">
+                                                    'bg-blue-100 text-blue-700')) }}">
                                                 {{ $cita->estado }}
                                             </span>
                                         </div>

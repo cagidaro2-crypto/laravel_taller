@@ -19,7 +19,7 @@
                     <!-- Vehículo -->
                     <div class="mb-6">
                         <label class="block text-sm font-semibold text-slate-700 mb-2">Vehículo *</label>
-                        <select name="id_vehiculo" required class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+                        <select name="id_vehiculo" required class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                             <option value="">Selecciona un vehículo</option>
                             @foreach($vehiculos as $vehiculo)
                                 <option value="{{ $vehiculo->id_vehiculo }}" {{ old('id_vehiculo') == $vehiculo->id_vehiculo ? 'selected' : '' }}>
@@ -37,7 +37,7 @@
                         <label class="block text-sm font-semibold text-slate-700 mb-2">Fecha *</label>
                         <input type="date" name="fecha" value="{{ old('fecha') }}" required 
                             min="{{ date('Y-m-d') }}"
-                            class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+                            class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                         @error('fecha')
                             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                         @enderror
@@ -47,7 +47,7 @@
                     <div class="mb-6">
                         <label class="block text-sm font-semibold text-slate-700 mb-2">Hora *</label>
                         <input type="time" name="hora" value="{{ old('hora') }}" required
-                            class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">
+                            class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
                         @error('hora')
                             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                         @enderror
@@ -57,7 +57,7 @@
                     <div class="mb-6">
                         <label class="block text-sm font-semibold text-slate-700 mb-2">Motivo de la cita</label>
                         <textarea name="motivo" rows="4" placeholder="Describe el problema o motivo de la cita..."
-                            class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none">{{ old('motivo') }}</textarea>
+                            class="w-full border border-slate-200 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">{{ old('motivo') }}</textarea>
                         @error('motivo')
                             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                         @enderror
@@ -65,7 +65,7 @@
 
                     <!-- Botones -->
                     <div class="flex gap-4">
-                        <button type="submit" class="bg-orange-500 text-white px-8 py-2.5 rounded-lg hover:bg-orange-600 font-semibold transition">
+                        <button type="submit" class="bg-blue-500 text-white px-8 py-2.5 rounded-lg hover:bg-blue-600 font-semibold transition">
                             Agendar Cita
                         </button>
                         <a href="{{ route('cliente.citas.index') }}" class="bg-slate-300 text-slate-900 px-8 py-2.5 rounded-lg hover:bg-slate-400 font-semibold transition">

@@ -32,9 +32,9 @@
             <p class="text-sm text-blue-700 mb-1">Subtotal</p>
             <p class="text-3xl font-bold text-blue-900">${{ number_format($totalIngresos - $totalImpuesto, 2) }}</p>
         </div>
-        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl border border-orange-200 p-6">
-            <p class="text-sm text-orange-700 mb-1">Total Ingresos</p>
-            <p class="text-3xl font-bold text-orange-900">${{ number_format($totalIngresos, 2) }}</p>
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl border border-blue-200 p-6">
+            <p class="text-sm text-blue-700 mb-1">Total Ingresos</p>
+            <p class="text-3xl font-bold text-blue-900">${{ number_format($totalIngresos, 2) }}</p>
         </div>
     </div>
 
@@ -67,7 +67,7 @@
                     <tr>
                         <td colspan="4" class="px-6 py-4 text-right font-semibold text-slate-800">TOTAL:</td>
                         <td class="px-6 py-4 text-right font-bold text-slate-800">${{ number_format($totalImpuesto, 2) }}</td>
-                        <td class="px-6 py-4 text-right font-bold text-orange-600 text-lg">${{ number_format($totalIngresos, 2) }}</td>
+                        <td class="px-6 py-4 text-right font-bold text-blue-600 text-lg">${{ number_format($totalIngresos, 2) }}</td>
                     </tr>
                 </tfoot>
             </table>

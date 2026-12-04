@@ -2,10 +2,10 @@
 <html lang="es" style="height:100%; background:#f4f6f9;">
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title','Panel') — Taller Latonería</title>
     <link rel="icon" type="image/png" href="{{ asset('img/logo.png') }}">
-    @fonts
     @vite(['resources/css/app.css','resources/js/app.js'])
     @stack('styles')
 </head>

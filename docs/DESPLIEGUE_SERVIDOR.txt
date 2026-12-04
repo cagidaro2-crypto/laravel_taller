@@ -1,0 +1,96 @@
+DESPLIEGUE DEL TALLER — revisión del 4 de diciembre de 2026
+
+Requisitos
+PHP 8.3 o superior con PDO MySQL, mbstring, fileinfo, DOM/XML, OpenSSL,
+cURL, session, tokenizer y las extensiones solicitadas por Composer.
+MySQL 8 y Composer 2. Node 22.12+ (se comprobó con Node 24) para compilar
+los recursos. El servidor web debe servir exclusivamente la carpeta public/.
+Referencia: https://laravel.com/docs/13.x/deployment
+
+Preparación
+1. Respaldar la base de datos y los archivos de storage/app/public.
+2. Subir el código, composer.lock y package-lock.json. Excluir .git, .env
+   local, node_modules, respaldos SQL, pruebas y registros de storage/logs.
+   El archivo docs/alex_laravel.sql contiene una exportación: no publicarlo.
+3. Crear .env a partir de .env.production.example y completar dominio HTTPS,
+   base de datos y correo SMTP. Usar un usuario MySQL propio de la aplicación.
+   No copiar las credenciales locales ni dejar los valores example.com.
+4. En una instalación NUEVA: generar APP_KEY una sola vez.
+   En una actualización: conservar la clave existente y su copia segura.
+
+Comandos desde la raíz del proyecto
+composer install --no-dev --prefer-dist --optimize-autoloader
+npm ci --ignore-scripts
+npm run build
+php artisan key:generate                 (SOLO instalación nueva)
+php artisan migrate --force
+php artisan db:seed --class=ProductionSeeder --force
+php artisan app:create-admin            (SOLO si hace falta una cuenta nueva)
+php artisan storage:link
+php artisan optimize
+
+ProductionSeeder crea los roles y estados necesarios sin cuentas de ejemplo.
+Se puede ejecutar más de una vez. No usar DatabaseSeeder, UsuarioSeeder ni
+RolesAndUsersSeeder en producción: incluyen cuentas y contraseñas de ejemplo.
+Cambiar o desactivar esas cuentas si se importa una base de desarrollo.
+
+Servidor web y permisos
+DocumentRoot/root debe apuntar a /ruta/del/proyecto/public, con las reglas
+de reescritura de Laravel. Apache puede usar public/.htaccess y mod_rewrite.
+En Nginx, usar try_files $uri $uri/ /index.php?$query_string y PHP-FPM.
+El usuario de PHP necesita escritura en storage/ y bootstrap/cache/.
+No conceder permisos 777. Activar HTTPS antes de usar cookies seguras.
+No subir public/hot; producción debe usar public/build/manifest.json.
+No ejecutar npm run dev ni php artisan serve como servidor público.
+
+Correo y procesos
+Configurar MAIL_MAILER=smtp y probar un envío con el proveedor real.
+MAIL_MAILER=log no entrega correos: solo registra mensajes en archivos.
+La recuperación de contraseña ahora envía un enlace privado de un solo uso,
+válido por 30 minutos. El transporte se comprobó con Mail::fake; falta
+comprobar la entrega real después de configurar SMTP en el servidor.
+Si se usan trabajos en cola, mantener php artisan queue:work mediante
+Supervisor/systemd y reiniciar trabajadores después de desplegar.
+Referencia de correo: https://laravel.com/docs/13.x/mail
+
+Comprobación después del despliegue
+- Revisar /up y la portada, acceso y salida de los tres roles.
+- Registrar un vehículo con foto y verificar /storage/ y la descarga de PDF.
+- Probar una cita, orden, venta, ajuste de stock y abono con datos controlados.
+- Confirmar recepción del correo de recuperación y que el enlace vence.
+- Verificar que /debug/login-test devuelve 404 y GET /logout devuelve 405.
+- Revisar storage/logs sin exponerlo por HTTP; confirmar APP_DEBUG=false.
+- Configurar copias periódicas de base de datos y archivos, y probar restauración.
+
+Pagos
+El proyecto no tiene una pasarela bancaria integrada. El administrador
+registra los abonos después de verificar el pago. Los clientes consultan
+facturas y saldos y contactan al taller para confirmar un abono; no pueden
+dar una factura por pagada mediante una petición desde el navegador.
+
+Pruebas antes de publicar
+En desarrollo o CI instalar también las dependencias de desarrollo y ejecutar:
+php artisan test
+npm run build
+composer validate --no-check-publish
+composer check-platform-reqs
+composer audit --locked
+npm audit
+Las pruebas usan SQLite en memoria y datos sintéticos, no la base del taller.
+
+Actualización y reversión
+Conservar un respaldo previo, la versión del código y los archivos compilados.
+La migración nueva añade duración del servicio y amplía el tipo de notificación;
+no elimina registros. Su reversión conserva la ampliación de notificaciones
+para evitar invalidar facturas históricas. Si hay que revertir una publicación,
+restaurar código y recursos juntos y evaluar los datos antes de restaurar la BD.
+
+Estado
+La revisión posterior incorporó una migración de compatibilidad para sessions.user_id.
+Ejecutar php artisan migrate --force en el servidor antes de usar sesiones en base
+de datos. La migración puede crear la tabla si falta y conserva los datos antiguos.
+Su reversión mantiene la columna user_id para no romper instalaciones existentes.
+
+El código quedó preparado y verificado localmente. No se realizó despliegue
+remoto. Dominio, TLS, permisos, SMTP y respaldos del servidor deben configurarse
+y comprobarse en el hosting elegido.

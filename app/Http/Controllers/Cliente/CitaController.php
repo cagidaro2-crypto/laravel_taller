@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Cliente;
 use App\Http\Controllers\Controller;
 use App\Models\Tecnico\Cita;
 use App\Models\Tecnico\Vehiculo;
+use App\Support\ListadoFilters;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 
 class CitaController extends Controller
 {
@@ -17,7 +19,7 @@ class CitaController extends Controller
         $citas = Cita::where('id_cliente', $this->clienteId())
             ->with('vehiculo')
             ->orderByDesc('fecha')
-            ->tap(fn ($query) => \App\Support\ListadoFilters::apply($query, 'cliente.citas'))->get();
+            ->tap(fn ($query) => ListadoFilters::apply($query, 'cliente.citas'))->get();
 
         return view('cliente.citas.index', compact('citas'));
     }
@@ -37,15 +39,21 @@ class CitaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'id_vehiculo' => 'required|exists:vehiculos,id_vehiculo',
-            'fecha'       => 'required|date|after_or_equal:today',
-            'hora'        => 'required',
-            'motivo'      => 'nullable|string|max:255',
+            'id_vehiculo' => 'required|integer|exists:vehiculos,id_vehiculo',
+            'fecha' => 'required|date_format:Y-m-d|after_or_equal:today',
+            'hora' => 'required|date_format:H:i,H:i:s',
+            'motivo' => 'nullable|string|max:255',
         ], [
             'id_vehiculo.required' => 'Debe completar todos los campos obligatorios.',
-            'fecha.required'       => 'Debe completar todos los campos obligatorios.',
-            'hora.required'        => 'Debe completar todos los campos obligatorios.',
+            'fecha.required' => 'Debe completar todos los campos obligatorios.',
+            'hora.required' => 'Debe completar todos los campos obligatorios.',
         ]);
+
+        $momento = Carbon::parse($request->fecha.' '.$request->hora)->startOfMinute();
+        $hora = $momento->format('H:i:s');
+        if ($momento->lte(now())) {
+            throw ValidationException::withMessages(['hora' => 'La fecha y hora de la cita deben ser futuras.']);
+        }
 
         // BUG #12 CORRECCIÓN: Validar que el vehículo pertenezca al cliente
         $vehiculo = Vehiculo::where('id_vehiculo', $request->id_vehiculo)
@@ -54,7 +62,7 @@ class CitaController extends Controller
 
         // TDLP-020 escenario 2: horario ocupado
         $ocupado = Cita::where('fecha', $request->fecha)
-            ->where('hora', $request->hora)
+            ->where('hora', $hora)
             ->whereNotIn('estado', ['Cancelado'])
             ->exists();
 
@@ -62,16 +70,16 @@ class CitaController extends Controller
             return back()->withInput()->with('error', 'El horario seleccionado no está disponible. Por favor elige otro horario.');
         }
 
-        $referencia = 'CIT-' . strtoupper(uniqid());
+        $referencia = 'CIT-'.strtoupper(uniqid());
 
         $cita = Cita::create([
-            'id_cliente'   => $this->clienteId(),
-            'id_vehiculo'  => $request->id_vehiculo,
-            'fecha'        => $request->fecha,
-            'hora'         => $request->hora,
-            'motivo'       => $request->motivo,
-            'estado'       => 'Pendiente',
-            'observaciones'=> $referencia,
+            'id_cliente' => $this->clienteId(),
+            'id_vehiculo' => $request->id_vehiculo,
+            'fecha' => $request->fecha,
+            'hora' => $hora,
+            'motivo' => $request->motivo,
+            'estado' => 'Pendiente',
+            'observaciones' => $referencia,
         ]);
 
         return redirect()->route('cliente.citas.index')
@@ -82,6 +90,7 @@ class CitaController extends Controller
     {
         abort_if($cita->id_cliente !== $this->clienteId(), 403);
         $cita->load(['vehiculo', 'usuario']);
+
         return view('cliente.citas.show', compact('cita'));
     }
 

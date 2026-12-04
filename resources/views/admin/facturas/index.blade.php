@@ -31,7 +31,7 @@
                     $badge = match($f->estado) {
                         'Pagada'  => 'bg-green-100 text-green-700',
                         'Anulada' => 'bg-red-100 text-red-700',
-                        default   => 'bg-amber-100 text-amber-700',
+                        default   => 'bg-teal-100 text-teal-700',
                     };
                 @endphp
                 <tr class="hover:bg-slate-50 transition-colors">
@@ -43,7 +43,7 @@
                     <td class="px-5 py-3.5 text-right">
                         <div class="flex items-center justify-end gap-2">
                             <a href="{{ route('admin.facturas.show', $f) }}" class="text-xs text-slate-600 border border-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">Ver</a>
-                            <a href="{{ route('admin.facturas.pdf', $f) }}" target="_blank" class="text-xs text-orange-600 border border-orange-200 px-3 py-1.5 rounded-lg hover:bg-orange-50 transition-colors">PDF</a>
+                            <a href="{{ route('admin.facturas.pdf', $f) }}" target="_blank" class="text-xs text-blue-600 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors">PDF</a>
                         </div>
                     </td>
                 </tr>
