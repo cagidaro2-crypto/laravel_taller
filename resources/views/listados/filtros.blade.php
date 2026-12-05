@@ -1,6 +1,10 @@
 @php($camposListado = \App\Support\ListadoFilters::fields($listado))
 <section class="listing-filters" aria-label="Filtros del listado">
-    <form method="GET" action="{{ url()->current() }}" class="listing-filter-row" role="search">
+    <button type="button" class="btn btn-outline listing-filter-toggle" aria-expanded="{{ $errors->any() ? 'true' : 'false' }}" aria-controls="filtros-{{ $listado }}" hidden>
+        Filtros
+        <span class="listing-filter-chevron" aria-hidden="true"></span>
+    </button>
+    <form id="filtros-{{ $listado }}" method="GET" action="{{ url()->current() }}" class="listing-filter-row" role="search">
         @foreach($camposListado as $nombreFiltro => $campoFiltro)
             <div class="listing-filter-field">
                 <label for="filtro-{{ $nombreFiltro }}">{{ $campoFiltro['label'] }}</label>

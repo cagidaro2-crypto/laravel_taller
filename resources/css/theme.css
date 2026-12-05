@@ -78,8 +78,79 @@ body.system-app table thead th { font-size: 12px; font-weight: 600; }
 body.system-app table tbody td { padding-block: 17px; vertical-align: middle; }
 body.system-app table td :is(.badge, span.rounded-full) { font-size: 11px; }
 body.system-app .page-content :is(.overflow-x-auto, .table-wrapper) { scrollbar-width: thin; }
-body.system-app .listing-filters { border-radius: 14px; }
-body.system-app .listing-filter-field { min-width: 135px; }
+body.system-app .listing-filters {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+}
+
+body.system-app .listing-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+}
+
+body.system-app .listing-filter-field {
+    display: grid;
+    gap: .25rem;
+    flex: 1 1 135px;
+    min-width: 0;
+}
+
+body.system-app .listing-filter-field :is(input, select) {
+    width: 100%;
+    min-width: 0;
+}
+
+body.system-app .listing-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+body.system-app .listing-filter-toggle {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    body.system-app .listing-filter-toggle:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .listing-filter-chevron {
+        width: .45rem;
+        height: .45rem;
+        border-inline-end: 2px solid currentColor;
+        border-block-end: 2px solid currentColor;
+        transform: rotate(45deg);
+    }
+
+    .listing-filter-toggle[aria-expanded="true"] .listing-filter-chevron {
+        transform: rotate(225deg);
+    }
+
+    body.system-app .listing-filter-toggle:not([hidden])[aria-expanded="false"] + .listing-filter-row {
+        display: none;
+    }
+
+    body.system-app .listing-filter-toggle:not([hidden]) + .listing-filter-row {
+        margin-top: .75rem;
+    }
+
+    body.system-app .listing-filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.system-app .listing-filter-field {
+        flex: auto;
+    }
+}
 body.system-app .listing-filter-field label { font-size: 12px; }
 body.system-app .listing-filter-actions .btn { font-size: 13px; }
 body.system-app .empty-state { padding: 56px 24px; }
@@ -123,7 +194,7 @@ body.system-app .dashboard-overview > .grid > a:hover { border-color: #c6d5e4; t
 
 /* Public website, including the password recovery screens. */
 .public-site .home-hero { min-height: 740px; padding-block: 160px 88px; background: #102a43; color: #fff; }
-.public-site .home-hero-image { filter: grayscale(.6); opacity: .5; object-position: 70% center; }
+.public-site .home-hero-image { opacity: .8; object-position: 70% center; }
 .public-site .home-hero-overlay { background: linear-gradient(90deg, #102a43 0%, #102a43e6 40%, #102a4355 100%); }
 .public-site .home-hero-content { max-width: 640px; }
 .public-site .home-hero-badge { margin-bottom: 24px; padding: 8px 14px; border: 1px solid #5eead440; border-radius: 100px; color: #99f6e4; background: #0d94881a; }
@@ -144,26 +215,29 @@ body.system-app .dashboard-overview > .grid > a:hover { border-color: #c6d5e4; t
     .public-site .home-hero-overlay { background: linear-gradient(90deg, #102a43f5, #102a43c9); }
     .public-site .home-hero-container { padding-inline: 24px; }
 }
-.public-site { color: var(--workshop-ink); }
+.public-site { color: var(--workshop-ink); font-size: 1.0625rem; }
+.public-site .text-sm { font-size: 1rem; }
+.public-site .text-xs { font-size: .875rem; }
 .public-site > header { background: #fffffff2; backdrop-filter: blur(16px); }
-.public-site > header a { font-size: 13px; }
-.public-site > header a > span { font-size: 14px; }
+.public-site > header :is(a, button) { font-size: .9375rem; }
+.public-site > header a > span { font-size: 1rem; }
 .public-site > section { scroll-margin-top: 100px; }
-.public-site > section:not(.home-hero) h2 { font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
-.public-site > section h3 { font-size: 19px; }
+.public-site > section:not(.home-hero) h2 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+.public-site > section h3 { font-size: 1.375rem; line-height: 1.3; }
+.public-site .service-plan h3 { font-size: 1.5rem; }
 .public-site .home-hero-title,
 .public-site .home-hero-title span { font-size: clamp(34px, 4.6vw, 60px) !important; letter-spacing: -.045em; line-height: 1.08; }
-.public-site .home-hero-description { font-size: 16px !important; line-height: 1.85; max-width: 480px; }
-.public-site .home-hero-badge span { font-size: 10px !important; letter-spacing: .12em; text-transform: uppercase; }
+.public-site .home-hero-description { font-size: 1.1875rem; line-height: 1.65; max-width: 480px; }
+.public-site .home-hero-badge span { font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; }
 .public-site .home-hero-stat-value { font-size: 28px !important; }
-.public-site .home-hero-stat-label { font-size: 11px !important; }
+.public-site .home-hero-stat-label { font-size: .875rem; }
 .public-site :is(a, button).bg-blue-500 { background: var(--workshop-navy); color: #fff; }
 .public-site :is(a, button).bg-blue-500:hover { background: #193650; }
 .public-site :is(.text-blue-500, .text-blue-600) { color: #0f766e; }
 .public-site :is(.bg-blue-50, .bg-blue-100) { background-color: #f0fdfa; }
 .public-site > section.bg-gradient-to-br { background-image: linear-gradient(135deg, #254766, #132a40); }
 .public-site .home-hero-primary { background: var(--workshop-accent); color: #172d47; }
-.public-site .home-hero-button { font-size: 13px; }
+.public-site .home-hero-button { font-size: 1rem; }
 .public-site :is(input, textarea, select) { border-radius: 9px; }
 .public-site input:focus { --tw-ring-color: #7294b54d; border-color: #7294b5; }
 .public-mobile-menu summary { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #dfe7ef; border-radius: 9px; list-style: none; color: #254766; }
@@ -203,7 +277,7 @@ html.has-confirmation { overflow: hidden; }
     body.system-app .page-content > .container > .flex:first-child { flex-wrap: wrap; gap: 16px; }
     .auth-form-panel, .auth-registration .auth-form-panel { padding: 28px 24px; }
     .auth-form-panel h1 { font-size: 27px; }
-    .public-site > header a > span { max-width: 100px; font-size: 12px; }
+    .public-site > header a > span { max-width: 100px; font-size: .875rem; }
     .public-site > header > div { gap: 8px; }
     .public-site > section:not(.home-hero) { padding-block: 64px; }
     .public-site .home-hero-actions { gap: 10px; }

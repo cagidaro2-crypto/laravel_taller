@@ -23,8 +23,9 @@
 
 
         {{-- Nav links --}}
-        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium text-slate-600">
             <a href="#servicios" class="hover:text-blue-500 transition-colors">Servicios</a>
+            <a href="#tipos-de-servicios" class="hover:text-blue-500 transition-colors">Tipos de servicios</a>
             <a href="#como-funciona" class="hover:text-blue-500 transition-colors">¿Cómo funciona?</a>
             <a href="#nosotros" class="hover:text-blue-500 transition-colors">Nosotros</a>
             <a href="#contacto" class="hover:text-blue-500 transition-colors">Contacto</a>
@@ -38,6 +39,7 @@
                 </summary>
                 <nav aria-label="Navegación móvil">
                     <a href="#servicios">Servicios</a>
+                    <a href="#tipos-de-servicios">Tipos de servicios</a>
                     <a href="#como-funciona">¿Cómo funciona?</a>
                     <a href="#nosotros">Nosotros</a>
                     <a href="#contacto">Contacto</a>
@@ -69,8 +71,8 @@
 <section class="home-hero relative flex items-center overflow-hidden" aria-labelledby="home-title">
     {{-- Fondo con imagen --}}
     <div class="absolute inset-0 z-0">
-        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1600&q=80"
-             alt="Taller" class="home-hero-image w-full h-full object-cover">
+        <img src="{{ asset('img/portada-pintura-automotriz.jpg') }}"
+             alt="" class="home-hero-image w-full h-full object-cover">
         <div class="home-hero-overlay absolute inset-0"></div>
     </div>
 
@@ -83,14 +85,14 @@
             </div>
 
             <h1 id="home-title" class="home-hero-title">
-                Tu vehículo en<br>
+                TU DECIDES COMO QUIERES<br>
                 <span>
-                    las mejores manos
+                    VER A TU VEHICULO 
                 </span>
             </h1>
 
             <p class="home-hero-description">
-                Latonería, pintura y reparación con tecnología de punta. Agenda tu cita, sigue el proceso en tiempo real y recibe tu vehículo como nuevo.
+                Tu vehículo en las mejores manos
             </p>
 
             <div class="home-hero-actions flex flex-wrap gap-4">
@@ -148,7 +150,7 @@
                       'color'=>'orange'],
                     ['icon'=>'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01',
                       'titulo'=>'Pintura',
-                      'desc'=>'Pintura automotriz de alta calidad con cabinas especializadas y acabados perfectos.',
+                      'desc'=>'Pintura automotriz con buenos acabados.',
                       'color'=>'blue'],
                     ['icon'=>'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2',
                       'titulo'=>'Diagnóstico',
@@ -156,7 +158,7 @@
                       'color'=>'emerald'],
                     ['icon'=>'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
                       'titulo'=>'Restauración',
-                      'desc'=>'Restauración integral de vehículos clásicos y modernos con atención al detalle.',
+                      'desc'=>'Restauración de piezas dañadas cambiando las partes afectadas, asi cuidando no perder la originalidad del vehiculo.',
                       'color'=>'purple'],
                     ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
                       'titulo'=>'Garantía',
@@ -164,7 +166,7 @@
                       'color'=>'rose'],
                     ['icon'=>'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9',
                       'titulo'=>'Notificaciones',
-                      'desc'=>'Te mantenemos informado en cada etapa del proceso. Recibe alertas del estado de tu vehículo.',
+                      'desc'=>'Si deseas te informamos como va el avance de tu vehiculo, para que estes al tanto de todo el proceso.',
                       'color'=>'amber'],
                 ];
                 $colorMap = [
@@ -193,6 +195,49 @@
     </div>
 </section>
 
+
+<section id="tipos-de-servicios" aria-labelledby="titulo-tipos-de-servicios" class="scroll-mt-16 border-y border-slate-200 bg-slate-100 py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 id="titulo-tipos-de-servicios" class="mb-10 text-center text-3xl sm:text-4xl font-black text-slate-900">Tipos de servicios</h2>
+
+        <div class="mx-auto grid max-w-lg grid-cols-1 gap-5 md:max-w-none md:grid-cols-3 lg:gap-6">
+            <article class="service-plan service-plan--express">
+                <h3 class="mb-3 text-2xl font-extrabold">Plan Express</h3>
+                <p class="text-slate-600">Dirigido a clientes que necesitan recuperar su vehículo en el menor tiempo posible.</p>
+                <ul class="service-plan-features" role="list">
+                    <li>Reparación de daños leves y moderados, según viabilidad técnica.</li>
+                    <li>Acabado estándar de pintura.</li>
+                    <li>Menor tiempo de entrega.</li>
+                    <li>Posible recargo por urgencia.</li>
+                </ul>
+            </article>
+
+            <article class="service-plan service-plan--confort">
+                <h3 class="mb-3 text-2xl font-extrabold">Plan Confort</h3>
+                <p class="text-slate-600">Dirigido a clientes que necesitan recuperar su vehículo sin la presión del tiempo y sin mayor costo.</p>
+                <ul class="service-plan-features" role="list">
+                    <li>Reparación programada.</li>
+                    <li>Mayor plazo de entrega.</li>
+                    <li>Materiales de buena calidad a menor costo.</li>
+                    <li>Acabado estándar.</li>
+                    <li>Presupuesto más económico.</li>
+                </ul>
+            </article>
+
+            <article class="service-plan service-plan--premium">
+                <h3 class="mb-3 text-2xl font-extrabold">Plan Premium</h3>
+                <p class="text-slate-600">Dirigido a clientes que buscan una reparación con acabados superiores y mayor atención al detalle.</p>
+                <ul class="service-plan-features" role="list">
+                    <li>Materiales de alta calidad.</li>
+                    <li>Igualación detallada del color.</li>
+                    <li>Garantía diferenciada según el servicio.</li>
+                    <li>Inspección detallada del acabado.</li>
+                    <li>Doble detallado en la pintura.</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
 
 {{-- ══════════════════════════════════════
      CÓMO FUNCIONA
@@ -364,10 +409,10 @@
                 <div class="space-y-5">
                     @php
                         $contactos = [
-                            ['icon'=>'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z','label'=>'Dirección','valor'=>'Cra. 5 #12-34, Popayán, Cauca'],
-                            ['icon'=>'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z','label'=>'Teléfono','valor'=>'+57 (2) 836-1234'],
-                            ['icon'=>'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z','label'=>'Correo','valor'=>'info@tallerlatoneria.com'],
-                            ['icon'=>'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z','label'=>'Horario','valor'=>'Lun–Vie 7:00am–6:00pm · Sáb 8:00am–2:00pm'],
+                            ['icon'=>'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z','label'=>'Dirección','valor'=>'Carrera 31 sur 50-34, Bogota D.C., Colombia'],
+                            ['icon'=>'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z','label'=>'Teléfono','valor'=>'+57 (311) 5607 405'],
+                            ['icon'=>'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z','label'=>'Correo','valor'=>'channedaza@gmail.com'],
+                            ['icon'=>'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z','label'=>'Horario','valor'=>'Lun–Vie 8:00am–5:00pm · Sáb 8:00am–12:30pm'],
                         ];
                     @endphp
                     @foreach($contactos as $c)

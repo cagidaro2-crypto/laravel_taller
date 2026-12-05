@@ -8,6 +8,72 @@ body.system-app,
     -webkit-font-smoothing: antialiased;
 }
 
+.service-plan {
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    border: 1px solid #dbe4ef;
+    border-top: 4px solid var(--plan-accent);
+    border-radius: 1.25rem;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 12px 24px -18px rgb(15 23 42 / 35%);
+}
+
+.service-plan--express {
+    --plan-accent: #2563eb;
+}
+
+.service-plan--confort {
+    --plan-accent: #0f766e;
+}
+
+.service-plan--premium {
+    --plan-accent: #fbbf24;
+    border-color: #1e293b;
+    border-top-color: var(--plan-accent);
+    background: #172554;
+    color: #fff;
+}
+
+.service-plan p,
+.service-plan-features {
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.service-plan-features {
+    display: grid;
+    gap: .625rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #dbe4ef;
+    color: #334155;
+}
+
+.service-plan-features li {
+    display: grid;
+    grid-template-columns: .875rem minmax(0, 1fr);
+    gap: .625rem;
+}
+
+.service-plan-features li::before {
+    content: '';
+    width: .6rem;
+    height: .35rem;
+    margin: .35rem 0 0 .1rem;
+    border: solid var(--plan-accent);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg);
+}
+
+.service-plan--premium p,
+.service-plan--premium .service-plan-features {
+    color: #dbeafe;
+}
+
+.service-plan--premium .service-plan-features {
+    border-color: #415178;
+}
+
 body.system-app {
     color: #24364b;
     background: #f3f6fa;
